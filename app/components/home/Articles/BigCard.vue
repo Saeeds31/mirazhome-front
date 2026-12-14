@@ -1,9 +1,5 @@
 <template>
-  <NuxtLink
-    v-if="card"
-    :to="`/blog/${card.slug}`"
-    class="jb-article-card"
-  >
+  <NuxtLink v-if="card" :to="`/blog/${card.slug}`" class="jb-article-card">
     <!-- ===== تصویر ===== -->
     <div class="jb-article-media">
       <img
@@ -15,9 +11,18 @@
       />
 
       <div v-else class="jb-article-placeholder">
-        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        <svg
+          class="w-12 h-12"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+          />
         </svg>
       </div>
 
@@ -29,9 +34,18 @@
     <div class="jb-article-content">
       <!-- تاریخ -->
       <div class="jb-article-date">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        <svg
+          class="w-3.5 h-3.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.2"
+            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+          />
         </svg>
         {{ formatDate(card.created_at) }}
       </div>
@@ -49,8 +63,18 @@
       <!-- دکمه -->
       <div class="jb-article-cta">
         <span>مشاهده بیشتر</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M15 19l-7-7 7-7"
+          />
         </svg>
       </div>
     </div>
@@ -82,27 +106,30 @@ const formatDate = (date) => {
 
 <style scoped>
 /* =========================================================
-   کارت مقاله (BigCard) - تم پودری
+   کارت مقاله (BigCard) — پالت میراز هوم
    ========================================================= */
 
 .jb-article-card {
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 24px;
+  background: var(--accent-fade, #ffffff);
+  border: 1px solid var(--jb-border);
+  border-radius: 10px;
   overflow: hidden;
   text-decoration: none;
-  color: inherit;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.1);
+  color: var(--brand-navy);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+  box-shadow: var(--jb-shadow-sm);
   height: 100%;
 }
 
 .jb-article-card:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 16px 40px rgba(214, 51, 132, 0.22);
-  transform: translateY(-6px);
+  border-color: var(--brand-navy);
+  box-shadow: var(--jb-shadow-md);
+  transform: translateY(-3px);
 }
 
 /* ===== تصویر ===== */
@@ -111,7 +138,7 @@ const formatDate = (date) => {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(135deg, #fff5f8, #ffe0eb);
+  background: var(--jb-bg);
   flex-shrink: 0;
 }
 
@@ -120,11 +147,11 @@ const formatDate = (date) => {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s ease;
+  transition: transform 0.5s ease;
 }
 
 .jb-article-card:hover .jb-article-img {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
 .jb-article-placeholder {
@@ -133,17 +160,13 @@ const formatDate = (date) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--jb-pink-400);
+  color: var(--brand-navy);
 }
 
 .jb-article-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(110, 15, 46, 0.25) 0%,
-    transparent 50%
-  );
+  background: rgba(6, 1, 41, 0.08);
   pointer-events: none;
 }
 
@@ -161,40 +184,40 @@ const formatDate = (date) => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
-  background: var(--jb-pink-50);
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 999px;
-  color: var(--jb-fuchsia);
+  /* padding: 4px 9px; */
+  /* background: var(--jb-bg); */
+  /* border: 1px solid var(--jb-border); */
+  /* border-radius: 6px; */
+  /* color: var(--jb-text-soft); */
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
   width: fit-content;
 }
 
 /* عنوان */
 .jb-article-title {
   font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
   line-height: 1.65;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
   min-height: 3.2em;
 }
 
 .jb-article-card:hover .jb-article-title {
-  color: var(--jb-fuchsia);
+  color: var(--jb-pink-500);
 }
 
 /* توضیحات */
 .jb-article-desc {
   font-size: 0.78rem;
   line-height: 1.9;
-  color: var(--jb-text-soft);
-  font-weight: 600;
+  color: var(--jb-text-muted);
+  font-weight: 500;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -208,29 +231,28 @@ const formatDate = (date) => {
   gap: 6px;
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1.5px dashed var(--jb-pink-200);
-  color: var(--jb-fuchsia);
+  border-top: 1px solid var(--jb-border);
   font-size: 0.78rem;
-  font-weight: 900;
-  transition: all 0.25s ease;
+  font-weight: 600;
+  transition: color 0.2s ease;
 }
 
 .jb-article-cta svg {
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .jb-article-card:hover .jb-article-cta {
-  color: var(--jb-pink-700);
+  color: var(--brand-navy);
 }
 
 .jb-article-card:hover .jb-article-cta svg {
-  transform: translateX(-4px);
+  transform: translateX(-3px);
 }
 
 /* ===== ریسپانسیو ===== */
 @media (max-width: 640px) {
   .jb-article-card {
-    border-radius: 20px;
+    border-radius: 8px;
   }
 
   .jb-article-content {

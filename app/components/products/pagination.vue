@@ -2,28 +2,60 @@
   <div class="jb-pagination">
     <div class="jb-pagination-row">
       <!-- دکمه صفحه قبل -->
-      <button @click="prevPage" :disabled="currentPageInternal === 1" class="jb-page-btn jb-page-arrow"
-        aria-label="صفحه قبل">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <button
+        @click="prevPage"
+        :disabled="currentPageInternal === 1"
+        class="jb-page-btn jb-page-arrow"
+        aria-label="صفحه قبل"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
 
       <!-- شماره صفحات -->
       <template v-for="(page, index) in visiblePages" :key="index">
-        <div v-if="page === '...'" class="jb-page-btn jb-page-ellipsis">...</div>
-        <button v-else @click="goToPage(page)" :class="['jb-page-btn', { active: currentPageInternal === page }]"
-          :aria-label="`صفحه ${toPersianNum(page)}`">
+        <div v-if="page === '...'" class="jb-page-btn jb-page-ellipsis">
+          ...
+        </div>
+        <button
+          v-else
+          @click="goToPage(page)"
+          :class="['jb-page-btn', { active: currentPageInternal === page }]"
+          :aria-label="`صفحه ${toPersianNum(page)}`"
+        >
           {{ toPersianNum(page) }}
         </button>
       </template>
 
       <!-- دکمه صفحه بعد -->
-      <button @click="nextPage" :disabled="currentPageInternal === totalPages" class="jb-page-btn jb-page-arrow"
-        aria-label="صفحه بعد">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <button
+        @click="nextPage"
+        :disabled="currentPageInternal === totalPages"
+        class="jb-page-btn jb-page-arrow"
+        aria-label="صفحه بعد"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
@@ -31,7 +63,8 @@
 
     <!-- اطلاعات صفحه -->
     <div class="jb-page-info">
-      صفحه {{ toPersianNum(currentPageInternal) }} از {{ toPersianNum(totalPages) }}
+      صفحه {{ toPersianNum(currentPageInternal) }} از
+      {{ toPersianNum(totalPages) }}
     </div>
   </div>
 </template>
@@ -47,9 +80,12 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue", "page-change"]);
 const currentPageInternal = ref(props.modelValue);
 
-watch(() => props.modelValue, (val) => {
-  currentPageInternal.value = val;
-});
+watch(
+  () => props.modelValue,
+  (val) => {
+    currentPageInternal.value = val;
+  },
+);
 
 watch(currentPageInternal, (val) => {
   emit("update:modelValue", val);
@@ -58,7 +94,11 @@ watch(currentPageInternal, (val) => {
 
 const toPersianNum = (num) => {
   const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-  return num.toString().split("").map((d) => persianDigits[d] || d).join("");
+  return num
+    .toString()
+    .split("")
+    .map((d) => persianDigits[d] || d)
+    .join("");
 };
 
 const visiblePages = computed(() => {
@@ -117,12 +157,12 @@ const prevPage = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  border: 2px solid var(--jb-pink-200);
-  background: #fff;
-  color: var(--jb-text-soft);
+  border-radius: 8px;
+  border: 1px solid var(--border-light, #dcdfd7);
+  background: #ffffff;
+  color: var(--text-muted, #6b7280);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   user-select: none;
@@ -130,17 +170,22 @@ const prevPage = () => {
 }
 
 .jb-page-btn:hover:not(.active):not(.jb-page-ellipsis):not(:disabled) {
-  background: var(--jb-pink-100);
-  border-color: var(--jb-pink-400);
-  color: var(--jb-fuchsia);
+  background: var(--bg-primary, #f4f6f0);
+  border-color: var(--bg-secondary, #060129);
+  color: var(--bg-secondary, #060129);
   transform: translateY(-2px);
 }
 
+/* گرادینت سرمه‌ای برند */
 .jb-page-btn.active {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--bg-secondary-fade, #19124a),
+    var(--bg-secondary, #060129)
+  );
+  color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.45);
+  box-shadow: 0 6px 16px rgba(6, 1, 41, 0.28);
   transform: translateY(-2px);
 }
 
@@ -148,28 +193,32 @@ const prevPage = () => {
   cursor: default;
   border: none;
   background: transparent;
-  color: var(--jb-text-muted);
+  color: var(--text-muted, #6b7280);
 }
 
 .jb-page-btn:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .jb-page-arrow {
-  background: #fff;
-  color: var(--jb-fuchsia);
+  background: #ffffff;
+  color: var(--bg-secondary, #060129);
 }
 
 .jb-page-arrow:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--bg-secondary-fade, #19124a),
+    var(--bg-secondary, #060129)
+  );
+  color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
+  box-shadow: 0 6px 16px rgba(6, 1, 41, 0.28);
 }
 
 .jb-page-info {
-  color: var(--jb-text-muted);
+  color: var(--text-muted, #6b7280);
   font-size: 0.82rem;
   font-weight: 600;
   text-align: center;

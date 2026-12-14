@@ -1,3 +1,4 @@
+<!-- app/components/about/HeroCollage.vue -->
 <template>
   <section class="jb-about-hero">
     <!-- ستون راست: متن -->
@@ -5,13 +6,13 @@
       <!-- بج کوچک بالا -->
       <span class="jb-about-hero-badge">
         <span class="jb-about-hero-badge-dot"></span>
-        از سال ۱۳۹۵ در کنار شما
+        از سال ۱۳۹۵ همراه آشپزخانه‌های ایرانی
       </span>
 
       <!-- تیتر -->
       <h1 class="jb-about-hero-title">
-        دنیای رنگی
-        <span class="jb-about-hero-title-strong">سیسمونی جاوید</span>
+        گرمای خانه،
+        <span class="jb-about-hero-title-strong">با میراز هوم</span>
       </h1>
 
       <!-- خط تزئینی -->
@@ -19,36 +20,68 @@
 
       <!-- متن -->
       <p class="jb-about-hero-desc">
-        از سال ۱۳۹۵ با عشق و علاقه در کنار شما و کوچولوی عزیزتان هستیم؛
-        فضایی شاد و رنگارنگ از بهترین لباس‌ها، اسباب‌بازی‌ها و لوازم سیسمونی
-        که با دقت و وسواس انتخاب شده‌اند.
+        میراز هوم فروشگاه تخصصی لوازم آشپزخانه است؛ مجموعه‌ای منتخب از سرویس‌های
+        غذاخوری و ظروف پذیرایی، قابلمه و ماهیتابه، ابزار آشپزی و ظروف نگهداری
+        مواد غذایی. هر کالا را با معیار دوام، ایمنی و زیبایی انتخاب می‌کنیم تا
+        آشپزخانه‌ی شما هم در استفاده‌ی روزمره بی‌دغدغه باشد و هم در نگاه اول
+        دلنشین.
       </p>
 
       <!-- ویژگی‌ها -->
       <ul class="jb-about-hero-features">
         <li class="jb-feature-item">
           <span class="jb-feature-icon">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M5 13l4 4L19 7"
+              />
             </svg>
           </span>
-          کیفیت تضمین‌شده
+          انتخاب دقیق، کیفیت تضمین‌شده
         </li>
         <li class="jb-feature-item">
           <span class="jb-feature-icon">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M5 13l4 4L19 7"
+              />
             </svg>
           </span>
-          تنوع بی‌پایان محصولات
+          تنوع گسترده برای هر سلیقه و فضا
         </li>
         <li class="jb-feature-item">
           <span class="jb-feature-icon">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M5 13l4 4L19 7"
+              />
             </svg>
           </span>
-          ارسال به سراسر کشور
+          ارسال ایمن و ضدضربه به سراسر ایران
         </li>
       </ul>
     </div>
@@ -91,23 +124,24 @@ const onImageError = (e) => {
 
 <style scoped>
 /* =========================================================
-   Hero درباره ما - تم پودری
+   Hero درباره ما - پالت میراز هوم (مینیمال)
    ========================================================= */
 
 .jb-about-hero {
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: 40px 32px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 32px;
-  box-shadow: 0 15px 40px rgba(214, 51, 132, 0.12);
+  padding: 24px 32px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 14px;
+  box-shadow: var(--jb-shadow-md);
   position: relative;
   overflow: hidden;
 }
 
-/* حباب‌های تزئینی پس‌زمینه */
+/* هاله‌های تزئینی پس‌زمینه */
 .jb-about-hero::before,
 .jb-about-hero::after {
   content: "";
@@ -120,7 +154,7 @@ const onImageError = (e) => {
 .jb-about-hero::before {
   width: 320px;
   height: 320px;
-  background: radial-gradient(circle, rgba(255, 122, 160, 0.15), transparent 70%);
+  background: radial-gradient(circle, rgba(6, 1, 41, 0.06), transparent 70%);
   top: -120px;
   right: -80px;
 }
@@ -128,7 +162,7 @@ const onImageError = (e) => {
 .jb-about-hero::after {
   width: 220px;
   height: 220px;
-  background: radial-gradient(circle, rgba(214, 51, 132, 0.1), transparent 70%);
+  background: radial-gradient(circle, rgba(6, 1, 41, 0.04), transparent 70%);
   bottom: -60px;
   left: -40px;
 }
@@ -157,46 +191,44 @@ const onImageError = (e) => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 1.5px solid var(--jb-pink-300);
-  border-radius: 999px;
-  color: var(--jb-fuchsia);
+  padding: 6px 14px;
+  color: var(--jb-text-soft);
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: 600;
   width: fit-content;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.12);
 }
 
 .jb-about-hero-badge-dot {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.2);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 2px rgba(6, 1, 41, 0.1);
   animation: jbBadgePulse 2s ease-in-out infinite;
 }
 
 @keyframes jbBadgePulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.2); }
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
 }
 
 /* تیتر */
 .jb-about-hero-title {
   font-size: 1.8rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
   line-height: 1.4;
   letter-spacing: -0.5px;
 }
 
 .jb-about-hero-title-strong {
   display: block;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--brand-navy);
 }
 
 @media (min-width: 768px) {
@@ -207,11 +239,11 @@ const onImageError = (e) => {
 
 /* خط تزئینی */
 .jb-about-hero-divider {
-  width: 90px;
+  width: 80px;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--jb-pink-500), var(--jb-fuchsia), transparent);
-  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.25);
+  background: var(--brand-navy);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 /* متن */
@@ -238,8 +270,8 @@ const onImageError = (e) => {
   align-items: center;
   gap: 10px;
   font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-feature-icon {
@@ -248,11 +280,11 @@ const onImageError = (e) => {
   justify-content: center;
   width: 26px;
   height: 26px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.3);
-  border: 2px solid #fff;
+  border-radius: 6px;
+  background: var(--brand-navy);
+  color: var(--text-primary, #ffffff);
+  box-shadow: var(--jb-shadow-sm);
+  border: 1.5px solid var(--accent-fade, #ffffff);
   flex-shrink: 0;
 }
 
@@ -271,16 +303,21 @@ const onImageError = (e) => {
   width: 100%;
   max-width: 340px;
   padding: 24px;
-  border-radius: 40px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border: 2px dashed var(--jb-pink-300);
-  box-shadow: 0 20px 45px rgba(214, 51, 132, 0.18);
+  border-radius: 12px;
+  background: var(--jb-bg);
+  border: 1.5px solid var(--jb-border);
+  box-shadow: var(--jb-shadow-md);
   animation: jbHeroFloat 4s ease-in-out infinite;
 }
 
 @keyframes jbHeroFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .jb-about-hero-img {
@@ -298,7 +335,7 @@ const onImageError = (e) => {
   top: 50%;
   left: 50%;
   border-radius: 50%;
-  border: 2px dashed;
+  border: 1.5px solid;
   pointer-events: none;
   z-index: 1;
 }
@@ -307,7 +344,7 @@ const onImageError = (e) => {
   width: 90%;
   height: 90%;
   transform: translate(-50%, -50%);
-  border-color: rgba(214, 51, 132, 0.25);
+  border-color: rgba(6, 1, 41, 0.18);
   animation: jbRingRotate 25s linear infinite;
 }
 
@@ -315,19 +352,21 @@ const onImageError = (e) => {
   width: 105%;
   height: 105%;
   transform: translate(-50%, -50%);
-  border-color: rgba(255, 122, 160, 0.18);
+  border-color: rgba(6, 1, 41, 0.1);
   animation: jbRingRotate 35s linear infinite reverse;
 }
 
 @keyframes jbRingRotate {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 /* ===== ریسپانسیو ===== */
 @media (max-width: 640px) {
   .jb-about-hero {
-    padding: 24px 20px;
-    border-radius: 24px;
+    padding: 24px 18px;
+    border-radius: 12px;
     gap: 24px;
   }
 

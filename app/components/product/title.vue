@@ -4,10 +4,23 @@
     <div class="jb-title-row">
       <h1 class="jb-title">{{ title }}</h1>
 
-      <button class="jb-share-btn" @click="shareContent" aria-label="اشتراک‌گذاری">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+      <button
+        class="jb-share-btn"
+        @click="shareContent"
+        aria-label="اشتراک‌گذاری"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+          />
         </svg>
       </button>
     </div>
@@ -66,108 +79,108 @@ const shareContent = async () => {
 
 <style scoped>
 .jb-product-title-block {
+  --title-ink: var(--brand-navy, #060129);
+  --title-line: var(--jb-border-subtle, #e4e4e8);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
 }
 
 .jb-title-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .jb-title {
   flex: 1;
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: var(--jb-text);
-  line-height: 1.7;
-  letter-spacing: -0.3px;
+  min-width: 0;
+  margin: 0;
+  color: var(--title-ink);
+  font-size: clamp(1.25rem, 0.8rem + 1vw, 1.75rem);
+  font-weight: 550;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .jb-share-btn {
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--jb-pink-200);
   border-radius: 12px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  color: var(--jb-fuchsia);
+  /* background: #fff; */
+  color: var(--title-ink);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
-.jb-share-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: transparent;
-  transform: translateY(-2px) rotate(-8deg);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.35);
+@media (hover: hover) {
+  .jb-share-btn:hover {
+    background: var(--jb-pink-100, #f1f1f3);
+    border-color: var(--title-ink);
+  }
 }
 
-/* قیمت */
+.jb-share-btn:focus-visible {
+  outline: 2px solid var(--title-ink);
+  outline-offset: 2px;
+}
+
 .jb-price-row {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 14px 0;
-  border-top: 2px dashed var(--jb-pink-200);
-  border-bottom: 2px dashed var(--jb-pink-200);
+  align-items: center;
+  gap: 8px 12px;
+  padding: 13px 14px;
+  border: 1.5px solid var(--title-line);
+  border-radius: 12px;
+  color: var(--title-ink);
 }
 
 .jb-price-current {
-  font-size: 1.5rem;
-  font-weight: 900;
-  color: var(--jb-pink-700);
-  line-height: 1;
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
+  white-space: nowrap;
+  font-size: clamp(1.4rem, 0.8rem + 1vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
-.jb-price-unit {
-  font-size: 0.82rem;
+.jb-price-unit,
+.jb-price-old {
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--jb-text-muted);
 }
 
 .jb-price-old {
-  font-size: 1rem;
-  color: var(--jb-text-muted);
+  white-space: nowrap;
   text-decoration: line-through;
-  text-decoration-color: #ff4d6d;
-  text-decoration-thickness: 2px;
-  font-weight: 600;
+  text-decoration-color: var(--jb-text-muted, #696973);
 }
 
 .jb-price-discount {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: 999px;
-  font-weight: 900;
-  font-size: 0.8rem;
-  box-shadow: 0 6px 16px rgba(201, 24, 74, 0.4);
-  border: 2px solid rgba(255, 255, 255, 0.6);
+  background: var(--title-ink);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .jb-discount-label {
-  font-size: 0.68rem;
-  opacity: 0.95;
-  font-weight: 700;
-}
-
-@media (min-width: 768px) {
-  .jb-title { font-size: 1.5rem; }
-  .jb-price-current { font-size: 1.75rem; }
+  font-weight: 600;
 }
 </style>

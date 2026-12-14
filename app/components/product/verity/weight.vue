@@ -1,3 +1,4 @@
+<!-- app/components/product/verity/weight.vue -->
 <script setup>
 import { computed, ref, watch } from "vue";
 
@@ -74,11 +75,11 @@ watch(
       return;
     }
     const option = normalizedOptions.value.find(
-      (item) => item.id === newValue || item.value === newValue
+      (item) => item.id === newValue || item.value === newValue,
     );
     selectedOption.value = option ?? null;
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const selectOption = (option) => {
@@ -94,7 +95,9 @@ const selectOption = (option) => {
     <div v-if="label" class="jb-weight-label-row">
       <span class="jb-weight-label-dot"></span>
       <span class="jb-weight-label">{{ label }}</span>
-      <span v-if="showError && !selectedOption" class="jb-weight-error-tag">الزامی</span>
+      <span v-if="showError && !selectedOption" class="jb-weight-error-tag"
+        >الزامی</span
+      >
     </div>
 
     <!-- گرید گزینه‌ها -->
@@ -152,7 +155,7 @@ const selectOption = (option) => {
 
 <style scoped>
 /* =========================================================
-   گزینه‌های تنوع - تم پودری
+   گزینه‌های تنوع - پالت میراز هوم
    ========================================================= */
 
 .jb-weight-block {
@@ -172,23 +175,23 @@ const selectOption = (option) => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg-secondary) 18%, transparent);
 }
 
 .jb-weight-label {
   font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--text-strong);
 }
 
 .jb-weight-error-tag {
   font-size: 0.68rem;
-  font-weight: 800;
-  color: #c9184a;
+  font-weight: 600;
+  color: var(--red);
   padding: 2px 8px;
-  background: #ffe0e8;
-  border-radius: 999px;
+  background: color-mix(in srgb, var(--red) 12%, var(--jb-pink-50));
+  border-radius: 4px;
 }
 
 /* گرید گزینه‌ها */
@@ -205,12 +208,12 @@ const selectOption = (option) => {
   align-items: center;
   justify-content: center;
   padding: 12px 8px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
+  background: var(--jb-pink-50);
+  border: 1.5px solid var(--border-light);
+  border-radius: 6px;
   font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--jb-text-soft);
+  font-weight: 600;
+  color: var(--text);
   cursor: pointer;
   transition: all 0.25s ease;
   font-family: inherit;
@@ -219,40 +222,44 @@ const selectOption = (option) => {
 }
 
 .jb-weight-option:hover:not(.is-disabled):not(.is-selected) {
-  border-color: var(--jb-pink-400);
-  background: var(--jb-pink-50);
-  color: var(--jb-fuchsia);
+  border-color: var(--border);
+  background: var(--brand-sage);
+  color: var(--text);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.15);
+  box-shadow: 0 6px 14px
+    color-mix(in srgb, var(--bg-secondary) 14%, transparent);
 }
 
 /* گزینه انتخاب‌شده */
 .jb-weight-option.is-selected {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--bg-secondary);
+  color: var(--text-primery);
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.45);
+  box-shadow: 0 6px 18px
+    color-mix(in srgb, var(--bg-secondary) 35%, transparent);
   transform: translateY(-2px);
 }
 
-/* گزینه ناموجود */
+/* ناموجود حتی در صورت انتخاب، سطح روشن و تیک سرمه‌ای دارد. */
 .jb-weight-option.is-unavailable {
   opacity: 0.55;
-  background: #f8f4f6;
+  background: var(--jb-pink-100);
+  border-color: var(--jb-border);
+  color: var(--text);
 }
 
 .jb-weight-option.is-unavailable .jb-weight-option-text {
   text-decoration: line-through;
-  text-decoration-color: #ff4d6d;
+  text-decoration-color: var(--red);
   text-decoration-thickness: 2px;
-  color: var(--jb-text-muted);
 }
 
 /* گزینه disabled */
 .jb-weight-option.is-disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
-  background: #f8f4f6;
+  background: var(--jb-pink-100);
+  border-color: var(--jb-border);
 }
 
 /* متن گزینه */
@@ -267,32 +274,33 @@ const selectOption = (option) => {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 26px;
-  height: 26px;
-  color: #ff4d6d;
+  width: 24px;
+  height: 24px;
+  color: var(--red);
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
-/* تیک گزینه انتخاب‌شده (اختیاری) */
+/* تیک گزینه انتخاب‌شده */
 .jb-weight-option-check {
   position: absolute;
   top: 4px;
   left: 4px;
   width: 14px;
   height: 14px;
-  color: #fff;
-  opacity: 0.85;
+  color: inherit;
+  opacity: 0.9;
 }
 
 /* پیام خطا */
 .jb-weight-error-msg {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #c9184a;
+  color: var(--red);
   padding: 6px 12px;
-  background: #ffe0e8;
-  border-radius: 10px;
+  background: color-mix(in srgb, var(--red) 12%, var(--jb-pink-50));
+  border: 1px solid color-mix(in srgb, var(--red) 24%, var(--jb-pink-50));
+  border-radius: 6px;
   display: inline-block;
   width: fit-content;
 }

@@ -17,17 +17,36 @@
       <!-- ============ سبد خالی ============ -->
       <div v-if="cartItems.length === 0" class="jb-cart-card jb-cart-state">
         <div class="jb-state-icon-wrap jb-state-icon-empty">
-          <svg class="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          <svg
+            class="w-14 h-14"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+            />
           </svg>
         </div>
         <h2 class="jb-state-title">سبد خرید شما خالی است</h2>
         <p class="jb-state-desc">هنوز محصولی به سبد خرید اضافه نکرده‌اید</p>
         <NuxtLink to="/products" class="jb-btn-linear mt-4">
           <span>مشاهده محصولات</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
         </NuxtLink>
       </div>
@@ -47,16 +66,28 @@
           </div>
 
           <!-- آیتم‌ها -->
-          <div v-for="item in cartItems" :key="item.id || item.variant_id" class="jb-cart-row">
+          <div
+            v-for="item in cartItems"
+            :key="item.id || item.variant_id"
+            class="jb-cart-row"
+          >
             <!-- تصویر + عنوان -->
             <div class="jb-cart-row-product">
               <div class="jb-cart-row-img-wrap">
-                <img v-if="item.image" :src="resolveImage(item.image)" :alt="item.title" class="jb-cart-row-img" />
+                <img
+                  v-if="item.image"
+                  :src="resolveImage(item.image)"
+                  :alt="item.title"
+                  class="jb-cart-row-img"
+                />
                 <span v-else class="jb-cart-row-img-placeholder">📦</span>
               </div>
 
               <div class="jb-cart-row-info">
-                <nuxt-link :to="`/product/${item.product_id}`" class="jb-cart-row-title">
+                <nuxt-link
+                  :to="`/product/${item.product_id}`"
+                  class="jb-cart-row-title"
+                >
                   {{ item.title }}
                 </nuxt-link>
 
@@ -72,9 +103,18 @@
                 </div>
 
                 <p v-if="item.alert_message" class="jb-cart-alert">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
                   </svg>
                   {{ item.alert_message }}
                 </p>
@@ -87,8 +127,7 @@
               <span class="jb-cell-value">
                 {{
                   (
-                    item.line_original_total ||
-                    item.price * item.quantity
+                    item.line_original_total || item.price * item.quantity
                   ).toLocaleString("fa-IR")
                 }}
                 <span class="jb-cell-unit">تومان</span>
@@ -101,8 +140,7 @@
               <span class="jb-cell-value">
                 {{
                   (
-                    item.line_discount ||
-                    item.price * item.quantity
+                    item.line_discount || item.price * item.quantity
                   ).toLocaleString("fa-IR")
                 }}
                 <span class="jb-cell-unit">تومان</span>
@@ -113,11 +151,19 @@
             <div class="jb-cart-row-cell">
               <span class="jb-cell-label">تعداد:</span>
               <div class="jb-qty">
-                <button @click="increaseQuantity(item.id || item.variant_id)" class="jb-qty-btn" aria-label="افزایش">
+                <button
+                  @click="increaseQuantity(item.id || item.variant_id)"
+                  class="jb-qty-btn"
+                  aria-label="افزایش"
+                >
                   <Plus :size="14" />
                 </button>
                 <span class="jb-qty-value">{{ item.quantity }}</span>
-                <button @click="decreaseQuantity(item.id || item.variant_id)" class="jb-qty-btn" aria-label="کاهش">
+                <button
+                  @click="decreaseQuantity(item.id || item.variant_id)"
+                  class="jb-qty-btn"
+                  aria-label="کاهش"
+                >
                   <Minus :size="14" />
                 </button>
               </div>
@@ -129,8 +175,7 @@
               <span class="jb-cell-value-final">
                 {{
                   (
-                    item.line_final_total ||
-                    item.price * item.quantity
+                    item.line_final_total || item.price * item.quantity
                   ).toLocaleString("fa-IR")
                 }}
                 <span class="jb-cell-unit">تومان</span>
@@ -140,7 +185,11 @@
             <!-- حذف -->
             <div class="jb-cart-row-cell jb-cell-remove">
               <span class="jb-cell-label">حذف آیتم:</span>
-              <button @click="removeItem(item.id || item.variant_id)" class="jb-cart-remove-btn" aria-label="حذف">
+              <button
+                @click="removeItem(item.id || item.variant_id)"
+                class="jb-cart-remove-btn"
+                aria-label="حذف"
+              >
                 <Trash2 :size="18" />
               </button>
             </div>
@@ -152,32 +201,69 @@
           <!-- ستون راست: کوپن -->
           <form @submit="applyCoupon" class="jb-coupon-form">
             <div class="jb-coupon-title">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                />
               </svg>
               <span>کد تخفیف دارید؟</span>
             </div>
 
             <div class="jb-coupon-input-row">
-              <input v-model="couponCode" class="jb-coupon-input" type="text"
-                placeholder="کد تخفیف خود را وارد کنید ..." :disabled="isCheckingCoupon" />
-              <button type="submit" class="jb-btn-linear jb-coupon-btn" :disabled="isCheckingCoupon">
+              <input
+                v-model="couponCode"
+                class="jb-coupon-input"
+                type="text"
+                placeholder="کد تخفیف خود را وارد کنید ..."
+                :disabled="isCheckingCoupon"
+              />
+              <button
+                type="submit"
+                class="jb-btn-linear jb-coupon-btn"
+                :disabled="isCheckingCoupon"
+              >
                 {{ isCheckingCoupon ? "بررسی..." : "اعمال" }}
               </button>
             </div>
 
             <p v-if="couponError" class="jb-coupon-error">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
               {{ couponError }}
             </p>
 
             <p v-if="couponDiscount > 0" class="jb-coupon-success">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
               تخفیف کوپن: {{ couponDiscount.toLocaleString("fa-IR") }} تومان
             </p>
@@ -222,7 +308,13 @@
         </div>
 
         <!-- ============ رزروهای فعال ============ -->
-        <div v-if="isLoggedIn && (isLoadingReservations || activeReservations.length > 0)" class="jb-reservations-box">
+        <div
+          v-if="
+            isLoggedIn &&
+            (isLoadingReservations || activeReservations.length > 0)
+          "
+          class="jb-reservations-box"
+        >
           <!-- Loading -->
           <div v-if="isLoadingReservations" class="jb-res-loading">
             <div class="jb-res-spinner"></div>
@@ -237,7 +329,8 @@
                   رزروهای فعال شما
                 </h3>
                 <p class="jb-res-desc">
-                  در صورت تمایل می‌توانید یکی از رزروهای خود را برای ادامه سفارش انتخاب کنید.
+                  در صورت تمایل می‌توانید یکی از رزروهای خود را برای ادامه سفارش
+                  انتخاب کنید.
                 </p>
               </div>
 
@@ -247,14 +340,24 @@
             </div>
 
             <div class="jb-res-grid">
-              <button v-for="reservation in activeReservations" :key="reservation.id" type="button"
-                @click="selectReservation(reservation)" class="jb-res-card"
-                :class="{ 'is-selected': selectedReservation === reservation.id }">
+              <button
+                v-for="reservation in activeReservations"
+                :key="reservation.id"
+                type="button"
+                @click="selectReservation(reservation)"
+                class="jb-res-card"
+                :class="{
+                  'is-selected': selectedReservation === reservation.id,
+                }"
+              >
                 <div class="jb-res-card-top">
                   <div class="jb-res-card-info">
                     <!-- رادیو -->
                     <div class="jb-res-radio">
-                      <div v-if="selectedReservation === reservation.id" class="jb-res-radio-dot"></div>
+                      <div
+                        v-if="selectedReservation === reservation.id"
+                        class="jb-res-radio-dot"
+                      ></div>
                     </div>
 
                     <div>
@@ -269,7 +372,9 @@
 
                   <div class="jb-res-card-price">
                     <div class="jb-res-card-price-amount">
-                      {{ Number(reservation.total || 0).toLocaleString("fa-IR") }}
+                      {{
+                        Number(reservation.total || 0).toLocaleString("fa-IR")
+                      }}
                     </div>
                     <div class="jb-res-card-price-unit">تومان</div>
                   </div>
@@ -286,10 +391,24 @@
 
             <!-- بدون رزرو -->
             <div class="jb-res-no-reservation">
-              <button type="button" @click="selectReservation(null)" class="jb-res-no-btn"
-                :class="{ 'is-active': selectedReservation === null }">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              <button
+                type="button"
+                @click="selectReservation(null)"
+                class="jb-res-no-btn"
+                :class="{ 'is-active': selectedReservation === null }"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="3"
+                    d="M5 13l4 4L19 7"
+                  />
                 </svg>
                 بدون استفاده از رزرو ادامه می‌دهم
               </button>
@@ -299,10 +418,23 @@
 
         <!-- ============ دکمه ادامه ============ -->
         <div class="jb-cart-continue">
-          <button @click="goToShipping" class="jb-btn-linear jb-cart-continue-btn">
+          <button
+            @click="goToShipping"
+            class="jb-btn-linear jb-cart-continue-btn"
+          >
             <span>ادامه فرایند</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
           </button>
         </div>
@@ -372,7 +504,7 @@ const { data: cartData, refresh: refreshCart } = await useAsyncData(
     } finally {
       loading.value = false;
     }
-  }
+  },
 );
 
 watch(
@@ -384,7 +516,7 @@ watch(
       }, 300);
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const formatReservationDate = (date) => {
@@ -396,7 +528,11 @@ const formatReservationDate = (date) => {
   }
 };
 
-watch(() => cartData.value?.items, () => { }, { deep: true });
+watch(
+  () => cartData.value?.items,
+  () => {},
+  { deep: true },
+);
 
 onMounted(async () => {
   await loadActiveReservations();
@@ -452,7 +588,7 @@ const loadActiveReservations = async () => {
         try {
           const parsed = JSON.parse(saved);
           const exists = activeReservations.value.some(
-            (reservation) => reservation.id === parsed.order_id
+            (reservation) => reservation.id === parsed.order_id,
           );
           if (exists) {
             selectedReservation.value = parsed.order_id;
@@ -497,7 +633,7 @@ const selectReservation = (reservation) => {
         reserved_until: reservation.reserved_until,
         total: reservation.total,
         selected_at: new Date().toISOString(),
-      })
+      }),
     );
   }
 };
@@ -580,7 +716,7 @@ const cartItems = computed(() => {
   return normalized;
 });
 
-watch(cartItems, () => { }, { deep: true, immediate: true });
+watch(cartItems, () => {}, { deep: true, immediate: true });
 
 const subtotal = computed(() => {
   return cartData.value?.summary?.subtotal || 0;
@@ -609,7 +745,7 @@ const updateCartSummaryStorage = () => {
 
   const totalQuantity = cartItems.value.reduce(
     (sum, item) => sum + (Number(item.quantity) || 0),
-    0
+    0,
   );
 
   const cartSummary = {
@@ -631,14 +767,16 @@ watch(
   () => {
     updateCartSummaryStorage();
   },
-  { deep: true, immediate: true }
+  { deep: true, immediate: true },
 );
 
 const increaseQuantity = async (id) => {
   const token = process.client ? localStorage.getItem("auth-token") : null;
 
   if (!token) {
-    const item = cartStore.items.find((i) => i.id === id || i.variant_id === id);
+    const item = cartStore.items.find(
+      (i) => i.id === id || i.variant_id === id,
+    );
     if (item) {
       cartStore.increaseQuantity(item.variant_id);
       await refreshCart();
@@ -660,7 +798,9 @@ const decreaseQuantity = async (id) => {
   const token = process.client ? localStorage.getItem("auth-token") : null;
 
   if (!token) {
-    const item = cartStore.items.find((i) => i.id === id || i.variant_id === id);
+    const item = cartStore.items.find(
+      (i) => i.id === id || i.variant_id === id,
+    );
     if (item) {
       cartStore.decreaseQuantity(item.variant_id);
       await refreshCart();
@@ -683,7 +823,9 @@ const removeItem = async (id) => {
   const token = process.client ? localStorage.getItem("auth-token") : null;
 
   if (!token) {
-    const item = cartStore.items.find((i) => i.id === id || i.variant_id === id);
+    const item = cartStore.items.find(
+      (i) => i.id === id || i.variant_id === id,
+    );
     if (item) {
       cartStore.removeItem(item.variant_id);
       await refreshCart();
@@ -732,7 +874,7 @@ const applyCoupon = async (event) => {
 const goToShipping = () => {
   const totalQuantity = cartItems.value.reduce(
     (sum, item) => sum + (Number(item.quantity) || 0),
-    0
+    0,
   );
 
   const cartSummary = {
@@ -760,19 +902,19 @@ const goToShipping = () => {
 };
 
 useSeoMeta({
-  title: 'سبد خرید | سیسمونی جاوید',
-  description: 'مشاهده و مدیریت سبد خرید در فروشگاه سیسمونی جاوید.',
-  robots: 'noindex, nofollow', // 🔴 مهم‌ترین خط
-})
+  title: "سبد خرید | سیسمونی جاوید",
+  description: "مشاهده و مدیریت سبد خرید در فروشگاه سیسمونی جاوید.",
+  robots: "noindex, nofollow", // 🔴 مهم‌ترین خط
+});
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://sismonijavid.ir/cart' }],
-})
+  link: [{ rel: "canonical", href: "https://mirazhome.ir/cart" }],
+});
 </script>
 
 <style scoped>
 /* =========================================================
-   صفحه سبد خرید - تم پودری
+   صفحه سبد خرید - پالت مینیمال میراز هوم
    ========================================================= */
 
 .jb-cart-page {
@@ -781,11 +923,11 @@ useHead({
 
 /* ===== کارت اصلی ===== */
 .jb-cart-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 26px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1);
+  box-shadow: var(--jb-shadow-md);
   margin-bottom: 24px;
 }
 
@@ -811,34 +953,36 @@ useHead({
 }
 
 .jb-state-icon-empty {
-  width: 100px;
-  height: 100px;
+  width: 90px;
+  height: 90px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 3px dashed var(--jb-pink-300);
-  color: var(--jb-pink-400);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--accent-fade, #ffffff),
+    var(--jb-bg)
+  );
+  border: 1.5px solid var(--jb-border);
+  color: var(--brand-navy);
   animation: jbEmptyFloat 3s ease-in-out infinite;
 }
 
 @keyframes jbEmptyFloat {
-
   0%,
   100% {
     transform: translateY(0);
   }
-
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
 }
 
 .jb-state-title {
   font-size: 1.05rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-state-desc {
@@ -862,12 +1006,19 @@ useHead({
   grid-template-columns: minmax(0, 3fr) 1fr 1fr 1fr 1.1fr 60px;
   gap: 10px;
   padding: 12px 16px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    var(--accent-fade, #ffffff),
+    var(--jb-bg)
+  );
+  background: var(--jb-bg);
+
+  border-radius: 8px;
   font-size: 0.8rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
   text-align: center;
+  border: 1px solid var(--jb-border);
 }
 
 .jb-cart-list-header span:first-child {
@@ -886,15 +1037,15 @@ useHead({
   grid-template-columns: 1fr;
   gap: 12px;
   padding: 14px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 18px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
   transition: all 0.25s ease;
 }
 
 .jb-cart-row:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.14);
+  border-color: var(--jb-pink-300);
+  box-shadow: var(--jb-shadow-md);
   transform: translateY(-2px);
 }
 
@@ -916,15 +1067,19 @@ useHead({
 
 .jb-cart-row-img-wrap {
   flex-shrink: 0;
-  width: 84px;
-  height: 84px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #fff5f8, #ffe0eb);
-  border: 2px solid var(--jb-pink-100);
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    var(--accent-fade, #ffffff),
+    var(--jb-bg)
+  );
+  border: 1.5px solid var(--jb-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5px;
+  padding: 4px;
   overflow: hidden;
 }
 
@@ -932,11 +1087,11 @@ useHead({
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .jb-cart-row-img-placeholder {
-  font-size: 2rem;
+  font-size: 1.8rem;
 }
 
 .jb-cart-row-info {
@@ -949,8 +1104,8 @@ useHead({
 
 .jb-cart-row-title {
   font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
   line-height: 1.6;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -961,7 +1116,7 @@ useHead({
 }
 
 .jb-cart-row-title:hover {
-  color: var(--jb-fuchsia);
+  color: var(--jb-text-soft);
 }
 
 /* چیپ ویژگی‌ها */
@@ -975,10 +1130,10 @@ useHead({
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 999px;
+  padding: 3px 8px;
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border);
+  border-radius: 4px;
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -988,8 +1143,8 @@ useHead({
 }
 
 .jb-cart-attr-value {
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  color: var(--brand-navy);
+  font-weight: 600;
 }
 
 /* هشدار */
@@ -997,11 +1152,11 @@ useHead({
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  background: linear-gradient(135deg, #ffe0e8, #ffc2d6);
-  border: 1.5px solid #ff9db8;
-  border-radius: 10px;
-  color: #c9184a;
+  padding: 5px 10px;
+  background: rgba(179, 38, 30, 0.08);
+  border: 1px solid rgba(179, 38, 30, 0.25);
+  border-radius: 6px;
+  color: var(--red, #b3261e);
   font-size: 0.75rem;
   font-weight: 700;
   width: fit-content;
@@ -1015,7 +1170,7 @@ useHead({
   justify-content: space-between;
   font-size: 0.82rem;
   padding: 8px 0;
-  border-top: 1.5px dashed var(--jb-pink-100);
+  border-top: 1px solid var(--jb-border-subtle);
 }
 
 @media (min-width: 768px) {
@@ -1043,8 +1198,8 @@ useHead({
 }
 
 .jb-cell-value {
-  color: var(--jb-text);
-  font-weight: 800;
+  color: var(--brand-navy);
+  font-weight: 600;
 }
 
 .jb-cell-unit {
@@ -1056,13 +1211,13 @@ useHead({
 
 /* تخفیف */
 .jb-cell-discount .jb-cell-value {
-  color: #16a34a;
+  color: var(--jb-text-soft);
 }
 
 /* قیمت نهایی */
 .jb-cell-final .jb-cell-value-final {
-  color: var(--jb-pink-700);
-  font-weight: 900;
+  color: var(--brand-navy);
+  font-weight: 600;
   font-size: 0.9rem;
   display: inline-flex;
   align-items: baseline;
@@ -1073,9 +1228,9 @@ useHead({
 .jb-qty {
   display: inline-flex;
   align-items: center;
-  background: #fff;
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 10px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
   overflow: hidden;
   height: 32px;
 }
@@ -1088,24 +1243,24 @@ useHead({
   justify-content: center;
   background: transparent;
   border: none;
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .jb-qty-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
 }
 
 .jb-qty-value {
   min-width: 30px;
   text-align: center;
   font-size: 0.82rem;
-  font-weight: 900;
-  color: var(--jb-text);
-  border-left: 1.5px dashed var(--jb-pink-200);
-  border-right: 1.5px dashed var(--jb-pink-200);
+  font-weight: 600;
+  color: var(--brand-navy);
+  border-left: 1px solid var(--jb-border);
+  border-right: 1px solid var(--jb-border);
   line-height: 32px;
 }
 
@@ -1121,25 +1276,25 @@ useHead({
 }
 
 .jb-cart-remove-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: #fff5f8;
-  border: 1.5px solid #ffb8c8;
-  color: #c9184a;
+  border-radius: 6px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid rgba(179, 38, 30, 0.25);
+  color: var(--red, #b3261e);
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-cart-remove-btn:hover {
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
+  background: var(--red, #b3261e);
+  color: var(--text-primery, #ffffff);
   border-color: transparent;
-  transform: scale(1.08);
-  box-shadow: 0 6px 16px rgba(201, 24, 74, 0.35);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(179, 38, 30, 0.25);
 }
 
 /* =========================================================
@@ -1151,9 +1306,13 @@ useHead({
   gap: 20px;
   margin-top: 24px;
   padding: 20px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border: 2px dashed var(--jb-pink-300);
-  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    var(--accent-fade, #ffffff),
+    var(--jb-bg)
+  );
+  border: 1px solid var(--jb-border);
+  border-radius: 10px;
 }
 
 @media (min-width: 768px) {
@@ -1178,12 +1337,12 @@ useHead({
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-coupon-title svg {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
 
 .jb-coupon-input-row {
@@ -1200,13 +1359,13 @@ useHead({
 
 .jb-coupon-input {
   flex: 1;
-  padding: 11px 14px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--jb-text);
+  color: var(--brand-navy);
   outline: none;
   transition: all 0.25s ease;
   font-family: inherit;
@@ -1218,8 +1377,8 @@ useHead({
 }
 
 .jb-coupon-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.08);
 }
 
 .jb-coupon-input:disabled {
@@ -1229,9 +1388,11 @@ useHead({
 
 .jb-coupon-btn {
   justify-content: center;
-  padding: 11px 24px !important;
+  padding: 10px 22px !important;
   font-size: 0.85rem !important;
   white-space: nowrap;
+  background: linear-gradient(135deg, var(--brand-navy), var(--jb-pink-500));
+  border-radius: 6px;
 }
 
 .jb-coupon-btn:disabled {
@@ -1243,12 +1404,13 @@ useHead({
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #c9184a;
+  color: var(--red, #b3261e);
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 8px 12px;
-  background: #ffe0e8;
-  border-radius: 10px;
+  padding: 6px 12px;
+  background: rgba(179, 38, 30, 0.08);
+  border: 1px solid rgba(179, 38, 30, 0.25);
+  border-radius: 6px;
   width: fit-content;
 }
 
@@ -1256,12 +1418,13 @@ useHead({
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #16a34a;
+  color: var(--jb-text-soft);
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 8px 12px;
-  background: #dcfce7;
-  border-radius: 10px;
+  padding: 6px 12px;
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border);
+  border-radius: 6px;
   width: fit-content;
 }
 
@@ -1288,8 +1451,8 @@ useHead({
 }
 
 .jb-summary-value {
-  color: var(--jb-text);
-  font-weight: 900;
+  color: var(--brand-navy);
+  font-weight: 600;
   display: inline-flex;
   align-items: baseline;
   gap: 3px;
@@ -1302,12 +1465,12 @@ useHead({
 }
 
 .jb-summary-value-discount {
-  color: #16a34a;
+  color: var(--jb-text-soft);
 }
 
 .jb-summary-divider {
   height: 0;
-  border-top: 1.5px dashed var(--jb-pink-300);
+  border-top: 1px solid var(--jb-border-subtle);
   margin: 4px 0;
 }
 
@@ -1317,14 +1480,14 @@ useHead({
 
 .jb-summary-label-total {
   font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-summary-value-total {
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: var(--jb-pink-700);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--brand-navy);
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
@@ -1336,9 +1499,13 @@ useHead({
 .jb-reservations-box {
   margin-top: 24px;
   padding: 20px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    var(--accent-fade, #ffffff),
+    var(--jb-bg)
+  );
+  border: 1.5px solid var(--jb-border);
+  border-radius: 10px;
 }
 
 .jb-res-loading {
@@ -1353,8 +1520,8 @@ useHead({
 .jb-res-spinner {
   width: 20px;
   height: 20px;
-  border: 3px solid var(--jb-pink-200);
-  border-top-color: var(--jb-fuchsia);
+  border: 2.5px solid var(--jb-border);
+  border-top-color: var(--brand-navy);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -1380,16 +1547,16 @@ useHead({
   align-items: center;
   gap: 8px;
   font-size: 1rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-res-title-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.1);
 }
 
 .jb-res-desc {
@@ -1403,14 +1570,13 @@ useHead({
 .jb-res-count {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  padding: 5px 12px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
   font-size: 0.75rem;
-  font-weight: 900;
-  border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  box-shadow: var(--jb-shadow-sm);
   white-space: nowrap;
 }
 
@@ -1429,27 +1595,27 @@ useHead({
 
 /* کارت رزرو */
 .jb-res-card {
-  padding: 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 18px;
+  padding: 14px 16px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   font-family: inherit;
   text-align: right;
   width: 100%;
 }
 
 .jb-res-card:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.15);
+  border-color: var(--jb-pink-300);
+  box-shadow: var(--jb-shadow-md);
   transform: translateY(-2px);
 }
 
 .jb-res-card.is-selected {
-  border-color: var(--jb-fuchsia);
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
+  border-color: var(--brand-navy);
+  background: var(--jb-bg);
+  box-shadow: var(--jb-shadow-md);
 }
 
 .jb-res-card-top {
@@ -1468,33 +1634,32 @@ useHead({
 /* رادیو */
 .jb-res-radio {
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 2.5px solid var(--jb-pink-300);
+  border: 2px solid var(--jb-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 .jb-res-card.is-selected .jb-res-radio {
-  border-color: var(--jb-fuchsia);
-  background: rgba(214, 51, 132, 0.08);
+  border-color: var(--brand-navy);
+  background: rgba(6, 1, 41, 0.06);
 }
 
 .jb-res-radio-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 2px 6px rgba(214, 51, 132, 0.4);
+  background: var(--brand-navy);
 }
 
 .jb-res-card-title {
   font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-res-card-sub {
@@ -1511,8 +1676,8 @@ useHead({
 
 .jb-res-card-price-amount {
   font-size: 1rem;
-  font-weight: 900;
-  color: var(--jb-pink-700);
+  font-weight: 600;
+  color: var(--brand-navy);
   line-height: 1.1;
 }
 
@@ -1527,9 +1692,9 @@ useHead({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1.5px dashed var(--jb-pink-200);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--jb-border-subtle);
   font-size: 0.78rem;
 }
 
@@ -1539,44 +1704,44 @@ useHead({
 }
 
 .jb-res-card-bottom-value {
-  color: var(--jb-text);
-  font-weight: 800;
+  color: var(--brand-navy);
+  font-weight: 600;
 }
 
 /* بدون رزرو */
 .jb-res-no-reservation {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1.5px dashed var(--jb-pink-300);
+  border-top: 1px solid var(--jb-border-subtle);
 }
 
 .jb-res-no-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 12px;
+  padding: 9px 16px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--jb-text-soft);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   font-family: inherit;
 }
 
 .jb-res-no-btn:hover {
-  border-color: var(--jb-pink-400);
-  background: var(--jb-pink-50);
-  color: var(--jb-fuchsia);
+  border-color: var(--jb-pink-300);
+  background: var(--jb-bg);
+  color: var(--brand-navy);
 }
 
 .jb-res-no-btn.is-active {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 /* =========================================================
@@ -1589,8 +1754,10 @@ useHead({
 }
 
 .jb-cart-continue-btn {
-  padding: 14px 32px !important;
+  padding: 12px 28px !important;
   font-size: 0.92rem !important;
+  background: linear-gradient(135deg, var(--brand-navy), var(--jb-pink-500));
+  border-radius: 8px;
 }
 
 /* =========================================================
@@ -1599,7 +1766,7 @@ useHead({
 @media (max-width: 768px) {
   .jb-cart-card {
     padding: 16px;
-    border-radius: 20px;
+    border-radius: 10px;
   }
 
   .jb-cart-row {
@@ -1607,13 +1774,13 @@ useHead({
   }
 
   .jb-cart-row-img-wrap {
-    width: 72px;
-    height: 72px;
+    width: 70px;
+    height: 70px;
   }
 
   .jb-cart-summary-box {
     padding: 16px;
-    border-radius: 18px;
+    border-radius: 8px;
   }
 
   .jb-summary-list {

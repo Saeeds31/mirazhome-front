@@ -4,9 +4,18 @@
     <div class="jb-wallet-header">
       <h3 class="jb-wallet-header-title">
         <span class="jb-wallet-header-icon">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-              d="M3 10h18M5 6h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z" />
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.2"
+              d="M3 10h18M5 6h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"
+            />
           </svg>
         </span>
         کیف پول
@@ -65,32 +74,74 @@
             </label>
             <div class="jb-input-wrap">
               <span class="jb-input-icon">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
               </span>
-              <input id="amount" v-model.number="chargeAmount" type="number" min="10000" step="1000"
-                class="jb-form-input" placeholder="حداقل 10,000 تومان" required />
+              <input
+                id="amount"
+                v-model.number="chargeAmount"
+                type="number"
+                min="10000"
+                step="1000"
+                class="jb-form-input"
+                placeholder="حداقل 10,000 تومان"
+                required
+              />
             </div>
             <p class="jb-form-hint">
               مبلغ را به تومان وارد کنید (حداقل ۱۰,۰۰۰ تومان)
             </p>
           </div>
 
-          <button type="submit" :disabled="isCharging || !chargeAmount || chargeAmount < 10000"
-            class="jb-btn-linear jb-charge-btn">
+          <button
+            type="submit"
+            data-button-plain
+            class="jb-charge-btn"
+            :disabled="isCharging || !chargeAmount || chargeAmount < 10000"
+          >
             <span v-if="!isCharging" class="jb-charge-btn-inner">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M12 4v16m8-8H4"
+                />
               </svg>
               شارژ کیف پول
             </span>
             <span v-else class="jb-charge-btn-inner">
               <svg class="jb-spinner" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-                <path class="opacity-75" fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  fill="none"
+                />
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
               </svg>
               در حال انتقال به درگاه...
             </span>
@@ -115,9 +166,18 @@
         <!-- خالی -->
         <div v-else-if="transactions.length === 0" class="jb-state-empty">
           <div class="jb-empty-icon">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            <svg
+              class="w-8 h-8"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
             </svg>
           </div>
           <span>هیچ تراکنشی یافت نشد</span>
@@ -125,15 +185,24 @@
 
         <!-- لیست تراکنش‌ها -->
         <div v-else class="jb-transactions-list">
-          <div v-for="transaction in transactions" :key="transaction.id" class="jb-transaction-item" :class="transaction.type === 'credit'
-              ? 'is-credit'
-              : transaction.type === 'purchase'
-                ? 'is-purchase'
-                : 'is-debit'
-            ">
+          <div
+            v-for="transaction in transactions"
+            :key="transaction.id"
+            class="jb-transaction-item"
+            :class="
+              transaction.type === 'credit'
+                ? 'is-credit'
+                : transaction.type === 'purchase'
+                  ? 'is-purchase'
+                  : 'is-debit'
+            "
+          >
             <div class="jb-transaction-inner">
               <div class="jb-transaction-icon-wrap">
-                <component :is="getTransactionIcon(transaction.type)" class="w-4 h-4" />
+                <component
+                  :is="getTransactionIcon(transaction.type)"
+                  class="w-4 h-4"
+                />
               </div>
 
               <div class="jb-transaction-info">
@@ -148,15 +217,20 @@
             </div>
 
             <div class="jb-transaction-amount-wrap">
-              <p class="jb-transaction-amount" :class="transaction.type === 'credit'
-                  ? 'is-credit'
-                  : 'is-debit'
-                ">
+              <p
+                class="jb-transaction-amount"
+                :class="
+                  transaction.type === 'credit' ? 'is-credit' : 'is-debit'
+                "
+              >
                 {{ transaction.type === "credit" ? "+" : "-" }}
                 {{ transaction.amount?.toLocaleString() }}
                 <span class="jb-transaction-unit">تومان</span>
               </p>
-              <span class="jb-transaction-status" :class="`status-${transaction.status}`">
+              <span
+                class="jb-transaction-status"
+                :class="`status-${transaction.status}`"
+              >
                 {{ getStatusText(transaction.status) }}
               </span>
             </div>
@@ -198,7 +272,7 @@ const { data: walletData, refresh: refreshWallet } = await useAsyncData(
   {
     lazy: true,
     server: false,
-  }
+  },
 );
 
 const { data: transactionsData, refresh: refreshTransactions } =
@@ -215,13 +289,11 @@ const { data: transactionsData, refresh: refreshTransactions } =
     {
       lazy: true,
       server: false,
-    }
+    },
   );
 
 const wallet = computed(() => walletData.value?.data || null);
-const transactions = computed(
-  () => transactionsData.value?.transactions || []
-);
+const transactions = computed(() => transactionsData.value?.transactions || []);
 
 const chargeAmount = ref(null);
 const isCharging = ref(false);
@@ -292,629 +364,439 @@ function getStatusText(status) {
 }
 
 useSeoMeta({
-  title: () => 'کیف پول پنل کاربری | سیسمونی جاوید',
-  description: ' کیف پول کاربر در پنل اختصاصی',
-  robots: 'noindex, nofollow',
-})
+  title: () => "کیف پول پنل کاربری | سیسمونی جاوید",
+  description: " کیف پول کاربر در پنل اختصاصی",
+  robots: "noindex, nofollow",
+});
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://sismonijavid.ir/panel/wallet' }],
+  link: [{ rel: "canonical", href: "https://mirazhome.ir/panel/wallet" }],
   // 🔹 جلوگیری از ایندکس شدن با متا تگ اضافی برای اطمینان بیشتر
   meta: [
-    { name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet' },
+    { name: "robots", content: "noindex, nofollow, noarchive, nosnippet" },
   ],
-})
+});
 </script>
 
 <style scoped>
-/* =========================================================
-   صفحه کیف پول - تم پودری
-   ========================================================= */
-
+/* کیف پول پنل — پالت میراز هوم */
 .jb-wallet-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1);
-}
+  --wallet-ink: var(--brand-navy, #060129);
+  --wallet-hover: var(--bg-secondary-fade, #100b33);
+  --wallet-white: var(--accent-fade, #fff);
+  --wallet-on-navy: var(--text-primery, #fff);
+  --wallet-line: var(--jb-border-subtle, #dcdcde);
+  --wallet-edge: var(--jb-pink-300, #8e8e95);
+  --wallet-gray: var(--jb-pink-100, #dcdcde);
+  --wallet-soft: rgb(6 1 41 / 4%);
+  --wallet-error: var(--red, #b3261e);
 
-/* ===== هدر ===== */
-.jb-wallet-header {
-  margin-bottom: 4px;
+  min-inline-size: 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--jb-pink-200);
+  border-radius: 12px;
+  background: var(--wallet-white);
+  color: var(--wallet-ink);
+  box-shadow: var(--jb-shadow-sm, 0 4px 14px rgb(6 1 41 / 4%));
 }
 
 .jb-wallet-header-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  gap: 10px;
+  margin: 0;
+  color: var(--wallet-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.jb-wallet-header-icon,
+.jb-balance-icon,
+.jb-transaction-icon-wrap,
+.jb-empty-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 8px;
 }
 
 .jb-wallet-header-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  inline-size: 36px;
+  block-size: 36px;
+  background: var(--wallet-ink);
+  color: var(--wallet-on-navy);
 }
 
-/* خط بریده‌بریده */
 .jb-divider {
-  height: 0;
-  border-top: 2px dashed var(--jb-pink-200);
-  margin: 16px 0 24px;
-  position: relative;
+  margin-block: 16px 20px;
+  border-block-start: 1px solid var(--wallet-line);
 }
 
-.jb-divider::before,
-.jb-divider::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 3px #fff;
+.jb-wallet-body,
+.jb-charge-form,
+.jb-transactions-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
 
-.jb-divider::before {
-  right: -4px;
-}
-
-.jb-divider::after {
-  left: -4px;
-}
-
-/* ===== بدنه ===== */
-.jb-wallet-body {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* =========================================================
-   کارت موجودی
-   ========================================================= */
+/* موجودی */
 .jb-balance-card {
-  position: relative;
-  padding: 24px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, var(--jb-pink-500) 0%, var(--jb-fuchsia) 100%);
-  color: #fff;
-  overflow: hidden;
-  box-shadow: 0 15px 35px rgba(214, 51, 132, 0.35);
+  padding: clamp(16px, 4vw, 24px);
+  border-radius: 10px;
+  background: var(--wallet-ink);
+  color: var(--wallet-on-navy);
 }
 
 .jb-balance-inner {
-  position: relative;
-  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+}
+
+.jb-balance-inner > div:first-child {
+  min-inline-size: 0;
+}
+
+.jb-balance-label,
+.jb-balance-value,
+.jb-balance-unit {
+  color: var(--wallet-on-navy);
 }
 
 .jb-balance-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 10px;
-}
-
-.jb-balance-label-icon {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+  margin: 0 0 6px;
+  font-size: 0.825rem;
+  font-weight: 600;
 }
 
 .jb-balance-value {
-  font-size: 1.8rem;
-  font-weight: 900;
-  line-height: 1.1;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  letter-spacing: -0.5px;
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .jb-balance-unit {
-  font-size: 0.85rem;
+  margin-inline-start: 4px;
+  font-size: 0.8rem;
   font-weight: 600;
-  opacity: 0.9;
 }
 
 .jb-balance-icon {
-  width: 58px;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  color: #fff;
-  flex-shrink: 0;
-  animation: jbWalletFloat 3s ease-in-out infinite;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  background: rgb(255 255 255 / 10%);
 }
 
-@keyframes jbWalletFloat {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-6px);
-  }
+.jb-balance-bubble,
+.jb-balance-label-icon,
+.jb-form-dot,
+.jb-title-dot {
+  display: none;
 }
 
-/* حباب‌های تزئینی */
-.jb-balance-bubble {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-}
-
-.jb-balance-bubble-1 {
-  width: 140px;
-  height: 140px;
-  top: -50px;
-  right: -40px;
-}
-
-.jb-balance-bubble-2 {
-  width: 90px;
-  height: 90px;
-  bottom: -30px;
-  left: -20px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-/* =========================================================
-   فرم شارژ
-   ========================================================= */
-.jb-charge-box {
-  padding: 20px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 20px;
+/* فرم شارژ */
+.jb-charge-box,
+.jb-transactions-box {
+  min-inline-size: 0;
+  padding: clamp(12px, 2.5vw, 18px);
+  border: 1px solid var(--wallet-line);
+  border-radius: 10px;
+  background: var(--wallet-soft);
 }
 
 .jb-section-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  margin: 0 0 14px;
   font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--jb-text);
-  margin-bottom: 16px;
-}
-
-.jb-title-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
-}
-
-.jb-charge-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  font-weight: 600;
 }
 
 .jb-form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
 }
 
 .jb-form-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--jb-text);
-}
-
-.jb-form-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 2px rgba(214, 51, 132, 0.18);
+  font-weight: 700;
 }
 
 .jb-input-wrap {
   position: relative;
-  display: flex;
-  align-items: center;
 }
 
 .jb-input-icon {
   position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  color: var(--jb-fuchsia);
+  inset-block: 0;
+  inset-inline-start: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--wallet-ink);
   pointer-events: none;
-  z-index: 1;
-  transition: all 0.25s ease;
 }
 
 .jb-form-input {
-  width: 100%;
-  padding: 13px 54px 13px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: var(--jb-text);
-  outline: none;
-  transition: all 0.25s ease;
-  font-family: inherit;
-  text-align: right;
-  direction: ltr;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  padding-inline-start: 38px;
+  border: 1px solid var(--wallet-edge);
+  border-radius: 8px;
+  background: var(--wallet-white);
+  color: var(--wallet-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  transition: border-color 160ms ease;
 }
 
 .jb-form-input::placeholder {
-  color: var(--jb-text-muted);
-  font-weight: 500;
-  direction: rtl;
+  color: var(--jb-text-muted, #696973);
+  opacity: 1;
 }
 
 .jb-form-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
-}
-
-.jb-input-wrap:focus-within .jb-input-icon {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
-}
-
-/* حذف فلش‌های اینپوت عدد */
-.jb-form-input::-webkit-outer-spin-button,
-.jb-form-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.jb-form-input[type="number"] {
-  -moz-appearance: textfield;
+  border-color: var(--wallet-ink);
+  outline: 2px solid var(--wallet-ink);
+  outline-offset: 2px;
 }
 
 .jb-form-hint {
-  font-size: 0.72rem;
-  color: var(--jb-text-muted);
-  font-weight: 600;
-  padding-right: 4px;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.65;
 }
 
-/* دکمه شارژ */
 .jb-charge-btn {
-  width: 100%;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 14px 24px !important;
-  font-size: 0.92rem !important;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--wallet-ink);
+  color: var(--wallet-on-navy);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .jb-charge-btn:enabled:hover {
+    background: var(--wallet-hover);
+  }
+}
+
+.jb-charge-btn:enabled:active {
+  background: var(--wallet-hover);
 }
 
 .jb-charge-btn:disabled {
-  opacity: 0.6;
+  border-color: var(--wallet-line);
+  background: var(--wallet-gray);
+  color: var(--wallet-ink);
   cursor: not-allowed;
-  transform: none !important;
+}
+
+.jb-charge-btn:focus-visible {
+  outline: 2px solid var(--wallet-ink);
+  outline-offset: 3px;
 }
 
 .jb-charge-btn-inner {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
 }
 
-.jb-spinner {
-  width: 18px;
-  height: 18px;
-  animation: jbSpin 0.9s linear infinite;
+.jb-charge-btn-inner svg {
+  flex: none;
 }
 
-@keyframes jbSpin {
+.jb-spinner {
+  inline-size: 18px;
+  block-size: 18px;
+  animation: jbWalletSpin 0.9s linear infinite;
+}
+
+@keyframes jbWalletSpin {
   to {
     transform: rotate(360deg);
   }
 }
 
-/* =========================================================
-   تراکنش‌ها
-   ========================================================= */
-.jb-transactions-box {
-  padding: 20px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 20px;
-}
-
-.jb-state-block {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 20px;
-}
-
-.jb-state-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 32px 20px;
-  color: var(--jb-text-muted);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.jb-empty-icon {
-  width: 72px;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 2.5px dashed var(--jb-pink-300);
-  color: var(--jb-pink-400);
-}
-
-/* لیست */
+/* تراکنش‌ها */
 .jb-transactions-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .jb-transaction-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.jb-transaction-item:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.12);
-  transform: translateY(-2px);
-}
-
-.jb-transaction-item.is-credit {
-  border-color: rgba(34, 197, 94, 0.3);
-}
-
-.jb-transaction-item.is-credit:hover {
-  border-color: rgba(34, 197, 94, 0.6);
-  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.15);
-}
-
-.jb-transaction-item.is-purchase,
-.jb-transaction-item.is-debit {
-  border-color: rgba(201, 24, 74, 0.25);
-}
-
-.jb-transaction-item.is-purchase:hover,
-.jb-transaction-item.is-debit:hover {
-  border-color: rgba(201, 24, 74, 0.55);
-  box-shadow: 0 8px 22px rgba(201, 24, 74, 0.12);
+  gap: 10px 14px;
+  min-inline-size: 0;
+  padding: 12px;
+  border: 1px solid var(--wallet-line);
+  border-radius: 8px;
+  background: var(--wallet-white);
 }
 
 .jb-transaction-inner {
   display: flex;
+  flex: 1 1 12rem;
   align-items: center;
-  gap: 12px;
-  flex: 1;
-  min-width: 0;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.jb-transaction-icon-wrap,
+.jb-empty-icon {
+  background: var(--wallet-gray);
+  color: var(--wallet-ink);
 }
 
 .jb-transaction-icon-wrap {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  border: 2px solid #fff;
-}
-
-.is-credit .jb-transaction-icon-wrap {
-  background: linear-gradient(135deg, #4ade80, #16a34a);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.35);
-}
-
-.is-purchase .jb-transaction-icon-wrap,
-.is-debit .jb-transaction-icon-wrap {
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(201, 24, 74, 0.35);
+  inline-size: 36px;
+  block-size: 36px;
 }
 
 .jb-transaction-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
-.jb-transaction-title {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--jb-text);
+.jb-transaction-info p,
+.jb-transaction-amount {
+  margin: 0;
+  line-height: 1.55;
 }
 
-.jb-transaction-date {
-  font-size: 0.72rem;
-  color: var(--jb-text-muted);
+.jb-transaction-title,
+.jb-transaction-amount {
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
-.jb-transaction-desc {
-  font-size: 0.72rem;
-  color: var(--jb-text-soft);
-  font-weight: 600;
-  margin-top: 2px;
+.jb-transaction-date,
+.jb-transaction-desc,
+.jb-transaction-unit {
+  font-size: 0.75rem;
 }
 
 .jb-transaction-amount-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  display: grid;
+  justify-items: end;
   gap: 4px;
-  flex-shrink: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
 }
 
 .jb-transaction-amount {
-  font-size: 0.92rem;
-  font-weight: 900;
-  display: inline-flex;
+  display: flex;
+  flex-flow: row-reverse wrap;
   align-items: baseline;
-  gap: 3px;
-}
-
-.jb-transaction-amount.is-credit {
-  color: #16a34a;
-}
-
-.jb-transaction-amount.is-debit {
-  color: #c9184a;
+  gap: 2px 5px;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .jb-transaction-unit {
-  font-size: 0.65rem;
-  font-weight: 600;
-  opacity: 0.8;
+  direction: rtl;
+  unicode-bidi: isolate;
 }
 
-/* بج وضعیت */
 .jb-transaction-status {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 800;
+  max-inline-size: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--wallet-line);
+  border-radius: 5px;
+  background: var(--wallet-soft);
+  color: var(--wallet-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-.status-completed,
-.status-success {
-  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
-  color: #16a34a;
+.jb-transaction-status:is(.status-success, .status-completed) {
+  border-color: var(--wallet-ink);
+  background: var(--wallet-ink);
+  color: var(--wallet-on-navy);
 }
 
-.status-pending {
-  background: linear-gradient(135deg, #fef3c7, #fde68a);
-  color: #b45309;
+.jb-transaction-status.status-pending {
+  background: var(--wallet-gray);
 }
 
-.status-failed,
-.status-cancelled {
-  background: linear-gradient(135deg, #ffe0e8, #ffc2d6);
-  color: #c9184a;
+.jb-transaction-status:is(.status-failed, .status-cancelled) {
+  border-color: var(--wallet-error);
+  background: var(--wallet-white);
+  color: var(--wallet-error);
 }
 
-/* =========================================================
-   ریسپانسیو
-   ========================================================= */
-@media (max-width: 640px) {
-  .jb-wallet-card {
-    padding: 16px;
-    border-radius: 20px;
-  }
+.jb-state-block,
+.jb-state-empty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 26px 12px;
+  text-align: center;
+}
 
-  .jb-balance-card {
-    padding: 20px;
-    border-radius: 18px;
-  }
+.jb-state-empty {
+  font-size: 0.875rem;
+}
 
-  .jb-balance-value {
-    font-size: 1.5rem;
-  }
+.jb-empty-icon {
+  inline-size: 52px;
+  block-size: 52px;
+}
 
+@media (max-width: 480px) {
   .jb-balance-icon {
-    width: 50px;
-    height: 50px;
-  }
-
-  .jb-charge-box,
-  .jb-transactions-box {
-    padding: 16px;
-    border-radius: 16px;
-  }
-
-  .jb-transaction-item {
-    padding: 12px;
-    gap: 10px;
-  }
-
-  .jb-transaction-icon-wrap {
-    width: 36px;
-    height: 36px;
-  }
-
-  .jb-transaction-title {
-    font-size: 0.8rem;
-  }
-
-  .jb-transaction-amount {
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 400px) {
-  .jb-transaction-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    inline-size: 40px;
+    block-size: 40px;
   }
 
   .jb-transaction-amount-wrap {
-    width: 100%;
-    align-items: flex-start;
-    flex-direction: row;
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    padding-top: 10px;
-    border-top: 1.5px dashed var(--jb-pink-200);
+    gap: 6px 10px;
+    margin: 0;
+    padding-block-start: 8px;
+    border-block-start: 1px solid var(--wallet-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-form-input,
+  .jb-charge-btn {
+    transition: none;
+  }
+
+  .jb-spinner {
+    animation: none;
   }
 }
 </style>

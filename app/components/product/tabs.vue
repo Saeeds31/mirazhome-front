@@ -2,7 +2,7 @@
   <Section class="jb-tabs-section flex flex-col lg:flex-row gap-4 mt-8">
     <div class="w-full">
       <ProductTabsSectionTab
-      :productId="props.productId"
+        :productId="props.productId"
         :specifications="props.specifications"
         :description="props.description"
       />
@@ -37,7 +37,7 @@ const { data: similarData } = await useAsyncData(
     if (!props.productId) return null;
     return getSimilarProducts(props.productId);
   },
-  { watch: [() => props.productId] }
+  { watch: [() => props.productId] },
 );
 
 const similarProducts = computed(() => {
@@ -52,7 +52,7 @@ const similarProducts = computed(() => {
   gap: 10px;
   margin-bottom: 16px;
   font-size: 1.15rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--jb-text);
 }
 

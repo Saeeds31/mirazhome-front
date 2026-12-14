@@ -1,6 +1,10 @@
+<!-- app/pages/index.vue -->
 <template>
   <main>
-    <div v-if="pending" class="min-h-screen flex flex-col items-center justify-center">
+    <div
+      v-if="pending"
+      class="min-h-screen flex flex-col items-center justify-center"
+    >
       <div class="w-full max-w-7xl mx-auto px-4 space-y-12 animate-pulse">
         <div class="h-96 bg-gray-200 rounded-inner" />
         <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -10,7 +14,10 @@
       </div>
     </div>
 
-    <div v-else-if="error" class="min-h-screen flex items-center justify-center text-center py-20">
+    <div
+      v-else-if="error"
+      class="min-h-screen flex items-center justify-center text-center py-20"
+    >
       <div>
         <p class="text-red-500 text-xl mb-6">خطایی در بارگذاری صفحه رخ داد</p>
         <button @click="refresh" class="btn">دوباره تلاش کن</button>
@@ -19,12 +26,21 @@
 
     <div v-else-if="home" class="space-y-10">
       <HomeSlider :sliders="home.sliders" />
+      <HomeActiveCampaign
+        v-if="home.active_campaign"
+        :campaign="home.active_campaign"
+      />
       <HomeNewProductsList :new_products="home.is_rechargeables" />
+      <!-- <div class="jb-section-divider"></div> -->
+
       <HomeCategories :categories="home.selected_categories" />
       <!-- <HomeBanners v-if="home.banners?.after_discount?.length" :banners="home.banners.after_discount" /> -->
 
       <!-- محصولات جدید با دیتا از products و فیلتر از shop-filters -->
-      <HomeNewProducts :selectedCategoryList="home.selectedCategoryList" v-if="home && home.selectedCategoryList" />
+      <HomeNewProducts
+        :selectedCategoryList="home.selectedCategoryList"
+        v-if="home && home.selectedCategoryList"
+      />
 
       <!-- <HomeBannerTriple :items="banners" /> -->
       <!-- <HomeVotedRestockSection v-if="home && home.is_rechargeables && home.is_rechargeables.length"
@@ -36,11 +52,14 @@
       <!-- <HomeBanners v-if="home.banners?.before_blog?.length" :banners="home.banners.before_blog" /> -->
       <AboutHomeStor />
       <AboutFAQSection />
-      />
+
       <!-- <HomeArticles :list="home.blogs" /> -->
     </div>
 
-    <div v-else class="min-h-screen flex items-center justify-center text-center py-20 text-muted text-xl">
+    <div
+      v-else
+      class="min-h-screen flex items-center justify-center text-center py-20 text-muted text-xl"
+    >
       محتوای صفحه اصلی در دسترس نیست.
     </div>
   </main>
@@ -61,7 +80,6 @@ const pending = ref(true);
 const error = ref(null);
 
 // داده‌های محصولات
-
 
 try {
   await loadPageWithBase(
@@ -96,13 +114,12 @@ const refresh = async () => {
     await loadPageWithBase(
       [
         async () => {
-          if (homeStore.isLoaded) return homeStore.home
+          if (homeStore.isLoaded) return homeStore.home;
           const response = await getHome();
           const fetchedData = response?.data?.data || response?.data;
           homeStore.setHome(fetchedData);
           return fetchedData;
         },
-
       ],
       "در حال بارگذاری مجدد...",
     );
@@ -184,16 +201,17 @@ const bannersBeforeAbout = computed(() => {
   });
 });
 function handlerLastPosition() {
-
   if (localStorage.getItem("lastPosition")) {
     window.scrollTo({
       top: parseFloat(localStorage.getItem("lastPosition")),
-      behavior: 'smooth'
+      behavior: "smooth",
     });
-    let btn = document.getElementById(`buttonHomeCategory${localStorage.getItem("activeTab")}`)
+    let btn = document.getElementById(
+      `buttonHomeCategory${localStorage.getItem("activeTab")}`,
+    );
 
     if (btn) {
-      btn.click()
+      btn.click();
     }
     setTimeout(() => {
       localStorage.removeItem("activeTab");
@@ -208,71 +226,74 @@ onMounted(() => {
       setTimeout(() => {
         handlerLastPosition();
       }, 2000);
-      clearInterval(timer)
+      clearInterval(timer);
     }
-  }, 500)
-})
+  }, 500);
+});
 useSeoMeta({
-  title: 'سیسمونی جاوید | فروشگاه اینترنتی لوازم سیسمونی و نوزاد در گرگان',
-  description: 'خرید آنلاین سیسمونی، لباس نوزاد، لوازم ایمنی و اسباب‌بازی از فروشگاه سیسمونی جاوید. ارسال به سراسر کشور. مراجعه حضوری: گرگان، خیابان سرخواجه، مجتمع آفتاب.',
-  ogTitle: 'سیسمونی جاوید | فروشگاه تخصصی لوازم نوزاد',
-  ogDescription: 'مجموعه‌ای کامل از بهترین برندهای سیسمونی و لوازم نوزاد با ضمانت اصالت کالا.',
-  ogImage: 'https://sismonijavid.ir/_nuxt/logo.BGpC-RES.png', // آدرس یک تصویر شاخص از لوگو یا فروشگاه
-  ogUrl: 'https://sismonijavid.ir',
-  ogType: 'website',
-  ogLocale: 'fa_IR',
-  twitterCard: 'summary_large_image',
-  robots: 'index, follow',
-})
+  title: "سیسمونی جاوید | فروشگاه اینترنتی لوازم سیسمونی و نوزاد در گرگان",
+  description:
+    "خرید آنلاین سیسمونی، لباس نوزاد، لوازم ایمنی و اسباب‌بازی از فروشگاه سیسمونی جاوید. ارسال به سراسر کشور. مراجعه حضوری: گرگان، خیابان سرخواجه، مجتمع آفتاب.",
+  ogTitle: "سیسمونی جاوید | فروشگاه تخصصی لوازم نوزاد",
+  ogDescription:
+    "مجموعه‌ای کامل از بهترین برندهای سیسمونی و لوازم نوزاد با ضمانت اصالت کالا.",
+  ogImage: "https://mirazhome.ir/_nuxt/logo.BGpC-RES.png", // آدرس یک تصویر شاخص از لوگو یا فروشگاه
+  ogUrl: "https://mirazhome.ir",
+  ogType: "website",
+  ogLocale: "fa_IR",
+  twitterCard: "summary_large_image",
+  robots: "index, follow",
+});
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://sismonijavid.ir' }],
+  link: [{ rel: "canonical", href: "https://mirazhome.ir" }],
   script: [
     {
-      type: 'application/ld+json',
-      key: 'home-jsonld',
+      type: "application/ld+json",
+      key: "home-jsonld",
       innerHTML: JSON.stringify([
         {
-          '@context': 'https://schema.org',
-          '@type': 'OnlineStore',
-          name: 'سیسمونی جاوید',
-          url: 'https://sismonijavid.ir',
-          logo: 'https://sismonijavid.ir/logo.png', // مسیر لوگوی سایت
-          description: 'فروشگاه اینترنتی سیسمونی جاوید، عرضه‌کننده لوازم نوزاد، سیسمونی و اسباب‌بازی در گرگان و سراسر ایران.',
-          telephone: '+989375015769', // فرمت بین‌المللی شماره تماس
+          "@context": "https://schema.org",
+          "@type": "OnlineStore",
+          name: "سیسمونی جاوید",
+          url: "https://mirazhome.ir",
+          logo: "https://mirazhome.ir/logo.png", // مسیر لوگوی سایت
+          description:
+            "فروشگاه اینترنتی سیسمونی جاوید، عرضه‌کننده لوازم نوزاد، سیسمونی و اسباب‌بازی در گرگان و سراسر ایران.",
+          telephone: "+989375015769", // فرمت بین‌المللی شماره تماس
           address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'خیابان سرخواجه، مجتمع آفتاب، طبقه همکف',
-            addressLocality: 'گرگان',
-            addressRegion: 'گلستان',
-            addressCountry: 'IR',
+            "@type": "PostalAddress",
+            streetAddress: "خیابان سرخواجه، مجتمع آفتاب، طبقه همکف",
+            addressLocality: "گرگان",
+            addressRegion: "گلستان",
+            addressCountry: "IR",
           },
           contactPoint: {
-            '@type': 'ContactPoint',
-            telephone: '+989375015769',
-            contactType: 'customer service',
-            areaServed: 'IR',
-            availableLanguage: 'Persian',
+            "@type": "ContactPoint",
+            telephone: "+989375015769",
+            contactType: "customer service",
+            areaServed: "IR",
+            availableLanguage: "Persian",
           },
         },
         {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'سیسمونی جاوید',
-          url: 'https://sismonijavid.ir',
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "سیسمونی جاوید",
+          url: "https://mirazhome.ir",
           potentialAction: {
-            '@type': 'SearchAction',
+            "@type": "SearchAction",
             target: {
-              '@type': 'EntryPoint',
-              urlTemplate: 'https://sismonijavid.ir/search?q={search_term_string}',
+              "@type": "EntryPoint",
+              urlTemplate: "https://mirazhome.ir/search?q={search_term_string}",
             },
-            'query-input': 'required name=search_term_string',
+            "query-input": "required name=search_term_string",
           },
         },
       ]),
     },
   ],
-})
+});
 </script>
 
 <style scoped>
@@ -281,7 +302,6 @@ useHead({
 }
 
 @keyframes pulse {
-
   0%,
   100% {
     opacity: 1;

@@ -1,39 +1,61 @@
+/* url(main.css) */
 @import "tailwindcss";
 @import "tailwindcss/utilities";
+@theme {
+  --font-sans:
+    "yekanbakh", "IRANSans", system-ui, -apple-system, "Segoe UI", Tahoma,
+    sans-serif;
+}
 
 :root {
-  /* 🎨 رنگ‌های اصلی (Light Theme) */
-  --bg-primary: #fff;
-  --bg-secondary: #72b742;
-  --accent: #eaeeef;
+  /* 🎨 رنگ‌های اصلی — پالت برند مینیمال میراز هوم */
+  --bg-primary: var(--jb-bg);
+  --bg-secondary: #060129; /* سرمه‌ای عمیق شب (دکمه‌های اصلی و نماد برند) */
+  --accent: var(--jb-border);
+  /* تفکیک سطوح، کادرها و بردرهای نرم هماهنگ */
 
-  /* 🌿 نسخه‌های کم‌رنگ */
-  /* --bg-primary-fade: #E1EFD8; */
-  --bg-secondary-fade: #c8e3b6;
-  --accent-fade: #f5f5f5;
+  /* 🌿 نسخه‌های مکمل و هایلایت */
+  --bg-secondary-fade: #100b33; /* هاور عمیق سرمه‌ای */
+  --accent-fade: #ffffff; /* پس‌زمینه خالص کارت‌ها و پلیت‌ها */
+  --brand-sage: var(--jb-pink-100); /* لایه بسیار ملایم هاور سطوح */
+  --accent-gold: var(--jb-accent);
+  /* اکسنت شامپاینی/برنجی لوکس */
 
   /* 📝 رنگ‌های متن */
-  --text: #000;
-  --text-strong: #72b742;
-  --text-muted: #848484;
-  --text-primery: #fff;
+  --text: #060129; /* متن اصلی */
+  --text-strong: #060129; /* تیترها و متون برجسته */
+  --text-muted: var(--jb-text-muted); /* متن‌های کمکی با خوانایی استاندارد */
+  --text-primery: #ffffff; /* متن سفید برای دکمه‌های پررنگ */
 
   /* ⚙️ رنگ بردر */
-  --border: #848484;
-  --border-light: #d6d6d6;
+  --border: #060129; /* بردرهای فعال یا تأکیدی */
+  --border-light: var(--jb-border);
+  /* بردر خطوط و جداکننده‌های مینیمال ارگانیک */
+
   /* 🌤 سایه‌ها */
-  --shadow: 0px 0px 7.5px 0px rgba(0, 0, 0, 0.25);
+  --shadow: 0px 4px 14px 0px rgba(6, 1, 41, 0.05);
+  --shadow-hover: 0px 10px 24px 0px rgba(6, 1, 41, 0.1);
 
-  /* رنگ های مختلف در سایت  */
-  --red: #ce1515;
-  --gold: #f79f00;
+  /* رنگ‌های وضعیت */
+  --red: #b3261e;
+  --gold: var(--accent-gold);
 
-  --rounded: 24px;
+  --rounded: 10px;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text);
+  font-family:
+    "yekanbakh",
+    "IRANSans",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
@@ -42,16 +64,21 @@ body {
 }
 
 .icon-btn {
-  /* background-color: var(--bg-secondary-fade); */
-  /* transition: background-color 0.4s ease; */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  transition: all 0.25s ease;
 }
 
 .icon-btn:hover {
-  background-color: var(--bg-secondary);
+  background-color: var(--brand-sage);
+  color: var(--bg-secondary);
 }
 
-/* فاصله گذاری */
-
+/* فاصله‌گذاری */
 .gap {
   margin-top: 130px;
 }
@@ -65,146 +92,147 @@ body {
 }
 
 .rounded-inner {
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 /* بردر */
-
 .border {
   border: 1px solid var(--border-light);
 }
+
 .border-b {
   border-bottom: 1px solid var(--border-light);
 }
 
 /* دکمه اصلی */
-
 .btn {
   background-color: var(--bg-secondary);
-  color: var(--bg-primary);
-  border: none;
+  color: var(--text-primery);
+  border: 1px solid var(--bg-secondary);
   border-radius: 8px;
-  padding: 8px 34px;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 8px 30px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn:hover {
   background-color: var(--bg-secondary-fade);
-  color: var(--bg-secondary);
+  border-color: var(--bg-secondary-fade);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
 }
 
+/* دکمه روشن / ثانویه */
 .btnLight {
-  background-color: var(--bg-secondary-fade);
-  color: var(--bg-secondary);
-  border: none;
+  background-color: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border-light);
   border-radius: 8px;
-  padding: 8px 34px;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 8px 30px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: all 0.3s ease;
 }
 
-.btnborderBlack {
-  background-color: var(--bg-primary);
+.btnLight:hover {
+  background-color: var(--brand-sage);
+  border-color: var(--border-light);
   color: var(--text);
-  border: 1px solid var(--text);
+}
+
+/* دکمه با کادر تیره */
+.btnborderBlack {
+  background-color: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--text);
   border-radius: 8px;
-  padding: 8px 34px;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 8px 30px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: all 0.3s ease;
 }
 
 .btnborderBlack:hover {
   background-color: var(--text);
-  color: var(--bg-primary);
+  color: #ffffff;
 }
 
-/* سایه ها */
-
+/* سایه‌ها */
 .shadow {
   box-shadow: var(--shadow);
 }
 
 .shadow-hover {
-  transition: all 0.4s ease;
+  transition: all 0.3s ease;
 }
 
 .shadow-hover:hover {
   box-shadow: var(--shadow-hover);
 }
 
-/* رنگ های background */
-
+/* رنگ‌های Background Utility */
 .bg-primary {
   background-color: var(--bg-primary);
 }
-
 .bg-secondary {
   background-color: var(--bg-secondary);
 }
-
 .bg-accent {
   background-color: var(--accent);
 }
-
 .bg-primary-fade {
-  background-color: var(--bg-primary-fade);
+  background-color: var(--bg-primary);
 }
-
 .bg-secondary-fade {
   background-color: var(--bg-secondary-fade);
 }
-
 .bg-accent-fade {
   background-color: var(--accent-fade);
 }
 
-/* رنگ های متن */
-
+/* رنگ‌های Text Utility */
 .text {
   color: var(--text);
 }
-
 .text-strong {
   color: var(--text-strong);
 }
-
 .text-muted {
   color: var(--text-muted);
 }
-
 .text-primery {
   color: var(--text-primery);
 }
 
 /* استایل دکمه‌های رادیویی */
-
 input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border: 2px solid var(--border-light);
   border-radius: 50%;
-  background-color: var(--bg-primary);
+  background-color: #ffffff;
   cursor: pointer;
   position: relative;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
 input[type="radio"]:hover {
-  border-color: var(--bg-secondary-fade);
+  border-color: var(--bg-secondary);
 }
 
 input[type="radio"]:checked {
   border-color: var(--bg-secondary);
-  background-color: var(--bg-primary);
+  background-color: #ffffff;
 }
 
 input[type="radio"]:checked::after {
@@ -213,62 +241,64 @@ input[type="radio"]:checked::after {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background-color: var(--bg-secondary);
 }
 
 input[type="radio"]:focus {
   outline: none;
-  box-shadow: 0 0 0 3px var(--bg-secondary-fade);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.1);
 }
 
 input[type="radio"]:disabled {
   cursor: not-allowed;
   opacity: 0.5;
-  border-color: var(--text-muted);
+  border-color: var(--border-light);
 }
 
-/* btn slider */
+/* Swiper Nav Buttons */
 .swiper-button-prev::after,
 .swiper-button-next::after {
   display: none !important;
   content: none !important;
 }
 
-/* Base button */
 .custom-nav-btn {
-  width: 32px;
-  height: 32px;
-  background: #1c1395;
-  border-radius: 8px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-
+  width: 34px;
+  height: 34px;
+  background: var(--bg-secondary);
+  color: #ffffff;
+  border: 1px solid var(--bg-secondary);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
   display: flex;
   align-items: center;
   justify-content: center;
-
   cursor: pointer;
-  transition:
-    background 0.25s ease,
-    opacity 0.25s ease;
+  transition: all 0.25s ease;
 }
 
-/* disabled */
+.custom-nav-btn:hover:not(.swiper-button-disabled) {
+  background: var(--bg-secondary-fade);
+  border-color: var(--bg-secondary-fade);
+  transform: translateY(-1px);
+}
+
 .custom-nav-btn.swiper-button-disabled {
-  background: rgba(188, 188, 188, 0.35);
-  backdrop-filter: blur(2px);
-  border: 1px solid #aeacac !important;
-  opacity: 0.7;
+  background: var(--brand-sage);
+  border: 1px solid var(--border-light) !important;
+  color: var(--text-muted);
+  opacity: 0.6;
   cursor: not-allowed;
-}
-.custom-nav-btn.swiper-button-disabled img {
-  filter: brightness(0) saturate(100%);
-  opacity: 0.5;
+  box-shadow: none;
 }
 
-/* Hero / Special Offers Navigation Position */
+.custom-nav-btn.swiper-button-disabled img {
+  opacity: 0.35;
+}
+
 .hero-nav {
   position: absolute;
   top: -42px;

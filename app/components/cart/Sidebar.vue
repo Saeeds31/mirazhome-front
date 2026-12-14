@@ -1,11 +1,7 @@
 <!-- app/components/cart/Sidebar.vue -->
 <template>
   <Transition name="overlay">
-    <div
-      v-if="show"
-      class="jb-cart-overlay"
-      @click="emit('close')"
-    ></div>
+    <div v-if="show" class="jb-cart-overlay" @click="emit('close')"></div>
   </Transition>
 
   <Transition name="slide">
@@ -16,9 +12,18 @@
       <div class="jb-cart-header">
         <div class="jb-cart-header-title">
           <span class="jb-cart-header-icon">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              />
             </svg>
           </span>
           <div class="jb-cart-header-text">
@@ -29,7 +34,11 @@
           </div>
         </div>
 
-        <button @click="emit('close')" class="jb-cart-close-btn" aria-label="بستن">
+        <button
+          @click="emit('close')"
+          class="jb-cart-close-btn"
+          aria-label="بستن"
+        >
           <X :size="20" />
         </button>
       </div>
@@ -143,9 +152,18 @@
         <!-- حالت خالی -->
         <div v-else class="jb-cart-empty">
           <div class="jb-cart-empty-icon">
-            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            <svg
+              class="w-12 h-12"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              />
             </svg>
           </div>
           <h3 class="jb-cart-empty-title">سبد خرید خالی است</h3>
@@ -176,9 +194,18 @@
             class="jb-summary-row jb-summary-row-discount"
           >
             <span class="jb-summary-label">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                />
               </svg>
               تخفیف محصولات:
             </span>
@@ -209,8 +236,18 @@
             class="jb-btn-linear jb-cart-btn-primary"
           >
             <span>مشاهده سبد خرید</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
           </nuxt-link>
 
@@ -257,7 +294,11 @@ const cartStore = useCartStore();
 /* تبدیل عدد به فارسی */
 const toPersianNum = (num) => {
   const d = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-  return num.toString().split("").map((x) => d[x] || x).join("");
+  return num
+    .toString()
+    .split("")
+    .map((x) => d[x] || x)
+    .join("");
 };
 
 const normalizedItems = computed(() => props.cartItems || []);
@@ -345,19 +386,23 @@ const removeItem = async (item) => {
   }
 };
 
-watch(() => props.cartItems, () => {}, { deep: true });
+watch(
+  () => props.cartItems,
+  () => {},
+  { deep: true },
+);
 </script>
 
 <style scoped>
 /* =========================================================
-   سایدبار سبد خرید - تم پودری
+   سایدبار سبد خرید — تم میراز هوم
    ========================================================= */
 
 /* ===== Overlay ===== */
 .jb-cart-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(45, 20, 32, 0.55);
+  background: rgba(6, 1, 41, 0.6);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 40;
@@ -371,9 +416,9 @@ watch(() => props.cartItems, () => {}, { deep: true });
   height: 100vh;
   width: 100%;
   max-width: 420px;
-  background: linear-gradient(180deg, #fff8fb 0%, #ffeaf2 100%);
-  border-right: 2px solid var(--jb-pink-300);
-  box-shadow: 8px 0 40px rgba(214, 51, 132, 0.35);
+  background: var(--accent-fade);
+  border-right: 1.5px solid var(--jb-border);
+  box-shadow: 8px 0 35px rgba(6, 1, 41, 0.18);
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -385,15 +430,13 @@ watch(() => props.cartItems, () => {}, { deep: true });
   }
 }
 
-/* =========================================================
-   هدر
-   ========================================================= */
+/* ===== هدر ===== */
 .jb-cart-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 18px 20px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--accent-fade);
   backdrop-filter: blur(10px);
   flex-shrink: 0;
 }
@@ -408,13 +451,13 @@ watch(() => props.cartItems, () => {}, { deep: true });
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
-  border: 2px solid #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--brand-navy);
+  color: var(--text-primery);
+  box-shadow: 0 4px 14px rgba(6, 1, 41, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .jb-cart-header-text {
@@ -425,7 +468,7 @@ watch(() => props.cartItems, () => {}, { deep: true });
 
 .jb-cart-header-text h2 {
   font-size: 1.05rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--jb-text);
   line-height: 1.2;
 }
@@ -433,58 +476,40 @@ watch(() => props.cartItems, () => {}, { deep: true });
 .jb-cart-header-count {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--jb-fuchsia);
+  color: var(--jb-text);
 }
 
 .jb-cart-close-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  color: var(--jb-text-soft);
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--accent-fade);
+  border: 1.5px solid var(--jb-border);
+  color: var(--brand-navy);
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-cart-close-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--bg-secondary-fade);
+  color: var(--text-primery);
   border-color: transparent;
   transform: rotate(90deg);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
+  box-shadow: 0 4px 14px rgba(6, 1, 41, 0.2);
 }
 
-/* خط بریده‌بریده زیر هدر */
+/* جداکنندهٔ زیر هدر */
 .jb-cart-dashed {
   height: 0;
-  border-top: 1.5px dashed var(--jb-pink-300);
+  border-top: 1px solid var(--jb-border-subtle);
   margin: 0 16px;
-  position: relative;
   flex-shrink: 0;
 }
 
-.jb-cart-dashed::before,
-.jb-cart-dashed::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 2px #fff8fb;
-}
-
-.jb-cart-dashed::before { left: -3px; }
-.jb-cart-dashed::after  { right: -3px; }
-
-/* =========================================================
-   بدنه
-   ========================================================= */
+/* ===== بدنه ===== */
 .jb-cart-body {
   flex: 1;
   overflow-y: auto;
@@ -492,11 +517,18 @@ watch(() => props.cartItems, () => {}, { deep: true });
   scrollbar-width: thin;
 }
 
-.jb-cart-body::-webkit-scrollbar { width: 6px; }
-.jb-cart-body::-webkit-scrollbar-track { background: transparent; }
+.jb-cart-body::-webkit-scrollbar {
+  width: 5px;
+}
+.jb-cart-body::-webkit-scrollbar-track {
+  background: transparent;
+}
 .jb-cart-body::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, var(--jb-pink-400), var(--jb-fuchsia));
-  border-radius: 6px;
+  background: var(--jb-border);
+  border-radius: 4px;
+}
+.jb-cart-body::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-navy);
 }
 
 .jb-cart-items {
@@ -505,35 +537,33 @@ watch(() => props.cartItems, () => {}, { deep: true });
   gap: 12px;
 }
 
-/* =========================================================
-   آیتم سبد
-   ========================================================= */
+/* ===== آیتم سبد ===== */
 .jb-cart-item {
   display: flex;
   gap: 12px;
   padding: 12px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 18px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.06);
+  background: var(--accent-fade);
+  border: 1.5px solid var(--jb-border-subtle);
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(6, 1, 41, 0.04);
 }
 
 .jb-cart-item:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.15);
+  border-color: var(--brand-navy);
+  box-shadow: 0 6px 18px rgba(6, 1, 41, 0.12);
   transform: translateY(-2px);
 }
 
 /* تصویر */
 .jb-cart-item-img-wrap {
   flex-shrink: 0;
-  width: 78px;
-  height: 78px;
-  border-radius: 14px;
+  width: 76px;
+  height: 76px;
+  border-radius: 6px;
   overflow: hidden;
-  background: linear-gradient(135deg, #fff5f8, #ffe0eb);
-  border: 2px solid var(--jb-pink-100);
+  background: var(--accent-fade);
+  border: 1px solid var(--jb-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -544,7 +574,7 @@ watch(() => props.cartItems, () => {}, { deep: true });
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 /* اطلاعات */
@@ -567,7 +597,7 @@ watch(() => props.cartItems, () => {}, { deep: true });
 .jb-cart-item-title {
   flex: 1;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--jb-text);
   line-height: 1.5;
   display: -webkit-box;
@@ -583,7 +613,7 @@ watch(() => props.cartItems, () => {}, { deep: true });
 }
 
 .jb-cart-item-title a:hover {
-  color: var(--jb-fuchsia);
+  color: var(--bg-secondary-fade);
 }
 
 .jb-cart-item-remove {
@@ -593,20 +623,20 @@ watch(() => props.cartItems, () => {}, { deep: true });
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
-  background: #fff5f8;
-  border: 1.5px solid #ffb8c8;
-  color: #c9184a;
+  border-radius: 6px;
+  background: var(--accent-fade);
+  border: 1px solid var(--jb-border);
+  color: var(--brand-navy);
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-cart-item-remove:hover {
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
+  background: var(--red);
+  color: var(--text-primery);
   border-color: transparent;
-  transform: scale(1.08);
-  box-shadow: 0 4px 12px rgba(201, 24, 74, 0.35);
+  transform: scale(1.06);
+  box-shadow: 0 4px 10px rgba(6, 1, 41, 0.16);
 }
 
 /* ویژگی‌ها */
@@ -620,21 +650,21 @@ watch(() => props.cartItems, () => {}, { deep: true });
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 999px;
+  padding: 3px 8px;
+  background: var(--jb-pink-100);
+  border: 1px solid var(--jb-border);
+  border-radius: 4px;
   font-size: 0.68rem;
   font-weight: 700;
 }
 
 .jb-cart-attr-name {
-  color: var(--jb-text-muted);
+  color: var(--jb-text);
 }
 
 .jb-cart-attr-value {
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  color: var(--jb-text);
+  font-weight: 600;
 }
 
 /* ردیف پایین: تعداد + قیمت */
@@ -650,9 +680,9 @@ watch(() => props.cartItems, () => {}, { deep: true });
 .jb-cart-qty {
   display: inline-flex;
   align-items: center;
-  background: #fff;
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 10px;
+  background: var(--accent-fade);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
   overflow: hidden;
   height: 32px;
 }
@@ -665,14 +695,14 @@ watch(() => props.cartItems, () => {}, { deep: true });
   justify-content: center;
   background: transparent;
   border: none;
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .jb-cart-qty-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--bg-secondary-fade);
+  color: var(--text-primery);
 }
 
 .jb-cart-qty-btn:active {
@@ -683,10 +713,9 @@ watch(() => props.cartItems, () => {}, { deep: true });
   min-width: 32px;
   text-align: center;
   font-size: 0.8rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--jb-text);
-  border-left: 1.5px dashed var(--jb-pink-200);
-  border-right: 1.5px dashed var(--jb-pink-200);
+  border-inline: 1px solid var(--jb-border-subtle);
   line-height: 32px;
 }
 
@@ -699,9 +728,9 @@ watch(() => props.cartItems, () => {}, { deep: true });
 }
 
 .jb-cart-price-final {
-  font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--jb-pink-700);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--jb-text);
   line-height: 1.1;
   display: inline-flex;
   align-items: baseline;
@@ -711,21 +740,19 @@ watch(() => props.cartItems, () => {}, { deep: true });
 .jb-cart-price-unit {
   font-size: 0.65rem;
   font-weight: 600;
-  color: var(--jb-text-muted);
+  color: var(--jb-text);
 }
 
 .jb-cart-price-old {
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--jb-text-muted);
+  color: var(--jb-text);
   text-decoration: line-through;
-  text-decoration-color: #ff4d6d;
+  text-decoration-color: var(--red);
   text-decoration-thickness: 1.5px;
 }
 
-/* =========================================================
-   حالت خالی
-   ========================================================= */
+/* ===== حالت خالی ===== */
 .jb-cart-empty {
   display: flex;
   flex-direction: column;
@@ -737,46 +764,49 @@ watch(() => props.cartItems, () => {}, { deep: true });
 }
 
 .jb-cart-empty-icon {
-  width: 96px;
-  height: 96px;
+  width: 88px;
+  height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 3px dashed var(--jb-pink-300);
-  color: var(--jb-pink-400);
+  background: var(--jb-pink-100);
+  border: 1px solid var(--jb-border);
+  color: var(--brand-navy);
   margin-bottom: 6px;
   animation: jbEmptyFloat 3s ease-in-out infinite;
 }
 
 @keyframes jbEmptyFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .jb-cart-empty-title {
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--jb-text);
 }
 
 .jb-cart-empty-desc {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--jb-text-muted);
+  color: var(--jb-text);
   line-height: 1.8;
 }
 
-/* =========================================================
-   فوتر
-   ========================================================= */
+/* ===== فوتر ===== */
 .jb-cart-footer {
   flex-shrink: 0;
   padding: 16px 20px 20px;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--accent-fade);
   backdrop-filter: blur(10px);
-  border-top: 1.5px dashed var(--jb-pink-300);
+  border-top: 1px solid var(--jb-border-subtle);
 }
 
 /* جمع‌بندی */
@@ -786,10 +816,10 @@ watch(() => props.cartItems, () => {}, { deep: true });
   gap: 10px;
   margin-bottom: 16px;
   padding: 14px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.06);
+  background: var(--accent-fade);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(6, 1, 41, 0.04);
 }
 
 .jb-summary-row {
@@ -801,7 +831,7 @@ watch(() => props.cartItems, () => {}, { deep: true });
 }
 
 .jb-summary-label {
-  color: var(--jb-text-soft);
+  color: var(--jb-text);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -809,29 +839,29 @@ watch(() => props.cartItems, () => {}, { deep: true });
 }
 
 .jb-summary-label svg {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
 
 .jb-summary-value {
   color: var(--jb-text);
-  font-weight: 900;
+  font-weight: 600;
   font-size: 0.88rem;
 }
 
 .jb-summary-unit {
   font-size: 0.65rem;
-  color: var(--jb-text-muted);
+  color: var(--jb-text);
   font-weight: 600;
   margin-right: 2px;
 }
 
 .jb-summary-value-discount {
-  color: #16a34a;
+  color: var(--jb-text);
 }
 
 .jb-summary-divider {
   height: 0;
-  border-top: 1.5px dashed var(--jb-pink-300);
+  border-top: 1px solid var(--jb-border-subtle);
   margin: 4px 0;
 }
 
@@ -842,13 +872,13 @@ watch(() => props.cartItems, () => {}, { deep: true });
 .jb-summary-row-total .jb-summary-label {
   font-size: 0.9rem;
   color: var(--jb-text);
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .jb-summary-value-total {
   font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--jb-pink-700);
+  font-weight: 600;
+  color: var(--jb-text);
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
@@ -863,20 +893,37 @@ watch(() => props.cartItems, () => {}, { deep: true });
 
 .jb-cart-btn-primary {
   width: 100%;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 13px 24px !important;
   font-size: 0.9rem !important;
+  background: var(--brand-navy) !important;
+  color: var(--text-primery) !important;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(6, 1, 41, 0.16);
+  transition: all 0.25s ease;
+}
+
+.jb-cart-btn-primary:hover {
+  background: var(--bg-secondary-fade) !important;
+  box-shadow: 0 6px 18px rgba(6, 1, 41, 0.24);
+  transform: translateY(-2px);
 }
 
 .jb-cart-btn-secondary {
   width: 100%;
   padding: 12px 24px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 14px;
-  color: var(--jb-fuchsia);
+  background: var(--accent-fade);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
+  color: var(--brand-navy);
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -884,14 +931,13 @@ watch(() => props.cartItems, () => {}, { deep: true });
 
 .jb-cart-btn-secondary:hover {
   background: var(--jb-pink-100);
-  border-color: var(--jb-fuchsia);
+  border-color: var(--brand-navy);
+  color: var(--brand-navy);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.2);
+  box-shadow: 0 4px 12px rgba(6, 1, 41, 0.12);
 }
 
-/* =========================================================
-   انیمیشن‌ها
-   ========================================================= */
+/* ===== انیمیشن‌ها ===== */
 .overlay-enter-active,
 .overlay-leave-active {
   transition: opacity 0.3s ease;
@@ -912,17 +958,15 @@ watch(() => props.cartItems, () => {}, { deep: true });
   transform: translateX(-100%);
 }
 
-/* =========================================================
-   ریسپانسیو
-   ========================================================= */
+/* ===== ریسپانسیو ===== */
 @media (max-width: 480px) {
   .jb-cart-header {
     padding: 14px 16px;
   }
 
   .jb-cart-header-icon {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
 
   .jb-cart-body {
@@ -952,8 +996,8 @@ watch(() => props.cartItems, () => {}, { deep: true });
   }
 
   .jb-cart-empty-icon {
-    width: 80px;
-    height: 80px;
+    width: 76px;
+    height: 76px;
   }
 }
 </style>

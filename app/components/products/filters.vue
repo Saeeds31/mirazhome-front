@@ -7,8 +7,18 @@
         دسته‌بندی
       </h3>
       <button class="jb-filter-collapse-btn" :class="{ 'is-open': !collapsed }">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M19 9l-7 7-7-7"
+          />
         </svg>
       </button>
     </div>
@@ -30,8 +40,18 @@
               v-model="localSelectedCategories"
             />
             <span class="jb-cat-checkmark">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7" />
+              <svg
+                class="w-3 h-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="3.5"
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
             </span>
           </span>
@@ -54,24 +74,23 @@ const collapsed = ref(false);
 const localSelectedCategories = ref([...props.selectedCategories]);
 
 watch(localSelectedCategories, (val) => emit("update:selectedCategories", val));
-watch(() => props.selectedCategories, (val) => {
-  localSelectedCategories.value = [...val];
-});
+watch(
+  () => props.selectedCategories,
+  (val) => {
+    localSelectedCategories.value = [...val];
+  },
+);
 </script>
 
 <style scoped>
 .jb-filter-box {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 18px;
+  background-color: var(--accent-fade);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
   overflow: hidden;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.06);
-}
-
-.jb-filter-box:hover {
-  border-color: var(--jb-pink-300);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.12);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .jb-filter-box-header {
@@ -80,7 +99,7 @@ watch(() => props.selectedCategories, (val) => {
   justify-content: space-between;
   padding: 14px 16px;
   cursor: pointer;
-  background: linear-gradient(135deg, #fff5f8, #ffeaf2);
+  border-bottom: 1px solid var(--jb-pink-100);
 }
 
 .jb-filter-box-title {
@@ -88,16 +107,15 @@ watch(() => props.selectedCategories, (val) => {
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--text);
 }
 
 .jb-filter-box-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background-color: var(--brand-sage);
 }
 
 .jb-filter-collapse-btn {
@@ -106,20 +124,27 @@ watch(() => props.selectedCategories, (val) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background: var(--jb-pink-100);
-  color: var(--jb-pink-700);
-  border: 1.5px solid var(--jb-pink-200);
-  transition: all 0.3s ease;
+  border-radius: 5px;
+  background-color: var(--brand-sage);
+  color: var(--brand-navy);
+  border: 1px solid var(--border);
   cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .jb-filter-collapse-btn.is-open {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: transparent;
+  background-color: var(--brand-sage);
+  border-color: var(--brand-sage);
   transform: rotate(180deg);
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+}
+
+.jb-filter-collapse-btn:focus-visible {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 2px;
 }
 
 .jb-filter-box-body {
@@ -135,30 +160,30 @@ watch(() => props.selectedCategories, (val) => {
   justify-content: space-between;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
   user-select: none;
 }
 
 .jb-cat-item:hover {
-  background: var(--jb-pink-50);
+  background-color: var(--bg-primary);
 }
 
 .jb-cat-item.is-checked {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
+  background-color: var(--bg-secondary-fade);
 }
 
 .jb-cat-item-title {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--jb-text-soft);
+  color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
 .jb-cat-item.is-checked .jb-cat-item-title {
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  color: var(--brand-navy);
+  font-weight: 600;
 }
 
 /* چک‌باکس سفارشی */
@@ -183,18 +208,26 @@ watch(() => props.selectedCategories, (val) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  border: 2px solid var(--jb-pink-300);
-  background: #fff;
+  border-radius: 4px;
+  border: 1.5px solid var(--text-muted);
+  background-color: var(--accent-fade);
   color: transparent;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .jb-cat-checkbox input:checked + .jb-cat-checkmark {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(214, 51, 132, 0.35);
+  background-color: var(--brand-sage);
+  border-color: var(--brand-navy);
+  color: var(--brand-navy);
+}
+
+/* فوکوس کیبورد روی چک‌باکس قابل‌دیدن */
+.jb-cat-checkbox input:focus-visible + .jb-cat-checkmark {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 2px;
 }
 
 /* انیمیشن باز/بسته */

@@ -1,7 +1,7 @@
 <template>
   <nuxt-link to="/">
-    <figure class="m-0" :style="{ width: width, height: height }">
-      <img src="~/assets/images/logo.png" alt="" />
+    <figure class="pt-2 md:pt-6" :style="{ width: width, height: height }">
+      <img src="~/assets/images/logo_miraz.png" alt="" />
     </figure>
   </nuxt-link>
 </template>
@@ -18,3 +18,10 @@ defineProps({
   },
 });
 </script>
+<style scoped>
+@media (max-width: 767px) {
+  .jb-header-mobile-logo :deep(figure) {
+    padding-top: 17px;
+  }
+}
+</style>

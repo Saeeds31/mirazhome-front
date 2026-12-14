@@ -1,5 +1,7 @@
 <template>
-  <div class="w-full h-[420px] md:h-[450px] overflow-hidden rounded-3xl jb-shadow">
+  <div
+    class="w-full h-[420px] md:h-[450px] overflow-hidden rounded-3xl jb-shadow"
+  >
     <Swiper
       :modules="[Autoplay, Pagination, Navigation]"
       :slides-per-view="1"
@@ -20,8 +22,7 @@
       >
         <nuxt-link
           :to="slide.link"
-          class="relative w-full h-full rounded-3xl px-8 py-9 flex justify-between overflow-hidden"
-          style="background: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 50%, #ffd0e0 100%);"
+          class="relative w-full h-full rounded-3xl px-8 py-9 flex justify-between overflow-hidden bg-[var(--bg-primary,#f4f6f0)]"
         >
           <div :class="slide.type" class="absolute inset-0 flex z-0">
             <img
@@ -59,66 +60,67 @@ defineProps<{ slides: any[] }>();
 </script>
 
 <style scoped>
-/* ===== Swiper ===== */
+/* ===== Swiper هیرو ===== */
 :deep(.hero-swiper) {
   height: 100%;
-  border-radius: 24px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
-/* ===== نقطه‌های Pagination ===== */
+/* ===== نقطه‌های Pagination مینیمال ===== */
 :deep(.swiper-pagination) {
-  bottom: 16px !important;
+  bottom: 14px !important;
 }
 
 :deep(.swiper-pagination-bullet) {
-  width: 10px;
-  height: 10px;
-  background: #ffffff;
-  opacity: 0.85;
+  width: 8px;
+  height: 8px;
+  background: var(--border-light, #dcdfd7);
+  opacity: 0.8;
   border-radius: 50%;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(214, 51, 132, 0.35);
+  box-shadow: none;
 }
 
 :deep(.swiper-pagination-bullet-active) {
-  width: 26px;
-  height: 10px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
+  width: 22px;
+  height: 8px;
+  background: var(--bg-secondary, #060129);
   border-radius: 999px;
   opacity: 1;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.55);
 }
 
-/* ===== دکمه‌های ناوبری ===== */
+/* ===== دکمه‌های ناوبری هیرو (مینیمال، نیمه‌شفاف و ظریف) ===== */
 :deep(.custom-nav-btn) {
-  width: 42px;
-  height: 42px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(214, 51, 132, 0.45);
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  top: 60%;
+  top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
   z-index: 20;
   position: absolute;
-  transition: all 0.25s ease;
-  border: 2px solid rgba(255, 255, 255, 0.6);
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-light, #dcdfd7);
+  box-shadow: 0 2px 8px rgba(6, 1, 41, 0.08);
 }
 
-:deep(.custom-nav-btn:hover) {
-  background: linear-gradient(135deg, var(--jb-pink-600), var(--jb-pink-800));
-  transform: translateY(-50%) scale(1.08);
-  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.6);
+:deep(.custom-nav-btn:hover:not(.swiper-button-disabled)) {
+  background: #ffffff;
+  border-color: var(--bg-secondary, #060129);
+  transform: translateY(-50%) scale(1.04);
 }
 
 :deep(.custom-nav-btn img) {
-  width: 18px;
-  height: 18px;
-  filter: brightness(0) invert(1);
+  width: 14px;
+  height: 14px;
+  filter: brightness(0) saturate(100%) invert(5%) sepia(55%) saturate(2365%)
+    hue-rotate(230deg) brightness(48%) contrast(117%);
 }
 
 :deep(.hero-prev) {
@@ -129,24 +131,23 @@ defineProps<{ slides: any[] }>();
   left: 14px !important;
 }
 
-/* ===== حالت غیرفعال ===== */
+/* ===== حالت غیرفعال (Disabled) ===== */
 :deep(.custom-nav-btn.swiper-button-disabled) {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border: 2px solid var(--jb-pink-300) !important;
-  opacity: 0.75;
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-color: var(--border-light, #dcdfd7) !important;
+  opacity: 0.4;
   cursor: not-allowed;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.15);
+  box-shadow: none !important;
   transform: translateY(-50%) scale(1);
 }
 
 :deep(.custom-nav-btn.swiper-button-disabled img) {
-  filter: none;
-  opacity: 0.7;
+  opacity: 0.35;
 }
 </style>
 
 <style>
-/* ===== ریسپانسیو اسلایدها ===== */
+/* ===== حفظ کامل ریسپانسیو اسلایدهای دسکتاپ و موبایل ===== */
 .swiper-slide:has(.mobile) {
   display: none;
 }

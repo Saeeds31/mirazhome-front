@@ -35,12 +35,29 @@
         :class="{ 'is-active': isInWishlist }"
         aria-label="افزودن به علاقه‌مندی‌ها"
       >
-        <svg v-if="isInWishlist" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        <svg
+          v-if="isInWishlist"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="w-5 h-5"
+        >
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+          />
         </svg>
-        <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        <svg
+          v-else
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="w-5 h-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+          />
         </svg>
       </button>
     </div>
@@ -88,11 +105,16 @@ const handleAddToCart = async () => {
   }
 
   isAddingToCart.value = true;
-  let selectedVariant = props.variants.find((vari) => vari.id == props.variantId);
+  let selectedVariant = props.variants.find(
+    (vari) => vari.id == props.variantId,
+  );
   if (!selectedVariant) return;
   selectedVariant.attributes = [];
   selectedVariant.values.forEach((vals) => {
-    selectedVariant.attributes.push({ name: vals.attribute, value: vals.value });
+    selectedVariant.attributes.push({
+      name: vals.attribute,
+      value: vals.value,
+    });
   });
   try {
     const productData = {
@@ -111,7 +133,11 @@ const handleAddToCart = async () => {
       weight: props.weight,
     };
 
-    const result = await addToCart(props.variantId, props.quantity, productData);
+    const result = await addToCart(
+      props.variantId,
+      props.quantity,
+      productData,
+    );
     emit("cart-updated");
   } catch (error) {
     cartStore.addToCartMessage =
@@ -160,16 +186,16 @@ const toggleWishlist = async () => {
   justify-content: center;
   gap: 10px;
   padding: 14px 28px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
+  background: var(--brand-navy, #060129);
   color: #fff;
   border: none;
-  border-radius: 16px;
+  border-radius: 8px;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.4);
+  box-shadow: 0 8px 22px rgba(6, 1, 41, 0.35);
   position: relative;
   overflow: hidden;
 }
@@ -178,7 +204,12 @@ const toggleWishlist = async () => {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
   transform: translateX(-100%);
   transition: transform 0.6s ease;
 }
@@ -188,9 +219,9 @@ const toggleWishlist = async () => {
 }
 
 .jb-buy-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-600), var(--jb-pink-800));
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(214, 51, 132, 0.55);
+  background: var(--bg-secondary-fade, #100b33);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(6, 1, 41, 0.45);
 }
 
 .jb-buy-btn.is-loading {
@@ -199,7 +230,8 @@ const toggleWishlist = async () => {
 }
 
 .jb-buy-btn.is-disabled {
-  background: linear-gradient(135deg, #d1d5db, #9ca3af);
+  background: var(--jb-pink-100, #dcdcde);
+  color: var(--brand-navy, #060129);
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -217,37 +249,50 @@ const toggleWishlist = async () => {
   align-items: center;
   justify-content: center;
   background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 16px;
-  color: var(--jb-pink-400);
+  border: 1.5px solid var(--jb-border, #dcdcde);
+  border-radius: 8px;
+  color: var(--brand-navy, #060129);
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-wish-btn:hover {
-  background: var(--jb-pink-100);
-  color: var(--jb-pink-600);
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.2);
+  background: var(--jb-pink-100, #dcdcde);
+  border-color: var(--brand-navy, #060129);
+  color: var(--brand-navy, #060129);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 16px rgba(6, 1, 41, 0.18);
 }
 
 .jb-wish-btn.is-active {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
+  background: var(--brand-navy, #060129);
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.5);
+  box-shadow: 0 8px 22px rgba(6, 1, 41, 0.4);
   animation: jbHeartBeat 0.5s ease;
 }
 
+.jb-wish-btn.is-active:hover {
+  background: var(--bg-secondary-fade, #100b33);
+}
+
 .jb-wish-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.94);
 }
 
 @keyframes jbHeartBeat {
-  0% { transform: scale(1); }
-  30% { transform: scale(1.25); }
-  60% { transform: scale(0.95); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.2);
+  }
+  60% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 @media (max-width: 480px) {

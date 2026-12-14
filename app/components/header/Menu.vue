@@ -1,15 +1,18 @@
+<!-- app/components/shared/HeaderMenu.vue -->
 <template>
   <nav class="w-full">
     <!-- ===== دسکتاپ ===== -->
-    <ul class="hidden md:flex items-center gap-1 justify-end">
+    <ul class="hidden md:flex md:justify-start items-center gap-1 justify-end">
       <li
         v-for="item in menuItems"
         :key="item.id"
-        class="group relative"
+        class="relative"
+        @mouseenter="openDesktopMenu(item.id)"
+        @mouseleave="closeDesktopMenu"
       >
         <NuxtLink
           :to="item.link || '#'"
-          class="jb-nav-link inline-flex items-center gap-1"
+          class="jb-nav-link jb-header-menu-link inline-flex items-center gap-1"
           :class="{ active: isActive(item.link) }"
         >
           {{ item.title }}
@@ -20,28 +23,37 @@
             stroke="currentColor"
             viewBox="0 0 24 24"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M19 9l-7 7-7-7"
+            />
           </svg>
         </NuxtLink>
 
         <!-- زیرمنو دسکتاپ -->
         <div
           v-if="item.children?.length"
-          class="absolute top-full right-0 pt-2 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-[1500]"
+          class="absolute -right-24 top-full z-[1500] pt-2 transition-[opacity,transform] duration-150 motion-reduce:transition-none"
+          :class="[
+            activeDesktopSub === item.id
+              ? 'visible translate-y-0 opacity-100'
+              : 'invisible translate-y-1 opacity-0 pointer-events-none',
+          ]"
         >
-          <div class="jb-submenu">
-            <ul class="space-y-0.5">
-              <li v-for="sub in item.children" :key="sub.id">
-                <NuxtLink
-                  :to="sub.link || '#'"
-                  class="jb-submenu-item"
-                  :class="{ active: isActive(sub.link) }"
-                >
-                  {{ sub.title }}
-                </NuxtLink>
-              </li>
-            </ul>
-          </div>
+          <ul class="jb-menu-subpanel jb-menu-subpanel--desktop">
+            <li v-for="sub in item.children" :key="sub.id">
+              <NuxtLink
+                :to="sub.link || '#'"
+                class="jb-menu-sublink"
+                :class="{ 'is-active': isActive(sub.link) }"
+                @click="onSubItemClick"
+              >
+                {{ sub.title }}
+              </NuxtLink>
+            </li>
+          </ul>
         </div>
       </li>
     </ul>
@@ -53,11 +65,11 @@
           <div class="flex items-center justify-between">
             <NuxtLink
               :to="item.link || '#'"
-              class="flex-1 py-3 text-base font-bold rounded-xl px-3 transition-colors"
+              class="flex-1 py-3 text-base font-bold rounded-lg px-2 transition-colors"
               :class="
                 isActive(item.link)
-                  ? 'text-[color:var(--jb-fuchsia)] bg-[color:var(--jb-pink-100)]'
-                  : 'text-[color:var(--jb-text)] hover:bg-[color:var(--jb-pink-50)]'
+                  ? 'text-[#060129] bg-[#dcdfd7]'
+                  : 'text-[#060129] hover:bg-[#dcdfd7]/50'
               "
               @click="!item.children?.length && props.menuToggleFunction()"
             >
@@ -71,13 +83,18 @@
               :aria-expanded="activeMobileSub === item.id"
             >
               <svg
-                class="w-4 h-4 text-[color:var(--jb-fuchsia)] transition-transform"
+                class="w-4 h-4 text-[#060129] transition-transform"
                 :class="{ 'rotate-180': activeMobileSub === item.id }"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M19 9l-7 7-7-7"
+                />
               </svg>
             </button>
           </div>
@@ -86,18 +103,14 @@
           <ul
             v-if="item.children?.length"
             v-show="activeMobileSub === item.id"
-            class="mt-1 mr-3 pr-3 border-r-2 border-dashed border-[color:var(--jb-pink-300)] flex flex-col gap-0.5"
+            class="jb-menu-subpanel jb-menu-subpanel--mobile"
           >
             <li v-for="sub in item.children" :key="sub.id">
               <NuxtLink
                 :to="sub.link || '#'"
-                class="block py-2 px-3 text-sm font-semibold rounded-lg transition-colors"
-                :class="
-                  isActive(sub.link)
-                    ? 'text-[color:var(--jb-fuchsia)] bg-[color:var(--jb-pink-100)]'
-                    : 'text-[color:var(--jb-text-soft)] hover:bg-[color:var(--jb-pink-50)]'
-                "
-                @click="props.menuToggleFunction()"
+                class="jb-menu-sublink"
+                :class="{ 'is-active': isActive(sub.link) }"
+                @click="onMobileSubClick"
               >
                 {{ sub.title }}
               </NuxtLink>
@@ -123,13 +136,14 @@ const props = defineProps({
 
 const route = useRoute();
 const activeMobileSub = ref(null);
+const activeDesktopSub = ref(null);
 
 const { getBase } = useApi();
 
 const { data: baseResponse } = await useAsyncData(
   "layout-base-data",
   () => getBase(),
-  { server: true, lazy: true }
+  { server: true, lazy: true },
 );
 
 const resolveLink = (item) => {
@@ -168,14 +182,81 @@ const isActive = (link) => {
   return route.fullPath === link;
 };
 
+/* مدیریت باز و بسته شدن زیرمنوی دسکتاپ */
+const openDesktopMenu = (id) => {
+  activeDesktopSub.value = id;
+};
+
+const closeDesktopMenu = () => {
+  activeDesktopSub.value = null;
+};
+
+const onSubItemClick = () => {
+  // بستن فوری زیرمنو در دسکتاپ پس از کلیک
+  activeDesktopSub.value = null;
+};
+
+const onMobileSubClick = () => {
+  // بستن دراور موبایل پس از کلیک روی آیتم
+  props.menuToggleFunction();
+};
+
 watch(
   () => route.fullPath,
   () => {
     activeMobileSub.value = null;
-  }
+    activeDesktopSub.value = null;
+  },
 );
 
 const toggleMobileSubmenu = (id) => {
   activeMobileSub.value = activeMobileSub.value === id ? null : id;
 };
 </script>
+
+<style scoped>
+.jb-menu-subpanel {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid #dcdfd7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.jb-menu-subpanel--desktop {
+  width: 200px;
+  box-shadow: 0 10px 24px rgba(6, 1, 41, 0.08);
+}
+
+.jb-menu-subpanel--mobile {
+  margin-block-start: 4px;
+  margin-inline-start: 12px;
+  background: #f4f6f0;
+  border: 1px solid #dcdfd7;
+}
+
+.jb-menu-sublink {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: #060129;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.jb-menu-sublink:hover,
+.jb-menu-sublink:focus-visible,
+.jb-menu-sublink.is-active {
+  background: #dcdfd7;
+  color: #060129;
+}
+</style>

@@ -1,76 +1,127 @@
 <template>
-  <nuxt-link @click="saveLocation()" :to="`/product/${product.slug ?? product.id}`" class="jb-product-card group"
-    :class="{ 'is-unavailable': product.status === 'unpublished' }">
-    <!-- ===== تصویر با پدینگ داخل کارت ===== -->
+  <nuxt-link
+    @click="saveLocation()"
+    :to="`/product/${product.slug ?? product.id}`"
+    class="jb-product-card group"
+  >
+    <!-- :class="{ 'is-unavailable': product.status === 'unpublished' }" -->
+    <!-- ===== تصویر تمام‌عرض ===== -->
     <div class="jb-product-image-wrap">
-      <div class="jb-product-image">
-        <img v-if="imageSrc" :src="imageSrc" :alt="product.title ?? 'محصول'" class="jb-product-img" loading="lazy" />
-        <div v-else class="jb-product-img jb-product-img-placeholder">
-          <svg class="w-14 h-14 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- بج تخفیف - گوشه بالا راست -->
-      <div v-if="hasDiscount" class="jb-discount-badge">
-        <span class="jb-discount-percent">{{ discountPercent }}٪</span>
-        <span class="jb-discount-text">تخفیف</span>
-      </div>
-
-      <!-- قلب علاقه‌مندی - گوشه بالا چپ -->
-      <button @click.stop.prevent="toggleFavorite" class="jb-fav-btn" :class="{ 'is-active': isFavoriteComputed }"
-        aria-label="افزودن به علاقه‌مندی‌ها">
-        <svg v-if="isFavoriteComputed" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+      <img
+        v-if="imageSrc"
+        :src="imageSrc"
+        :alt="product.title ?? 'محصول'"
+        class="jb-product-img"
+        loading="lazy"
+      />
+      <div v-else class="jb-product-img jb-product-img-placeholder">
+        <svg
+          class="w-10 h-10"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
           <path
-            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.2"
+            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+          />
         </svg>
-        <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </div>
+
+      <!-- تخفیف: پیل ساده، فقط درصد -->
+      <span
+        v-if="hasDiscount"
+        class="jb-discount-badge"
+        aria-label="دارای تخفیف"
+      >
+        {{ discountPercent }}٪
+      </span>
+
+      <!-- علاقه‌مندی: شبح مینیمال -->
+      <button
+        @click.stop.prevent="toggleFavorite"
+        class="jb-fav-btn"
+        :class="{ 'is-active': isFavoriteComputed }"
+        aria-label="افزودن به علاقه‌مندی‌ها"
+      >
+        <svg
+          v-if="isFavoriteComputed"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="w-[18px] h-[18px]"
+        >
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+          />
+        </svg>
+        <svg
+          v-else
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          class="w-[18px] h-[18px]"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+          />
         </svg>
       </button>
 
-      <!-- بج ناموجود -->
+      <!-- ناموجود -->
       <div v-if="product.status === 'unpublished'" class="jb-unavailable-badge">
         <span>ناموجود</span>
       </div>
     </div>
 
-    <!-- ===== بدنه کارت ===== -->
+    <!-- ===== بدنه ===== -->
     <div class="jb-product-body">
-      <!-- عنوان -->
       <h2 class="jb-product-title">
         {{ product?.title ?? "محصول" }}
       </h2>
 
-      <!-- خط جداکننده بریده‌بریده -->
-      <div class="jb-dashed-divider"></div>
-
-      <!-- ردیف پایین: قیمت + دکمه -->
       <div class="jb-product-footer">
-        <!-- بخش قیمت -->
         <div class="jb-product-pricing">
           <template v-if="product.status !== 'unpublished'">
-            <div v-if="hasDiscount" class="jb-price-old">
-              {{ Number(product?.price).toLocaleString("fa") ?? "۰" }}
-            </div>
+            <span v-if="hasDiscount" class="jb-price-old">
+              {{ Number(product?.price || 0).toLocaleString("fa") }}
+            </span>
             <div class="jb-price-final">
               <span class="jb-price-amount">
-                {{ Number(product?.final_price).toLocaleString("fa") ?? "۰" }}
+                {{ Number(product?.final_price || 0).toLocaleString("fa") }}
               </span>
               <span class="jb-price-unit">تومان</span>
             </div>
           </template>
           <template v-else>
-            <div class="jb-price-unavailable">ناموجود</div>
+            <span class="jb-price-unavailable">ناموجود</span>
           </template>
         </div>
 
-        <!-- دکمه مستطیلی -->
-        <button class="jb-product-btn" :disabled="product.status === 'unpublished'">
-          {{ product.status === 'unpublished' ? 'اطلاع' : 'مشاهده محصول' }}
+        <button
+          class="jb-product-btn"
+          :class="{ 'is-unavailable': product.status === 'unpublished' }"
+        >
+          <span>{{
+            product.status === "unpublished" ? "اطلاع از موجودی" : "مشاهده"
+          }}</span>
+          <svg
+            class="jb-btn-arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
         </button>
       </div>
     </div>
@@ -80,10 +131,8 @@
 <script setup>
 import { computed, onMounted } from "vue";
 import { useWishlist } from "@/composables/useWishlist";
-import { useRouter } from "vue-router";
 
 const { $getImageUrl } = useNuxtApp();
-const router = useRouter();
 const { isInWishlist, toggleWishlist, fetchWishlist } = useWishlist();
 
 const props = defineProps({
@@ -101,13 +150,11 @@ const isFavoriteComputed = computed(() => {
 });
 
 const toggleFavorite = async () => {
-  const token = process.client ? localStorage.getItem("auth-token") : null;
+  const token = localStorage.getItem("auth-token");
   if (!token) return;
   const wasAdded = await toggleWishlist(props.product.id);
   if (!wasAdded) emit("favorite-removed", props.product.id);
 };
-
-
 
 function saveLocation() {
   if (props.saveLoc) {
@@ -147,53 +194,43 @@ onMounted(() => {
 
 <style scoped>
 /* =========================================================
-   کارت محصول - سبک کلاسیک تمیز
+   کارت محصول - مینیمال ادیتوریال
    ========================================================= */
-
 .jb-product-card {
+  --ink: #1c1c1a;
+  --ink-soft: #6f6f68;
+  --line: #ecebe6;
+  --surface: #f7f6f2;
+
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border: 1.5px solid #f0e6ea;
-  border-radius: 18px;
+  height: 100%;
+  min-height: 360px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   overflow: hidden;
   position: relative;
-  height: 100%;
-  min-height: 400px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(214, 51, 132, 0.06);
   text-decoration: none;
   color: inherit;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .jb-product-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--jb-pink-300);
-  box-shadow: 0 14px 32px rgba(214, 51, 132, 0.16);
-}
-
-.jb-product-card.is-unavailable {
-  opacity: 0.92;
+  border-color: #dedcd3;
+  box-shadow: 0 10px 30px -18px rgba(28, 28, 26, 0.35);
 }
 
 /* =========================================================
-   تصویر - با پدینگ داخل کارت
+   تصویر - تمام‌عرض، بدون قاب
    ========================================================= */
 .jb-product-image-wrap {
   position: relative;
-  padding: 12px 12px 0;
-}
-
-.jb-product-image {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 4;
-  background: #faf7f8;
-  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+  background: var(--surface);
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .jb-product-img {
@@ -201,399 +238,273 @@ onMounted(() => {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jb-product-card:hover .jb-product-img {
-  transform: scale(1.05);
-}
-
-.jb-product-card.is-unavailable .jb-product-img {
-  filter: grayscale(70%);
+  transform: scale(1.035);
 }
 
 .jb-product-img-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--jb-pink-400);
+  color: #c3c1b7;
 }
 
 /* =========================================================
-   بج تخفیف - گوشه بالا راست تصویر
+   تخفیف - پیل ساده
    ========================================================= */
 .jb-discount-badge {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
-  border-radius: 10px;
-  padding: 5px 9px;
-  min-width: 44px;
-  box-shadow: 0 6px 16px rgba(201, 24, 74, 0.45);
-  z-index: 5;
-  animation: popIn 0.35s ease-out;
-}
-
-.jb-discount-percent {
-  font-size: 0.85rem;
-  font-weight: 900;
-  line-height: 1.1;
-}
-
-.jb-discount-text {
-  font-size: 0.55rem;
+  top: 10px;
+  inset-inline-end: 10px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--ink);
+  font-size: 0.7rem;
   font-weight: 700;
-  opacity: 0.95;
-  margin-top: 1px;
-}
-
-@keyframes popIn {
-  0% {
-    transform: scale(0);
-  }
-
-  70% {
-    transform: scale(1.15);
-  }
-
-  100% {
-    transform: scale(1);
-  }
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(28, 28, 26, 0.06);
+  z-index: 3;
 }
 
 /* =========================================================
-   قلب علاقه‌مندی - گوشه بالا چپ تصویر (شبیه عکس مرجع)
+   علاقه‌مندی - شبح بدون قاب
    ========================================================= */
 .jb-fav-btn {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  width: 40px;
-  height: 40px;
+  top: 8px;
+  inset-inline-start: 8px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  border: none;
   border-radius: 50%;
-  background: #ffffff;
-  color: #4a1428;
-  border: 1.5px solid #f0e6ea;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: transparent;
+  color: var(--ink);
   cursor: pointer;
-  transition: all 0.25s ease;
-  z-index: 5;
+  opacity: 0.55;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+  z-index: 3;
+}
+
+.jb-product-card:hover .jb-fav-btn {
+  opacity: 1;
 }
 
 .jb-fav-btn:hover {
-  background: #fff;
   transform: scale(1.08);
-  color: var(--jb-pink-600);
-  border-color: var(--jb-pink-300);
 }
 
 .jb-fav-btn.is-active {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 6px 18px rgba(214, 51, 132, 0.45);
-  animation: heartBeat 0.5s ease;
-}
-
-.jb-fav-btn:active {
-  transform: scale(0.92);
-}
-
-@keyframes heartBeat {
-  0% {
-    transform: scale(1);
-  }
-
-  30% {
-    transform: scale(1.2);
-  }
-
-  60% {
-    transform: scale(0.95);
-  }
-
-  100% {
-    transform: scale(1);
-  }
+  opacity: 1;
+  color: #d64545;
 }
 
 /* =========================================================
-   بج ناموجود
+   ناموجود
    ========================================================= */
 .jb-unavailable-badge {
   position: absolute;
-  inset: 12px 12px 0;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(255 255 255 / 55%);
-  backdrop-filter: blur(0.3px);
-  -webkit-backdrop-filter: blur(3px);
-  z-index: 4;
-  border-radius: 12px;
+  /* background: rgba(255, 255, 255, 0.6); */
+  /* backdrop-filter: blur(1.5px); */
+  /* -webkit-backdrop-filter: blur(1.5px); */
+  z-index: 2;
 }
 
 .jb-unavailable-badge span {
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
-  font-weight: 900;
-  font-size: 0.9rem;
-  padding: 7px 22px;
+  padding: 5px 16px;
   border-radius: 999px;
-  box-shadow: 0 8px 20px rgba(201, 24, 74, 0.5);
-  border: 2px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(28, 28, 26, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 /* =========================================================
-   بدنه کارت
+   بدنه
    ========================================================= */
 .jb-product-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 14px 14px 14px;
   flex: 1;
 }
 
-/* عنوان - دو خط وسط‌چین مثل عکس مرجع */
 .jb-product-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #2d3436;
-  line-height: 1.7;
-  text-align: center;
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--ink);
+  text-align: start;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 3em;
-  transition: color 0.25s ease;
+  min-height: 2.95em;
+  transition: color 0.2s ease;
 }
 
 .jb-product-card:hover .jb-product-title {
-  color: var(--jb-fuchsia);
-}
-
-/* خط جداکننده بریده‌بریده - فقط خط (بدون نقطه) */
-.jb-dashed-divider {
-  height: 0;
-  border-top: 1.5px dashed #e5d5dc;
-  margin: 2px 0 6px;
+  color: #000;
 }
 
 /* =========================================================
-   ردیف پایین: قیمت + دکمه
+   قیمت + دکمه
    ========================================================= */
 .jb-product-footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  gap: 12px;
   margin-top: auto;
-  padding-top: 2px;
 }
 
-@media (max-width:540px) {
-  .jb-product-footer {
-    flex-direction: column;
-  }
-}
-
-/* ----- بخش قیمت ----- */
 .jb-product-pricing {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
-  flex-shrink: 0;
 }
 
 .jb-price-final {
   display: flex;
   align-items: baseline;
-  gap: 4px;
-  flex-wrap: nowrap;
+  gap: 5px;
 }
 
 .jb-price-amount {
-  font-size: 18px;
+  font-size: 1.02rem;
   font-weight: 700;
-  color: #2d3436;
-  line-height: 1.1;
-  letter-spacing: -0.3px;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.2px;
 }
 
 .jb-price-unit {
-  font-size: 0.72rem;
-  color: #868e96;
-  font-weight: 500;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--ink-soft);
 }
 
 .jb-price-old {
-  font-size: 18px;
-  color: #adb5bd;
+  font-size: 0.74rem;
+  color: #a8a69d;
   text-decoration: line-through;
-  text-decoration-color: #ff4d6d;
-  text-decoration-thickness: 1.5px;
-  font-weight: 500;
+  text-decoration-thickness: 1px;
+  font-weight: 400;
 }
 
 .jb-price-unavailable {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #c9184a;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
 }
 
-/* ----- دکمه مستطیلی (شبیه عکس مرجع) ----- */
+/* دکمه تمام‌عرض شبح */
 .jb-product-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 11px 22px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border: none;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  font-family: 'Vazirmatn', sans-serif;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.35);
-  white-space: nowrap;
-  flex-shrink: 0;
-  min-width: 100px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.jb-btn-arrow {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
 }
 
 .jb-product-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-600), var(--jb-pink-800));
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.5);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.jb-product-btn:hover .jb-btn-arrow {
+  transform: translateX(-3px);
 }
 
 .jb-product-btn:active {
-  transform: translateY(0);
-}
-
-.jb-product-btn:disabled {
-  background: #d1d5db;
-  box-shadow: none;
-  cursor: not-allowed;
-  opacity: 0.8;
-}
-
-.jb-product-btn:disabled:hover {
-  transform: none;
+  transform: scale(0.99);
 }
 
 /* =========================================================
    ریسپانسیو
    ========================================================= */
-@media (max-width: 1280px) {
-
-  .jb-price-amount {
-    font-size: 1rem;
-  }
-
-  .jb-product-btn {
-    padding: 10px 18px;
-    font-size: 0.8rem;
-    min-width: 90px;
-  }
-}
-
 @media (max-width: 992px) {
   .jb-product-card {
-    min-height: 380px;
+    min-height: 340px;
   }
-
 }
 
 @media (max-width: 768px) {
   .jb-product-card {
-    min-height: 350px;
-    border-radius: 16px;
-  }
-
-  .jb-product-image-wrap {
-    padding: 10px 10px 0;
-  }
-
-  .jb-product-image {
-    border-radius: 10px;
-  }
-
-  .jb-fav-btn {
-    width: 36px;
-    height: 36px;
-    top: 16px;
-    left: 16px;
-  }
-
-  .jb-discount-badge {
-    top: 16px;
-    right: 16px;
-    padding: 4px 8px;
-    min-width: 40px;
-  }
-
-  .jb-discount-percent {
-    font-size: 0.8rem;
-  }
-
-  .jb-discount-text {
-    font-size: 0.5rem;
-  }
-
-  .jb-product-title {
-    font-size: 0.83rem;
-    min-height: 2.8em;
-  }
-
-  .jb-price-amount {
-    font-size: 0.92rem;
-  }
-
-  .jb-product-btn {
-    padding: 9px 14px;
-    font-size: 0.75rem;
-    min-width: 82px;
+    min-height: 320px;
+    border-radius: 14px;
   }
 
   .jb-product-body {
     padding: 12px;
-    gap: 8px;
+    gap: 10px;
+  }
+
+  .jb-product-title {
+    font-size: 0.8rem;
+  }
+
+  .jb-price-amount {
+    font-size: 0.95rem;
+  }
+
+  .jb-product-btn {
+    padding: 8px 12px;
+    font-size: 0.74rem;
   }
 }
 
 @media (max-width: 480px) {
   .jb-product-card {
-    min-height: 320px;
+    min-height: 300px;
   }
 
-
-
   .jb-price-amount {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
 
   .jb-product-btn {
-    padding: 8px 12px;
-    font-size: 0.72rem;
-    min-width: 72px;
-  }
-
-  .jb-unavailable-badge {
-    inset: 10px 10px 0;
+    font-size: 0.7rem;
   }
 }
 </style>

@@ -237,8 +237,13 @@ export const useApi = () => {
     const res = await $api.delete(`/front/products/${productId}/stock-alert`);
     return res.data;
   };
+  const getCampaignBySlug = async (slug) => {
+    const res = await $api.get(`/front/discount-campaigns/${slug}`);
+    return res.data;
+  };
   return {
     getBase,
+    getCampaignBySlug,
     getStockAlertStatus,
     registerStockAlert,
     cancelStockAlert,

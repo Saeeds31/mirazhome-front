@@ -1,16 +1,15 @@
 <!-- app/components/about/FAQSection.vue -->
 <template>
   <section class="jb-faq-section">
-    <div class="container mx-auto px-4 md:px-8 lg:px-12 xl:px-28">
+    <div class="container mx-auto">
       <!-- تیتر -->
       <div class="jb-faq-header">
         <h2 class="jb-faq-title">
           <span class="jb-faq-icon">❓</span>
           سوالات <span class="jb-faq-title-strong">متداول</span>
         </h2>
-        <div class="jb-faq-line"></div>
         <p class="jb-faq-subtitle">
-          پاسخ پرتکرارترین سوالات شما درباره‌ی خرید از سیسمونی جاوید
+          پاسخ به پرسش‌های پرتکرار شما درباره خرید از میراز هوم
         </p>
       </div>
 
@@ -28,23 +27,41 @@
             @click="toggle(item.id)"
           >
             <!-- بج شماره -->
-            <span class="jb-faq-num">{{ String(idx + 1).padStart(2, "0") }}</span>
+            <span class="jb-faq-num">{{
+              String(idx + 1).padStart(2, "0")
+            }}</span>
 
             <!-- سوال -->
             <span class="jb-faq-question">{{ item.question }}</span>
 
             <!-- فلش -->
-            <span class="jb-faq-arrow" :class="{ 'is-open': activeId === item.id }">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            <span
+              class="jb-faq-arrow"
+              :class="{ 'is-open': activeId === item.id }"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M19 9l-7 7-7-7"
+                />
               </svg>
             </span>
           </button>
 
           <!-- جواب -->
           <transition name="faq-slide">
-            <div v-if="activeId === item.id && item.answer" class="jb-faq-answer-wrap">
-              <div class="jb-faq-dashed"></div>
+            <div
+              v-if="activeId === item.id && item.answer"
+              class="jb-faq-answer-wrap"
+            >
+              <div class="jb-faq-divider"></div>
               <p class="jb-faq-answer">{{ item.answer }}</p>
             </div>
           </transition>
@@ -60,38 +77,45 @@ import { ref } from "vue";
 const faqs = ref([
   {
     id: 1,
-    question: "چگونه می‌توانم سفارش خود را ثبت کنم؟",
-    answer: "برای ثبت سفارش کافیه وارد سایت سیسمونی جاوید بشید و اجناس مورد نظر به سبدخرید اضافه کنید و‌پرداخت انجام بدید🌹",
+    question: "چطور می‌توانم از میراز هوم سفارش ثبت کنم؟",
+    answer:
+      "محصول مورد نظرتان را از میان لوازم آشپزخانه انتخاب کنید، به سبد خرید اضافه کنید و مراحل ثبت سفارش و پرداخت را تکمیل کنید.",
   },
   {
     id: 2,
-    question: "آیا می‌توان بدون ثبت‌نام در سایت یا داشتن حساب کاربری، سفارش خود را ثبت نمایم؟",
-    answer: "شما به عنوان کاربر مهمان میتونید از سایت دیدن کنید کارایی که خوشتون اومده را به سبدخرید اضافه کنید اما در نهایت در مرحله پرداخت حتما باید ثبت نام انجام بدید✅",
+    question: "برای ثبت سفارش، ساخت حساب کاربری لازم است؟",
+    answer:
+      "برای تکمیل سفارش و پیگیری آن، در صورت درخواست سایت وارد حساب کاربری شوید یا مراحل ثبت‌نام را انجام دهید.",
   },
   {
     id: 3,
-    question: "چگونه می‌توانم سفارشات خود را پیگیری کنم و از وضعیت آن‌ها مطلع شوم؟",
-    answer: "برای پیگیری سفارشات به پنل کاربری خودتون مراجعه کنید و در کل بعد از حداقل ۴۸ و در مواقع شلوغ ۷۲ ساعت طول میکشه کدرهگیری براتون پیامک بشه و شما با داشتن کدرهگیری میتوانید در سایت اداره پست از وضعیت بسته خود مطلع شوید",
+    question: "چطور سفارش ثبت‌شده‌ام را پیگیری کنم؟",
+    answer:
+      "وضعیت سفارش را از بخش حساب کاربری و سفارش‌های من بررسی کنید. پس از ارسال، اطلاعات رهگیری در دسترس شما قرار می‌گیرد.",
   },
   {
     id: 4,
-    question: "پس از اینکه سفارشم را ثبت کردم، چقدر طول می‌کشد به دستم برسد؟",
-    answer: "حداقل بین ۴۸-۷۲ ساعت کاری طول میکشه بسته شما ارسال بشه و کدرهگیری براتون پیامک بشه و بعد از این مرحله به پست مربوط میشه که ممکنه ۲ روز تا ۱ هفته طول بکشه✅",
+    question: "سفارش چه زمانی به دستم می‌رسد؟",
+    answer:
+      "زمان آماده‌سازی و ارسال به نوع محصول و مقصد بستگی دارد. جزئیات زمان ارسال هنگام ثبت سفارش یا از طریق پشتیبانی به شما اعلام می‌شود.",
   },
   {
     id: 5,
-    question: "امکان ارسال سفارش به یک شهر دیگر وجود دارد؟",
-    answer: "به همه نقاط کشور ما ارسال خواهیم داشت فرقی نداره کدوم شهر یا روستا باشید🙏",
+    question: "آیا به شهرهای دیگر هم ارسال دارید؟",
+    answer:
+      "بله، امکان ارسال سفارش به شهرهای مختلف فراهم است. هزینه و زمان ارسال با توجه به مقصد و روش ارسال مشخص می‌شود.",
   },
   {
     id: 6,
-    question: "تحویل حضوری",
-    answer: "با توجه به حجم سفارشات روزانه، تحویل سفارشات به صورت حضوری لطفاً بعد از گذشت ۴۸ تا ۷۲ ساعت از ثبت سفارش برای دریافت آن مراجعه نمایید.",
+    question: "آیا امکان تحویل حضوری سفارش وجود دارد؟",
+    answer:
+      "اگر امکان تحویل حضوری برای سفارش شما فراهم باشد، اطلاعات مربوط به محل و زمان تحویل هنگام هماهنگی به شما اعلام خواهد شد.",
   },
   {
     id: 7,
-    question: "اگر مشکلی در خرید داشتیم چطور میتونیم با شما در ارتباط باشیم؟",
-    answer: "برای ارتباط با پشتیبانی کافیه در تایم کاری ۱۰ صبح تا ۵ عصر تماس برقرار کنید: 09375015769 یا از طریق تلگرام و روبیکا برامون پیام بزارید🙏",
+    question: "اگر درباره محصول یا سفارشم سوالی داشته باشم، چطور تماس بگیرم؟",
+    answer:
+      "برای دریافت راهنمایی درباره محصولات، لوازم آشپزخانه یا وضعیت سفارش، از راه‌های ارتباطی درج‌شده در سایت میراز هوم با پشتیبانی تماس بگیرید.",
   },
 ]);
 
@@ -104,7 +128,7 @@ function toggle(id) {
 
 <style scoped>
 /* =========================================================
-   سکشن سوالات متداول - تم پودری
+   سکشن سوالات متداول — هماهنگ با پالت سراسری پروژه
    ========================================================= */
 
 .jb-faq-section {
@@ -126,8 +150,8 @@ function toggle(id) {
   align-items: center;
   gap: 10px;
   font-size: 1.2rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy, #060129);
   letter-spacing: -0.3px;
 }
 
@@ -137,37 +161,21 @@ function toggle(id) {
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
+  border-radius: 10px;
+  background-color: var(--bg-primary, #f4f6f0);
   font-size: 1rem;
-  box-shadow: 0 6px 18px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(6, 1, 41, 0.04);
+  border: 1px solid var(--border-light, #dcdfd7);
 }
 
 .jb-faq-title-strong {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-weight: 900;
-}
-
-.jb-faq-line {
-  width: 72px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--jb-pink-400),
-    var(--jb-fuchsia),
-    var(--jb-pink-400)
-  );
-  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.25);
+  color: var(--brand-navy, #060129);
+  font-weight: 600;
 }
 
 .jb-faq-subtitle {
   font-size: 0.88rem;
-  color: var(--jb-text-muted);
+  color: var(--text-muted, #6b7280);
   font-weight: 500;
   line-height: 1.8;
 }
@@ -181,24 +189,27 @@ function toggle(id) {
 
 /* ===== آیتم ===== */
 .jb-faq-item {
-  background: #ffffff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light, #dcdfd7);
+  border-radius: 12px;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.06);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+  box-shadow: 0 2px 8px rgba(6, 1, 41, 0.03);
 }
 
 .jb-faq-item:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.14);
-  transform: translateY(-2px);
+  border-color: #c5c5c5;
+  box-shadow: 0 6px 18px rgba(6, 1, 41, 0.06);
+  transform: translateY(-1px);
 }
 
 .jb-faq-item.is-active {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 12px 28px rgba(214, 51, 132, 0.22);
-  background: linear-gradient(180deg, #fff 0%, #fff8fb 100%);
+  border-color: var(--brand-navy, #060129);
+  box-shadow: 0 8px 24px rgba(6, 1, 41, 0.08);
+  background-color: #ffffff;
 }
 
 /* ===== دکمه سوال ===== */
@@ -207,13 +218,13 @@ function toggle(id) {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   background: transparent;
   border: none;
   cursor: pointer;
   text-align: right;
   font-family: inherit;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease;
 }
 
 /* بج شماره */
@@ -224,21 +235,23 @@ function toggle(id) {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: var(--jb-pink-100);
-  color: var(--jb-pink-700);
+  border-radius: 8px;
+  background-color: var(--bg-primary, #f4f6f0);
+  color: var(--brand-navy, #060129);
   font-size: 0.8rem;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.5px;
-  transition: all 0.3s ease;
-  border: 1.5px solid var(--jb-pink-200);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  border: 1px solid var(--border-light, #dcdfd7);
 }
 
 .jb-faq-item.is-active .jb-faq-num {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: transparent;
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.4);
+  background-color: var(--brand-navy, #060129);
+  color: #ffffff;
+  border-color: var(--brand-navy, #060129);
 }
 
 /* سوال */
@@ -246,15 +259,15 @@ function toggle(id) {
   flex: 1;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--jb-text);
+  color: var(--brand-navy, #060129);
   line-height: 1.7;
   transition: color 0.25s ease;
   text-align: right;
 }
 
 .jb-faq-item.is-active .jb-faq-question {
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  color: var(--brand-navy, #060129);
+  font-weight: 600;
 }
 
 /* فلش */
@@ -265,51 +278,42 @@ function toggle(id) {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: var(--jb-pink-100);
-  color: var(--jb-pink-600);
-  transition: all 0.3s ease;
+  border-radius: 8px;
+  background-color: var(--bg-primary, #f4f6f0);
+  color: var(--brand-navy, #060129);
+  border: 1px solid var(--border-light, #dcdfd7);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .jb-faq-arrow.is-open {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background-color: var(--brand-navy, #060129);
+  color: #ffffff;
+  border-color: var(--brand-navy, #060129);
   transform: rotate(180deg);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.4);
 }
 
 /* ===== جواب ===== */
 .jb-faq-answer-wrap {
-  padding: 0 18px 18px;
+  padding: 0 20px 20px;
   overflow: hidden;
 }
 
-.jb-faq-dashed {
-  height: 0;
-  border-top: 1.5px dashed var(--jb-pink-300);
-  margin-bottom: 14px;
-  position: relative;
+/* جداکننده باریک و پیوسته، به‌جای خط‌چین */
+.jb-faq-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-light, #dcdfd7);
+  margin-bottom: 16px;
 }
-
-.jb-faq-dashed::before,
-.jb-faq-dashed::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 2px #fff;
-}
-
-.jb-faq-dashed::before { right: -3px; }
-.jb-faq-dashed::after  { left: -3px; }
 
 .jb-faq-answer {
   font-size: 0.86rem;
   line-height: 2;
-  color: var(--jb-text-soft);
+  color: var(--text-muted, #6b7280);
   font-weight: 500;
   padding-right: 52px;
   text-align: right;
@@ -347,10 +351,7 @@ function toggle(id) {
     width: 32px;
     height: 32px;
     font-size: 0.85rem;
-  }
-
-  .jb-faq-line {
-    width: 60px;
+    border-radius: 8px;
   }
 
   .jb-faq-subtitle {
@@ -358,7 +359,7 @@ function toggle(id) {
   }
 
   .jb-faq-btn {
-    padding: 14px 14px;
+    padding: 14px;
     gap: 10px;
   }
 
@@ -366,6 +367,7 @@ function toggle(id) {
     width: 32px;
     height: 32px;
     font-size: 0.72rem;
+    border-radius: 7px;
   }
 
   .jb-faq-question {
@@ -376,6 +378,7 @@ function toggle(id) {
   .jb-faq-arrow {
     width: 30px;
     height: 30px;
+    border-radius: 7px;
   }
 
   .jb-faq-answer-wrap {
@@ -398,12 +401,13 @@ function toggle(id) {
     width: 28px;
     height: 28px;
     font-size: 0.68rem;
-    border-radius: 8px;
+    border-radius: 6px;
   }
 
   .jb-faq-arrow {
     width: 26px;
     height: 26px;
+    border-radius: 6px;
   }
 
   .jb-faq-answer {

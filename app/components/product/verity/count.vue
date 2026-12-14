@@ -17,8 +17,18 @@
         @click="decrease"
         aria-label="کاهش"
       >
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 12h14" />
+        <svg
+          class="w-3.5 h-3.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3"
+            d="M5 12h14"
+          />
         </svg>
       </button>
 
@@ -33,8 +43,18 @@
         @click="increase"
         aria-label="افزایش"
       >
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 5v14M5 12h14" />
+        <svg
+          class="w-3.5 h-3.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3"
+            d="M12 5v14M5 12h14"
+          />
         </svg>
       </button>
     </div>
@@ -61,7 +81,7 @@ watch(
   () => props.modelValue,
   (val) => {
     if (val !== quantity.value) quantity.value = val;
-  }
+  },
 );
 
 function increase() {
@@ -75,7 +95,7 @@ function decrease() {
 
 <style scoped>
 /* =========================================================
-   شمارنده تعداد - تم پودری
+   شمارنده تعداد - پالت میراز هوم
    ========================================================= */
 
 .jb-count-block {
@@ -95,31 +115,32 @@ function decrease() {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg-secondary) 18%, transparent);
 }
 
 .jb-count-label {
   font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--text-strong);
 }
 
 /* کانتینر شمارنده */
 .jb-count-wrap {
   display: inline-flex;
   align-items: center;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
+  background: var(--jb-pink-50);
+  border: 1.5px solid var(--border-light);
+  border-radius: 6px;
   overflow: hidden;
   transition: all 0.25s ease;
   width: fit-content;
 }
 
 .jb-count-wrap:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.12);
+  border-color: var(--border);
+  box-shadow: 0 6px 16px
+    color-mix(in srgb, var(--bg-secondary) 12%, transparent);
 }
 
 /* دکمه‌های + و - */
@@ -131,14 +152,14 @@ function decrease() {
   justify-content: center;
   background: transparent;
   border: none;
-  color: var(--jb-fuchsia);
+  color: var(--text);
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-count-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--bg-secondary-fade);
+  color: var(--text-primery);
 }
 
 .jb-count-btn:active:not(:disabled) {
@@ -156,12 +177,12 @@ function decrease() {
   padding: 0 16px;
   text-align: center;
   font-size: 1rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--text-strong);
   line-height: 44px;
-  border-left: 2px dashed var(--jb-pink-200);
-  border-right: 2px dashed var(--jb-pink-200);
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
+  border-left: 1.5px dashed var(--jb-border);
+  border-right: 1.5px dashed var(--jb-border);
+  background: var(--jb-pink-100);
 }
 
 /* ریسپانسیو */
@@ -170,6 +191,7 @@ function decrease() {
     width: 40px;
     height: 40px;
   }
+
   .jb-count-value {
     min-width: 44px;
     padding: 0 12px;

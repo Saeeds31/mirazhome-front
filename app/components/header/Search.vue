@@ -1,25 +1,27 @@
+<!-- app/components/header/Search.vue -->
 <template>
   <div class="relative w-full">
-    <div class="flex items-center bg-white rounded-2xl border-2 border-[color:var(--jb-pink-200)] overflow-hidden h-12 focus-within:border-[color:var(--jb-fuchsia)] focus-within:shadow-[0_0_0_4px_rgba(214,51,132,0.15)] transition-all">
+    <div
+      class="jb-header-search-box flex items-center bg-transparent rounded-lg border border-[#060129] overflow-hidden h-12 focus-within:shadow-[0_0_0_2px_#060129] transition-all"
+    >
       <!-- اینپوت -->
       <input
         v-model="query"
         @keyup.enter="handleSearch"
         type="text"
         placeholder="جستجوی محصولات …"
-        class="flex-1 text-sm font-medium px-4 outline-none text-right bg-transparent text-[color:var(--jb-text)] placeholder:text-[color:var(--jb-text-muted)]"
+        class="jb-header-search-input flex-1 text-sm font-medium px-4 outline-none text-right bg-transparent text-[#060129] placeholder:text-[#6b7280]"
       />
 
       <!-- دکمه جستجو -->
       <button
         type="button"
-        class="w-16 h-full flex items-center justify-center transition-all"
-        style="background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));"
+        class="jb-header-search-submit w-12 h-full flex items-center justify-center transition-all bg-transparent hover:opacity-75"
         @click="handleSearch"
         aria-label="جستجو"
       >
         <svg
-          class="w-5 h-5 text-white"
+          class="w-5 h-5 text-[#060129]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"

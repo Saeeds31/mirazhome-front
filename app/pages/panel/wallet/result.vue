@@ -1,10 +1,10 @@
 <script setup>
 const route = useRoute();
 const status = computed(() =>
-  route.query.status === "success" ? "success" : "failed"
+  route.query.status === "success" ? "success" : "failed",
 );
 const walletTransactionId = computed(
-  () => route.query.wallet_transaction_id || null
+  () => route.query.wallet_transaction_id || null,
 );
 const amount = computed(() => route.query.amount || null);
 const balance = computed(() => route.query.balance || null);
@@ -13,7 +13,7 @@ const isSuccess = computed(() => status.value === "success");
 const title = computed(() =>
   isSuccess.value
     ? "شارژ کیف پول با موفقیت انجام شد"
-    : "شارژ کیف پول ناموفق بود"
+    : "شارژ کیف پول ناموفق بود",
 );
 
 const description = computed(() => {
@@ -21,12 +21,12 @@ const description = computed(() => {
     let text = "کیف پول شما با موفقیت شارژ شد.";
     if (amount.value) {
       text += ` مبلغ ${new Intl.NumberFormat("fa-IR").format(
-        Number(amount.value)
+        Number(amount.value),
       )} تومان به حساب شما واریز شد.`;
     }
     if (balance.value) {
       text += ` موجودی فعلی شما: ${new Intl.NumberFormat("fa-IR").format(
-        Number(balance.value)
+        Number(balance.value),
       )} تومان`;
     }
     return text;
@@ -47,18 +47,18 @@ const primaryAction = computed(() => {
   };
 });
 useSeoMeta({
-  title: () => 'کیف پول پنل کاربری | سیسمونی جاوید',
-  description: ' کیف پول کاربر در پنل اختصاصی',
-  robots: 'noindex, nofollow',
-})
+  title: () => "کیف پول پنل کاربری | سیسمونی جاوید",
+  description: " کیف پول کاربر در پنل اختصاصی",
+  robots: "noindex, nofollow",
+});
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://sismonijavid.ir/panel/result' }],
+  link: [{ rel: "canonical", href: "https://mirazhome.ir/panel/result" }],
   // 🔹 جلوگیری از ایندکس شدن با متا تگ اضافی برای اطمینان بیشتر
   meta: [
-    { name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet' },
+    { name: "robots", content: "noindex, nofollow, noarchive, nosnippet" },
   ],
-})
+});
 </script>
 
 <template>
@@ -70,12 +70,37 @@ useHead({
     <div class="jb-result-card" :class="isSuccess ? 'is-success' : 'is-failed'">
       <!-- ===== آیکون نتیجه ===== -->
       <div class="jb-result-icon-wrap">
-        <div class="jb-result-icon" :class="isSuccess ? 'jb-icon-success' : 'jb-icon-failed'">
-          <svg v-if="isSuccess" class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        <div
+          class="jb-result-icon"
+          :class="isSuccess ? 'jb-icon-success' : 'jb-icon-failed'"
+        >
+          <svg
+            v-if="isSuccess"
+            class="w-10 h-10"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3"
+              d="M5 13l4 4L19 7"
+            />
           </svg>
-          <svg v-else class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12" />
+          <svg
+            v-else
+            class="w-10 h-10"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3"
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </div>
 
@@ -84,12 +109,18 @@ useHead({
       </div>
 
       <!-- ===== تیتر ===== -->
-      <h1 class="jb-result-title" :class="isSuccess ? 'jb-title-success' : 'jb-title-failed'">
+      <h1
+        class="jb-result-title"
+        :class="isSuccess ? 'jb-title-success' : 'jb-title-failed'"
+      >
         {{ title }}
       </h1>
 
       <!-- خط تزئینی -->
-      <div class="jb-result-divider" :class="isSuccess ? 'jb-divider-success' : 'jb-divider-failed'"></div>
+      <div
+        class="jb-result-divider"
+        :class="isSuccess ? 'jb-divider-success' : 'jb-divider-failed'"
+      ></div>
 
       <!-- توضیحات -->
       <p class="jb-result-desc">{{ description }}</p>
@@ -106,17 +137,39 @@ useHead({
 
       <!-- دکمه‌ها -->
       <div class="jb-result-actions">
-        <NuxtLink :to="primaryAction.to" class="jb-btn-linear jb-result-btn-primary">
+        <NuxtLink
+          :to="primaryAction.to"
+          class="jb-btn-linear jb-result-btn-primary"
+        >
           <span>{{ primaryAction.label }}</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
         </NuxtLink>
 
         <NuxtLink v-if="!isSuccess" to="/" class="jb-result-btn-secondary">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-              d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.2"
+              d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"
+            />
           </svg>
           بازگشت به صفحه اصلی
         </NuxtLink>
@@ -127,7 +180,7 @@ useHead({
 
 <style scoped>
 /* =========================================================
-   صفحه نتیجه شارژ کیف پول - تم پودری
+   صفحه نتیجه شارژ کیف پول - تم میراز هوم
    ========================================================= */
 
 .jb-wallet-result-page {
@@ -137,7 +190,10 @@ useHead({
   align-items: center;
   justify-content: center;
   padding: 40px 16px;
-  background: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 50%, #ffd0e0 100%);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(6, 1, 41, 0.05), transparent 32%),
+    radial-gradient(circle at 8% 88%, rgba(6, 1, 41, 0.04), transparent 30%),
+    var(--jb-bg);
   background-attachment: fixed;
   overflow: hidden;
 }
@@ -153,7 +209,7 @@ useHead({
 .jb-result-bubble-1 {
   width: 320px;
   height: 320px;
-  background: radial-gradient(circle, rgba(255, 122, 160, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(6, 1, 41, 0.06), transparent 70%);
   top: -120px;
   right: -100px;
 }
@@ -161,14 +217,13 @@ useHead({
 .jb-result-bubble-2 {
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, rgba(214, 51, 132, 0.18), transparent 70%);
+  background: radial-gradient(circle, rgba(6, 1, 41, 0.04), transparent 70%);
   bottom: -80px;
   left: -80px;
   animation-delay: 3s;
 }
 
 @keyframes jbFloatBubble {
-
   0%,
   100% {
     transform: translateY(0) scale(1);
@@ -186,15 +241,16 @@ useHead({
   width: 100%;
   max-width: 480px;
   padding: 48px 32px 36px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 32px;
+  background: var(--accent-fade, #ffffff);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--jb-border);
+  border-radius: 10px;
   text-align: center;
   box-shadow:
-    0 25px 60px rgba(214, 51, 132, 0.18),
-    0 10px 25px rgba(255, 122, 160, 0.15);
+    var(--jb-shadow-lg),
+    var(--jb-shadow-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   animation: jbCardIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -211,11 +267,11 @@ useHead({
 }
 
 .jb-result-card.is-success {
-  border-color: rgba(34, 197, 94, 0.35);
+  border-color: var(--brand-navy);
 }
 
 .jb-result-card.is-failed {
-  border-color: rgba(239, 68, 68, 0.35);
+  border-color: rgba(179, 38, 30, 0.32);
 }
 
 /* آیکون */
@@ -238,8 +294,8 @@ useHead({
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #fff;
-  border: 4px solid #fff;
+  color: var(--accent-fade, #ffffff);
+  border: 4px solid var(--accent-fade, #ffffff);
   animation: jbIconPop 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.15s backwards;
 }
 
@@ -258,17 +314,15 @@ useHead({
 }
 
 .jb-icon-success {
-  background: linear-gradient(135deg, #4ade80, #16a34a);
-  box-shadow:
-    0 12px 30px rgba(34, 197, 94, 0.45),
-    0 4px 10px rgba(34, 197, 94, 0.25);
+  background: var(--brand-navy);
+  box-shadow: var(--jb-shadow-lg), var(--jb-shadow-sm);
 }
 
 .jb-icon-failed {
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  background: var(--red, #b3261e);
   box-shadow:
-    0 12px 30px rgba(201, 24, 74, 0.45),
-    0 4px 10px rgba(201, 24, 74, 0.25);
+    0 12px 30px rgba(179, 38, 30, 0.25),
+    0 4px 10px rgba(179, 38, 30, 0.16);
 }
 
 /* حلقه‌های تزئینی */
@@ -285,30 +339,29 @@ useHead({
 .jb-ring-1 {
   width: 100px;
   height: 100px;
-  border: 2px dashed;
+  border: 1px solid;
   animation: jbRingPulse 2.5s ease-in-out infinite;
 }
 
 .jb-ring-2 {
   width: 120px;
   height: 120px;
-  border: 2px dashed;
+  border: 1px solid;
   animation: jbRingPulse 2.5s ease-in-out infinite 0.4s;
   opacity: 0.5;
 }
 
 .is-success .jb-ring-1,
 .is-success .jb-ring-2 {
-  border-color: rgba(34, 197, 94, 0.35);
+  border-color: rgba(6, 1, 41, 0.18);
 }
 
 .is-failed .jb-ring-1,
 .is-failed .jb-ring-2 {
-  border-color: rgba(201, 24, 74, 0.35);
+  border-color: rgba(179, 38, 30, 0.34);
 }
 
 @keyframes jbRingPulse {
-
   0%,
   100% {
     transform: translate(-50%, -50%) scale(1);
@@ -324,36 +377,37 @@ useHead({
 /* تیتر */
 .jb-result-title {
   font-size: 1.35rem;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.5;
   letter-spacing: -0.3px;
   margin-bottom: 14px;
+  color: var(--brand-navy);
 }
 
 .jb-title-success {
-  color: #16a34a;
+  color: var(--brand-navy);
 }
 
 .jb-title-failed {
-  color: #c9184a;
+  color: var(--red, #b3261e);
 }
 
 /* خط تزئینی */
 .jb-result-divider {
   width: 80px;
   height: 3px;
-  border-radius: 999px;
+  border-radius: 2px;
   margin: 0 auto 18px;
 }
 
 .jb-divider-success {
-  background: linear-gradient(90deg, transparent, #4ade80, #16a34a, #4ade80, transparent);
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35);
+  background: var(--brand-navy);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-divider-failed {
-  background: linear-gradient(90deg, transparent, #ff4d6d, #c9184a, #ff4d6d, transparent);
-  box-shadow: 0 2px 8px rgba(201, 24, 74, 0.35);
+  background: var(--red, #b3261e);
+  box-shadow: 0 2px 8px rgba(179, 38, 30, 0.16);
 }
 
 /* توضیحات */
@@ -372,9 +426,9 @@ useHead({
   flex-direction: column;
   gap: 8px;
   padding: 14px 16px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border: 2px dashed var(--jb-pink-300);
-  border-radius: 16px;
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border);
+  border-radius: 6px;
   margin-bottom: 24px;
 }
 
@@ -392,9 +446,9 @@ useHead({
 }
 
 .jb-result-info-value {
-  color: var(--jb-fuchsia);
-  font-weight: 900;
-  font-family: 'Courier New', monospace;
+  color: var(--brand-navy);
+  font-weight: 600;
+  font-family: "Courier New", monospace;
   letter-spacing: 0.5px;
   word-break: break-all;
 }
@@ -420,12 +474,12 @@ useHead({
   gap: 8px;
   width: 100%;
   padding: 13px 24px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 14px;
-  color: var(--jb-fuchsia);
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border);
+  border-radius: 6px;
+  color: var(--brand-navy);
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 600;
   font-family: inherit;
   text-decoration: none;
   cursor: pointer;
@@ -433,17 +487,17 @@ useHead({
 }
 
 .jb-result-btn-secondary:hover {
-  background: var(--jb-pink-100);
-  border-color: var(--jb-fuchsia);
+  background: var(--jb-border-subtle);
+  border-color: var(--brand-navy);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.2);
+  box-shadow: var(--jb-shadow-md);
 }
 
 /* ریسپانسیو */
 @media (max-width: 480px) {
   .jb-result-card {
     padding: 40px 20px 28px;
-    border-radius: 26px;
+    border-radius: 8px;
   }
 
   .jb-result-icon-wrap {

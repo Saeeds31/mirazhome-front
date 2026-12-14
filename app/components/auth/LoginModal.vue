@@ -1,25 +1,41 @@
+<!-- app/components/auth/LoginModal.vue -->
 <template>
   <Teleport to="body">
-    <div
-      v-if="loginModal"
-      class="jb-modal-overlay"
-      @click.self="closeModal"
-    >
+    <div v-if="loginModal" class="jb-modal-overlay" @click.self="closeModal">
       <div class="jb-modal-box" @click.stop>
         <!-- دکمه بستن -->
         <button class="jb-modal-close" @click="closeModal" aria-label="بستن">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </button>
 
         <!-- بج تزئینی بالا -->
-        <div class="jb-modal-badge">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        <!-- <div class="jb-modal-badge">
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+            />
           </svg>
-        </div>
+        </div> -->
 
         <!-- ============================================================
              مرحله ۱: موبایل
@@ -33,9 +49,18 @@
           <form @submit.prevent="handleMobileSubmit" class="jb-modal-form">
             <div class="jb-input-wrap">
               <span class="jb-input-icon">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  />
                 </svg>
               </span>
               <input
@@ -57,9 +82,20 @@
               <span v-if="!btnLoader">ادامه</span>
               <span v-else class="jb-modal-spinner-wrap">
                 <svg class="jb-modal-spinner" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-                  <path class="opacity-75" fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    fill="none"
+                  />
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
                 </svg>
                 در حال بررسی...
               </span>
@@ -74,10 +110,23 @@
           <div class="jb-modal-header">
             <div class="jb-modal-header-row">
               <h3 class="jb-modal-title">کد تأیید</h3>
-              <button @click="step = 'mobile'" type="button" class="jb-modal-edit-btn">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              <button
+                @click="step = 'mobile'"
+                type="button"
+                class="jb-modal-edit-btn"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                  />
                 </svg>
                 ویرایش شماره
               </button>
@@ -90,7 +139,11 @@
           </div>
 
           <div class="jb-modal-otp-wrap">
-            <SharedOtpInput v-model:code="otp" :length="6" class="my-2 justify-center" />
+            <SharedOtpInput
+              v-model:code="otp"
+              :length="6"
+              class="my-2 justify-center"
+            />
           </div>
 
           <div class="jb-modal-otp-actions">
@@ -101,9 +154,20 @@
             >
               <span v-if="!btnLoader">تأیید</span>
               <svg v-else class="jb-modal-spinner" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-                <path class="opacity-75" fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  fill="none"
+                />
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
               </svg>
             </button>
 
@@ -113,9 +177,19 @@
               :disabled="timer > 0"
               class="jb-modal-secondary-btn"
             >
-              <svg v-if="timer === 0" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              <svg
+                v-if="timer === 0"
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
               </svg>
               {{ timer > 0 ? `${timer} ثانیه` : "ارسال مجدد" }}
             </button>
@@ -134,9 +208,18 @@
           <form @submit.prevent="completeRegistration" class="jb-modal-form">
             <div class="jb-input-wrap">
               <span class="jb-input-icon">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
                 </svg>
               </span>
               <input
@@ -149,9 +232,18 @@
 
             <div class="jb-input-wrap">
               <span class="jb-input-icon">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
                 </svg>
               </span>
               <input
@@ -170,9 +262,20 @@
               <span v-if="!btnLoader">ثبت‌نام</span>
               <span v-else class="jb-modal-spinner-wrap">
                 <svg class="jb-modal-spinner" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-                  <path class="opacity-75" fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    fill="none"
+                  />
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
                 </svg>
                 در حال ثبت‌نام...
               </span>
@@ -188,16 +291,27 @@
             <h3 class="jb-modal-title">ورود با رمز عبور</h3>
             <p class="jb-modal-desc">
               شماره:
-              <strong class="jb-modal-mobile">{{ formatMobile(mobile) }}</strong>
+              <strong class="jb-modal-mobile">{{
+                formatMobile(mobile)
+              }}</strong>
             </p>
           </div>
 
           <form @submit.prevent="loginWithPass" class="jb-modal-form">
             <div class="jb-input-wrap">
               <span class="jb-input-icon">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
                 </svg>
               </span>
               <input
@@ -216,18 +330,42 @@
               <span v-if="!btnLoader">ورود</span>
               <span v-else class="jb-modal-spinner-wrap">
                 <svg class="jb-modal-spinner" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-                  <path class="opacity-75" fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    fill="none"
+                  />
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
                 </svg>
                 در حال ورود...
               </span>
             </button>
 
-            <button type="button" @click="switchToOtp" class="jb-modal-secondary-btn">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            <button
+              type="button"
+              @click="switchToOtp"
+              class="jb-modal-secondary-btn"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
               </svg>
               ورود با کد یک‌بار مصرف
             </button>
@@ -260,7 +398,7 @@ let timerInterval = null;
 
 const isValidMobile = computed(() => /^09\d{9}$/.test(mobile.value));
 const isRegisterValid = computed(
-  () => fullName.value.length >= 3 && password.value.length >= 6
+  () => fullName.value.length >= 3 && password.value.length >= 6,
 );
 
 const formatMobile = (num) => num.replace(/(\d{4})(\d{3})(\d{4})/, "$1$2$3");
@@ -304,7 +442,7 @@ async function handleMobileSubmit() {
     if (res.data.status === "login") {
       step.value = "password";
     } else {
-      await sendOtp(mobile.value);
+      // await sendOtp(mobile.value);
       step.value = "otp";
       startTimer();
     }
@@ -393,7 +531,7 @@ onUnmounted(() => clearTimer());
 
 <style scoped>
 /* =========================================================
-   مودال ورود/ثبت‌نام - تم پودری
+   مودال ورود/ثبت‌نام - پالت میراز هوم (مینیمال)
    ========================================================= */
 
 .jb-modal-overlay {
@@ -404,7 +542,7 @@ onUnmounted(() => clearTimer());
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(45, 20, 32, 0.55);
+  background: rgba(6, 1, 41, 0.58);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -415,19 +553,17 @@ onUnmounted(() => clearTimer());
   width: 100%;
   max-width: 420px;
   padding: 44px 28px 32px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 28px;
-  box-shadow:
-    0 25px 60px rgba(214, 51, 132, 0.3),
-    0 10px 25px rgba(255, 122, 160, 0.2);
+  background: var(--jb-bg);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 10px;
+  box-shadow: var(--jb-shadow-lg), var(--jb-shadow-sm);
   animation: jbModalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes jbModalIn {
   0% {
     opacity: 0;
-    transform: translateY(30px) scale(0.95);
+    transform: translateY(24px) scale(0.97);
   }
   100% {
     opacity: 1;
@@ -445,44 +581,49 @@ onUnmounted(() => clearTimer());
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  background: var(--jb-pink-50);
-  border: 1.5px solid var(--jb-pink-200);
-  color: var(--jb-text-soft);
+  border-radius: 6px;
+  /* background: var(--accent-fade, #ffffff); */
+  border: 1px solid var(--jb-border);
+  /* color: var(--jb-text-soft); */
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-modal-close:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
   border-color: transparent;
   transform: rotate(90deg);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 /* ===== بج تزئینی بالا ===== */
-.jb-modal-badge {
+/* .jb-modal-badge {
   position: absolute;
-  top: -28px;
+  top: -26px;
   left: 50%;
   transform: translateX(-50%);
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border: 3px solid #fff;
-  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.45);
+  border-radius: 8px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  border: 3px solid var(--jb-bg);
+  box-shadow: var(--jb-shadow-md);
   animation: jbBadgeFloat 3s ease-in-out infinite;
-}
+} */
 
 @keyframes jbBadgeFloat {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50%      { transform: translateX(-50%) translateY(-6px); }
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
 }
 
 /* ===== هدر ===== */
@@ -492,6 +633,7 @@ onUnmounted(() => clearTimer());
 }
 
 .jb-modal-header-row {
+  margin-top: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -502,8 +644,8 @@ onUnmounted(() => clearTimer());
 
 .jb-modal-title {
   font-size: 1.3rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
   letter-spacing: -0.3px;
   line-height: 1.4;
 }
@@ -517,8 +659,8 @@ onUnmounted(() => clearTimer());
 }
 
 .jb-modal-mobile {
-  color: var(--jb-fuchsia);
-  font-weight: 900;
+  color: var(--brand-navy);
+  font-weight: 600;
   direction: ltr;
   display: inline-block;
 }
@@ -529,12 +671,12 @@ onUnmounted(() => clearTimer());
   align-items: center;
   gap: 5px;
   padding: 5px 12px;
-  background: var(--jb-pink-50);
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 999px;
-  color: var(--jb-fuchsia);
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border);
+  border-radius: 5px;
+  color: var(--jb-text-soft);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   font-family: inherit;
@@ -542,8 +684,8 @@ onUnmounted(() => clearTimer());
 }
 
 .jb-modal-edit-btn:hover {
-  background: var(--jb-pink-100);
-  border-color: var(--jb-fuchsia);
+  background: var(--jb-border-subtle);
+  border-color: var(--brand-navy);
   transform: translateY(-1px);
 }
 
@@ -571,9 +713,9 @@ onUnmounted(() => clearTimer());
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  color: var(--jb-fuchsia);
+  /* border-radius: 5px; */
+  /* background: var(--accent-fade, #ffffff); */
+  color: var(--jb-text-soft);
   pointer-events: none;
   transition: all 0.25s ease;
   z-index: 1;
@@ -581,13 +723,13 @@ onUnmounted(() => clearTimer());
 
 .jb-modal-input {
   width: 100%;
-  padding: 14px 54px 14px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
+  padding: 13px 54px 13px 16px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--jb-text);
+  color: var(--brand-navy);
   outline: none;
   transition: all 0.25s ease;
   font-family: inherit;
@@ -599,15 +741,8 @@ onUnmounted(() => clearTimer());
 }
 
 .jb-modal-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
-}
-
-.jb-modal-input:focus + .jb-input-icon,
-.jb-input-wrap:focus-within .jb-input-icon {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.08);
 }
 
 .jb-modal-input:disabled {
@@ -619,15 +754,24 @@ onUnmounted(() => clearTimer());
 .jb-modal-submit {
   width: 100%;
   justify-content: center;
-  padding: 14px 24px !important;
+  padding: 13px 24px !important;
   font-size: 0.92rem !important;
+  background: var(--brand-navy);
+  border-radius: 8px;
+  box-shadow: var(--jb-shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.jb-modal-submit:hover:not(:disabled) {
+  background: var(--jb-pink-500);
+  transform: translateY(-1px);
 }
 
 .jb-modal-submit:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none !important;
-  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.25) !important;
+  box-shadow: var(--jb-shadow-sm) !important;
 }
 
 .jb-modal-submit-half {
@@ -649,7 +793,9 @@ onUnmounted(() => clearTimer());
 }
 
 @keyframes jbSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ===== OTP ===== */
@@ -671,23 +817,23 @@ onUnmounted(() => clearTimer());
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 20px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 14px;
-  color: var(--jb-fuchsia);
+  padding: 12px 20px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
+  color: var(--jb-text-soft);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-modal-secondary-btn:hover:not(:disabled) {
-  background: var(--jb-pink-100);
-  border-color: var(--jb-fuchsia);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.2);
+  background: var(--jb-bg);
+  border-color: var(--brand-navy);
+  transform: translateY(-1px);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-modal-secondary-btn:disabled {
@@ -701,20 +847,20 @@ onUnmounted(() => clearTimer());
 @media (max-width: 480px) {
   .jb-modal-box {
     padding: 40px 20px 24px;
-    border-radius: 24px;
+    border-radius: 8px;
   }
 
-  .jb-modal-badge {
-    width: 52px;
-    height: 52px;
-    top: -26px;
-    border-radius: 17px;
-  }
+  /* .jb-modal-badge {
+    width: 50px;
+    height: 50px;
+    top: -24px;
+    border-radius: 7px;
+  } */
 
-  .jb-modal-badge svg {
+  /* .jb-modal-badge svg {
     width: 20px;
     height: 20px;
-  }
+  } */
 
   .jb-modal-title {
     font-size: 1.15rem;

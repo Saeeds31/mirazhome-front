@@ -1,13 +1,15 @@
 <template>
   <main class="jb-article-page">
-    <div class="container mx-auto px-4 md:px-8 lg:px-12 xl:px-28">
-      <SharedBreadCrumb :items="[
-        { label: 'مقالات', href: '/blogs' },
-        {
-          label: article?.title || 'جزئیات مقاله',
-          href: `/blog/${route.params.id}`,
-        },
-      ]" />
+    <div class="container mx-auto">
+      <SharedBreadCrumb
+        :items="[
+          { label: 'مقالات', href: '/blogs' },
+          {
+            label: article?.title || 'جزئیات مقاله',
+            href: `/blog/${route.params.id}`,
+          },
+        ]"
+      />
 
       <!-- ===== لودینگ ===== -->
       <div v-if="pending" class="jb-state-block">
@@ -17,9 +19,18 @@
       <!-- ===== خطا ===== -->
       <div v-else-if="error" class="jb-state-block jb-state-error">
         <div class="jb-error-icon">
-          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          <svg
+            class="w-10 h-10"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
           </svg>
         </div>
         <h3 class="jb-error-title">خطا در بارگذاری مقاله</h3>
@@ -34,12 +45,25 @@
         <section class="jb-article-hero">
           <!-- تصویر -->
           <div class="jb-article-hero-media">
-            <img v-if="article.image" :src="$getImageUrl(article.image)" :alt="article.title"
-              class="jb-article-hero-img" />
+            <img
+              v-if="article.image"
+              :src="$getImageUrl(article.image)"
+              :alt="article.title"
+              class="jb-article-hero-img"
+            />
             <div v-else class="jb-article-hero-placeholder">
-              <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              <svg
+                class="w-16 h-16"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
               </svg>
             </div>
           </div>
@@ -48,7 +72,11 @@
           <div class="jb-article-hero-content">
             <!-- دسته‌بندی -->
             <div v-if="article.categories?.length" class="jb-article-cats">
-              <span v-for="cat in article.categories" :key="cat.id" class="jb-article-cat">
+              <span
+                v-for="cat in article.categories"
+                :key="cat.id"
+                class="jb-article-cat"
+              >
                 {{ cat.title }}
               </span>
             </div>
@@ -62,25 +90,52 @@
             <!-- متادیتا -->
             <div class="jb-article-meta">
               <span v-if="article.author?.full_name" class="jb-meta-item">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
                 </svg>
                 {{ article.author.full_name }}
               </span>
 
               <span v-if="article.created_at" class="jb-meta-item">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
                 </svg>
                 {{ formatDate(article.created_at) }}
               </span>
 
               <span v-if="article.read_time" class="jb-meta-item">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
                 {{ article.read_time }} دقیقه مطالعه
               </span>
@@ -95,34 +150,64 @@
             <div class="jb-article-share">
               <span class="jb-share-label">اشتراک‌گذاری:</span>
 
-              <a v-if="settings?.social?.instagram" :href="settings.social.instagram" target="_blank" rel="noopener"
-                class="jb-share-btn jb-share-instagram" aria-label="اینستاگرام">
+              <a
+                v-if="settings?.social?.instagram"
+                :href="settings.social.instagram"
+                target="_blank"
+                rel="noopener"
+                class="jb-share-btn jb-share-instagram"
+                aria-label="اینستاگرام"
+              >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <path
-                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+                  />
                 </svg>
               </a>
 
-              <a v-if="settings?.social?.telegram" :href="settings.social.telegram" target="_blank" rel="noopener"
-                class="jb-share-btn jb-share-telegram" aria-label="تلگرام">
+              <a
+                v-if="settings?.social?.telegram"
+                :href="settings.social.telegram"
+                target="_blank"
+                rel="noopener"
+                class="jb-share-btn jb-share-telegram"
+                aria-label="تلگرام"
+              >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <path
-                    d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.24-.213-.054-.333-.373-.12L7.24 13.51l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.908.95z" />
+                    d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.24-.213-.054-.333-.373-.12L7.24 13.51l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.908.95z"
+                  />
                 </svg>
               </a>
 
-              <a v-if="settings?.social?.whatsapp" :href="settings.social.whatsapp" target="_blank" rel="noopener"
-                class="jb-share-btn jb-share-whatsapp" aria-label="واتساپ">
+              <a
+                v-if="settings?.social?.whatsapp"
+                :href="settings.social.whatsapp"
+                target="_blank"
+                rel="noopener"
+                class="jb-share-btn jb-share-whatsapp"
+                aria-label="واتساپ"
+              >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
                 </svg>
               </a>
 
               <button @click="copyLink" class="jb-share-copy">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                  />
                 </svg>
                 کپی لینک
               </button>
@@ -137,9 +222,18 @@
           <div class="jb-article-content-top-line">
             <span class="jb-article-content-line"></span>
             <span class="jb-article-content-icon">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
               </svg>
             </span>
             <span class="jb-article-content-line"></span>
@@ -157,9 +251,18 @@
       <!-- ===== یافت نشد ===== -->
       <div v-else class="jb-state-block jb-state-empty">
         <div class="jb-empty-icon">
-          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          <svg
+            class="w-12 h-12"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
           </svg>
         </div>
         <h3 class="jb-empty-title">مقاله‌ای یافت نشد</h3>
@@ -224,110 +327,116 @@ const copyLink = async () => {
     toast.error("خطا در کپی کردن لینک");
   }
 };
-const siteUrl = 'https://sismonijavid.ir'
-const articleUrl = computed(() => `${siteUrl}/blog/${article.value?.slug || route.params.id}`)
-const articleImage = computed(() => article.value?.image ? $getImageUrl(article.value.image) : '')
+const siteUrl = "https://mirazhome.ir";
+const articleUrl = computed(
+  () => `${siteUrl}/blog/${article.value?.slug || route.params.id}`,
+);
+const articleImage = computed(() =>
+  article.value?.image ? $getImageUrl(article.value.image) : "",
+);
 
 useSeoMeta({
   title: () => article.value?.meta_title || article.value?.title,
-  description: () => article.value?.meta_description || article.value?.short_description?.slice(0, 160),
+  description: () =>
+    article.value?.meta_description ||
+    article.value?.short_description?.slice(0, 160),
   ogTitle: () => article.value?.title,
   ogDescription: () => article.value?.short_description,
   ogImage: () => articleImage.value,
   ogUrl: () => articleUrl.value,
-  ogType: 'article',
+  ogType: "article",
   articlePublishedTime: () => article.value?.created_at,
   articleModifiedTime: () => article.value?.updated_at,
-  twitterCard: 'summary_large_image',
-  robots: 'index, follow, max-image-preview:large',
-})
+  twitterCard: "summary_large_image",
+  robots: "index, follow, max-image-preview:large",
+});
 
 useHead({
-  link: [{ rel: 'canonical', href: () => articleUrl.value }],
+  link: [{ rel: "canonical", href: () => articleUrl.value }],
   script: [
     {
-      type: 'application/ld+json',
-      key: 'article-jsonld',
+      type: "application/ld+json",
+      key: "article-jsonld",
       innerHTML: computed(() => {
-        if (!article.value) return null
+        if (!article.value) return null;
 
-        const a = article.value
-        const authorName = a.author?.full_name || 'سیسمونی جاوید'
+        const a = article.value;
+        const authorName = a.author?.full_name || "سیسمونی جاوید";
 
         const jsonLd = {
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting', // BlogPosting برای مقالات وبلاگ مناسب‌تر از Article است
-          'headline': a.title,
-          'description': a.meta_description || a.short_description,
-          'image': articleImage.value ? [articleImage.value] : [],
-          'datePublished': a.created_at,
-          'dateModified': a.updated_at,
-          'author': {
-            '@type': 'Person',
-            'name': authorName,
+          "@context": "https://schema.org",
+          "@type": "BlogPosting", // BlogPosting برای مقالات وبلاگ مناسب‌تر از Article است
+          headline: a.title,
+          description: a.meta_description || a.short_description,
+          image: articleImage.value ? [articleImage.value] : [],
+          datePublished: a.created_at,
+          dateModified: a.updated_at,
+          author: {
+            "@type": "Person",
+            name: authorName,
             // چون صفحه اختصاصی نویسنده نداریم، از URL سایت استفاده می‌کنیم
-            'url': siteUrl,
+            url: siteUrl,
           },
-          'publisher': {
-            '@type': 'Organization',
-            'name': 'سیسمونی جاوید',
-            'logo': {
-              '@type': 'ImageObject',
-              'url': `${siteUrl}/logo.png`, // مسیر لوگوی سایت
+          publisher: {
+            "@type": "Organization",
+            name: "سیسمونی جاوید",
+            logo: {
+              "@type": "ImageObject",
+              url: `${siteUrl}/logo.png`, // مسیر لوگوی سایت
             },
           },
-          'mainEntityOfPage': {
-            '@type': 'WebPage',
-            '@id': articleUrl.value,
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": articleUrl.value,
           },
           // افزودن دسته‌بندی به عنوان بخش مقاله
-          'articleSection': a.categories?.map(c => c.title).join(', ') || '',
+          articleSection: a.categories?.map((c) => c.title).join(", ") || "",
           // افزودن زمان مطالعه (اختیاری اما مفید)
-          'timeRequired': `PT${a.read_time || 5}M`,
-        }
+          timeRequired: `PT${a.read_time || 5}M`,
+        };
 
         // اضافه کردن BreadcrumbList جداگانه
         const breadcrumbLd = {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          'itemListElement': [
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
             {
-              '@type': 'ListItem',
-              'position': 1,
-              'name': 'خانه',
-              'item': siteUrl,
+              "@type": "ListItem",
+              position: 1,
+              name: "خانه",
+              item: siteUrl,
             },
             {
-              '@type': 'ListItem',
-              'position': 2,
-              'name': 'مقالات',
-              'item': `${siteUrl}/blogs`,
+              "@type": "ListItem",
+              position: 2,
+              name: "مقالات",
+              item: `${siteUrl}/blogs`,
             },
             {
-              '@type': 'ListItem',
-              'position': 3,
-              'name': a.title,
-              'item': articleUrl.value,
+              "@type": "ListItem",
+              position: 3,
+              name: a.title,
+              item: articleUrl.value,
             },
           ],
-        }
+        };
 
-        return JSON.stringify([jsonLd, breadcrumbLd])
+        return JSON.stringify([jsonLd, breadcrumbLd]);
       }),
     },
   ],
-})
+});
 </script>
 
 <style scoped>
 /* =========================================================
-   صفحه جزئیات مقاله - تم پودری
+   صفحه جزئیات مقاله - پالت میراز هوم
    ========================================================= */
 
 .jb-article-page {
   padding-top: 20px;
   padding-bottom: 80px;
-  background: linear-gradient(135deg, #fff8fb 0%, #fff0f5 50%, #ffeaf2 100%);
+  background: var(--jb-bg);
   background-attachment: fixed;
   min-height: 100vh;
 }
@@ -346,10 +455,10 @@ useHead({
   grid-template-columns: 1fr;
   gap: 28px;
   padding: 32px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 28px;
-  box-shadow: 0 15px 40px rgba(214, 51, 132, 0.12);
+  background: var(--accent-fade, #ffffff);
+  border: 2px solid var(--jb-border);
+  border-radius: 12px;
+  box-shadow: var(--jb-shadow-lg);
   position: relative;
   overflow: hidden;
 }
@@ -359,7 +468,7 @@ useHead({
   position: absolute;
   width: 320px;
   height: 320px;
-  background: radial-gradient(circle, rgba(255, 122, 160, 0.15), transparent 70%);
+  background: radial-gradient(circle, rgba(6, 1, 41, 0.05), transparent 70%);
   top: -140px;
   left: -100px;
   border-radius: 50%;
@@ -380,11 +489,11 @@ useHead({
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 24px;
+  border-radius: 9px;
   overflow: hidden;
-  background: linear-gradient(135deg, #fff5f8, #ffe0eb);
-  border: 3px solid #fff;
-  box-shadow: 0 12px 30px rgba(214, 51, 132, 0.2);
+  background: var(--jb-bg);
+  border: 3px solid var(--accent-fade, #ffffff);
+  box-shadow: var(--jb-shadow-md);
   order: 1;
 }
 
@@ -414,7 +523,7 @@ useHead({
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--jb-pink-400);
+  color: var(--brand-navy);
 }
 
 /* ===== محتوای هدر ===== */
@@ -437,21 +546,21 @@ useHead({
   display: inline-flex;
   align-items: center;
   padding: 6px 14px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 1.5px solid var(--jb-pink-300);
-  border-radius: 999px;
-  color: var(--jb-fuchsia);
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border);
+  border-radius: 6px;
+  color: var(--brand-navy);
   font-size: 0.72rem;
-  font-weight: 900;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.12);
+  font-weight: 600;
+  box-shadow: var(--jb-shadow-sm);
 }
 
 /* تیتر */
 .jb-article-title {
   font-size: 1.5rem;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.5;
-  color: var(--jb-text);
+  color: var(--brand-navy);
   letter-spacing: -0.4px;
 }
 
@@ -465,9 +574,9 @@ useHead({
 .jb-article-divider {
   width: 90px;
   height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--jb-pink-500), var(--jb-fuchsia), transparent);
-  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.25);
+  border-radius: 2px;
+  background: var(--brand-navy);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 /* متادیتا */
@@ -483,16 +592,16 @@ useHead({
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  background: var(--jb-pink-50);
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 999px;
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border);
+  border-radius: 6px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--jb-text-soft);
 }
 
 .jb-meta-item svg {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
   flex-shrink: 0;
 }
 
@@ -503,9 +612,9 @@ useHead({
   color: var(--jb-text-soft);
   font-weight: 600;
   padding: 16px 20px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border-right: 4px solid var(--jb-pink-400);
-  border-radius: 14px;
+  background: var(--jb-bg);
+  border-right: 4px solid var(--brand-navy);
+  border-radius: 6px;
 }
 
 /* اشتراک‌گذاری */
@@ -519,7 +628,7 @@ useHead({
 
 .jb-share-label {
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--jb-text-muted);
 }
 
@@ -529,29 +638,31 @@ useHead({
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  color: #fff;
+  border-radius: 6px;
+  color: var(--text-primery, #ffffff);
   text-decoration: none;
   transition: all 0.25s ease;
-  border: 2px solid #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--accent-fade, #ffffff);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-share-btn:hover {
+  background: var(--jb-pink-500);
   transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--jb-shadow-md);
 }
 
+/* شبکه‌های اجتماعی - یکدست با پالت */
 .jb-share-instagram {
-  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+  background: var(--brand-navy);
 }
 
 .jb-share-telegram {
-  background: linear-gradient(135deg, #29a9eb, #0088cc);
+  background: var(--brand-navy);
 }
 
 .jb-share-whatsapp {
-  background: linear-gradient(135deg, #25d366, #128c7e);
+  background: var(--brand-navy);
 }
 
 .jb-share-copy {
@@ -559,34 +670,34 @@ useHead({
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 12px;
-  color: var(--jb-fuchsia);
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
+  color: var(--brand-navy);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .jb-share-copy:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
   border-color: transparent;
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.35);
+  box-shadow: var(--jb-shadow-md);
 }
 
 /* =========================================================
-   محتوای مقاله (استایل توضیحات محصول)
+   محتوای مقاله
    ========================================================= */
 .jb-article-content-section {
   padding: 32px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 28px;
-  box-shadow: 0 12px 30px rgba(214, 51, 132, 0.1);
+  background: var(--accent-fade, #ffffff);
+  border: 2px solid var(--jb-border);
+  border-radius: 12px;
+  box-shadow: var(--jb-shadow-md);
 }
 
 /* خط تزئینی بالای متن */
@@ -600,8 +711,8 @@ useHead({
 .jb-article-content-line {
   flex: 1;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--jb-pink-300), transparent);
-  border-radius: 999px;
+  background: var(--jb-border);
+  border-radius: 2px;
 }
 
 .jb-article-content-icon {
@@ -610,11 +721,11 @@ useHead({
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  border-radius: 7px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  box-shadow: var(--jb-shadow-sm);
+  border: 2px solid var(--accent-fade, #ffffff);
   flex-shrink: 0;
 }
 
@@ -640,7 +751,7 @@ useHead({
 .jb-article-content :deep(p:first-of-type) {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--jb-text);
+  color: var(--brand-navy);
   line-height: 2.25;
 }
 
@@ -652,8 +763,8 @@ useHead({
 .jb-article-content :deep(h5),
 .jb-article-content :deep(h6) {
   position: relative;
-  color: var(--jb-text);
-  font-weight: 900;
+  color: var(--brand-navy);
+  font-weight: 600;
   line-height: 1.6;
   margin-top: 32px;
   margin-bottom: 16px;
@@ -679,10 +790,10 @@ useHead({
   right: 0;
   top: 0.15em;
   bottom: 0.4em;
-  width: 5px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+  width: 4px;
+  border-radius: 2px;
+  background: var(--brand-navy);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-article-content :deep(h1::after),
@@ -694,8 +805,8 @@ useHead({
   right: 18px;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--jb-pink-300), transparent);
-  border-radius: 999px;
+  background: var(--jb-border);
+  border-radius: 2px;
 }
 
 .jb-article-content :deep(h1) {
@@ -747,11 +858,11 @@ useHead({
   position: absolute;
   right: 4px;
   top: 0.85em;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.15);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.12);
 }
 
 .jb-article-content :deep(ol) {
@@ -775,40 +886,40 @@ useHead({
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  border-radius: 5px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
   font-size: 0.72rem;
-  font-weight: 900;
-  box-shadow: 0 4px 10px rgba(214, 51, 132, 0.35);
+  font-weight: 600;
+  box-shadow: var(--jb-shadow-sm);
   line-height: 1;
 }
 
 /* بولد و ایتالیک */
 .jb-article-content :deep(strong),
 .jb-article-content :deep(b) {
-  color: var(--jb-fuchsia);
-  font-weight: 900;
+  color: var(--brand-navy);
+  font-weight: 600;
 }
 
 .jb-article-content :deep(em),
 .jb-article-content :deep(i) {
-  color: var(--jb-pink-700);
+  color: var(--jb-text-soft);
   font-style: italic;
 }
 
 /* لینک */
 .jb-article-content :deep(a) {
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  color: var(--brand-navy);
+  font-weight: 600;
   text-decoration: none;
-  border-bottom: 2px dashed var(--jb-pink-400);
+  border-bottom: 2px solid var(--jb-border);
   transition: all 0.25s ease;
 }
 
 .jb-article-content :deep(a:hover) {
-  color: var(--jb-pink-600);
-  border-bottom-color: var(--jb-fuchsia);
+  color: var(--jb-pink-500);
+  border-bottom-color: var(--brand-navy);
 }
 
 /* نقل‌قول */
@@ -816,15 +927,14 @@ useHead({
   position: relative;
   margin: 24px 0;
   padding: 18px 22px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border-right: 4px solid transparent;
-  border-image: linear-gradient(180deg, var(--jb-pink-500), var(--jb-fuchsia)) 1;
-  border-radius: 16px;
-  color: var(--jb-text);
+  background: var(--jb-bg);
+  border-right: 4px solid var(--brand-navy);
+  border-radius: 7px;
+  color: var(--brand-navy);
   font-weight: 700;
   font-style: italic;
   line-height: 2;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.1);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-article-content :deep(blockquote::before) {
@@ -833,23 +943,23 @@ useHead({
   top: -12px;
   right: 16px;
   font-size: 2.2rem;
-  color: var(--jb-pink-400);
+  color: var(--brand-navy);
   line-height: 1;
-  background: #fff;
+  background: var(--accent-fade, #ffffff);
   padding: 0 8px;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 /* کد */
 .jb-article-content :deep(code) {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  color: var(--jb-pink-800);
+  background: var(--jb-border-subtle);
+  color: var(--brand-navy);
   padding: 2px 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-family: "Vazirmatn", monospace;
   font-size: 0.85em;
   font-weight: 700;
-  border: 1.5px solid var(--jb-pink-200);
+  border: 1px solid var(--jb-border);
 }
 
 /* تصاویر */
@@ -858,15 +968,17 @@ useHead({
   max-width: 100%;
   height: auto;
   margin: 22px auto;
-  border-radius: 20px;
-  border: 3px solid #fff;
-  box-shadow: 0 12px 30px rgba(214, 51, 132, 0.2);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  border-radius: 9px;
+  border: 3px solid var(--accent-fade, #ffffff);
+  box-shadow: var(--jb-shadow-md);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .jb-article-content :deep(img:hover) {
   transform: scale(1.02);
-  box-shadow: 0 18px 40px rgba(214, 51, 132, 0.3);
+  box-shadow: var(--jb-shadow-lg);
 }
 
 /* جدول */
@@ -875,29 +987,29 @@ useHead({
   margin: 22px 0;
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: 16px;
+  border-radius: 7px;
   overflow: hidden;
-  border: 2px solid var(--jb-pink-200);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.1);
+  border: 1.5px solid var(--jb-border);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-article-content :deep(thead) {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
 }
 
 .jb-article-content :deep(th) {
   padding: 14px 16px;
   font-size: 0.85rem;
-  font-weight: 900;
+  font-weight: 600;
   text-align: right;
 }
 
 .jb-article-content :deep(td) {
   padding: 12px 16px;
   font-size: 0.85rem;
-  border-top: 1.5px dashed var(--jb-pink-200);
-  background: #fff;
+  border-top: 1px solid var(--jb-border);
+  background: var(--accent-fade, #ffffff);
   color: var(--jb-text-soft);
   font-weight: 600;
 }
@@ -906,8 +1018,8 @@ useHead({
   margin: 28px 0;
   border: none;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--jb-pink-300), transparent);
-  border-radius: 999px;
+  background: var(--jb-border);
+  border-radius: 2px;
 }
 
 /* =========================================================
@@ -925,7 +1037,7 @@ useHead({
 }
 
 .jb-state-error {
-  color: #c9184a;
+  color: var(--brand-navy);
 }
 
 .jb-error-icon,
@@ -935,21 +1047,20 @@ useHead({
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffe0e8, #ffc2d6);
-  border: 3px dashed #ff9db8;
-  color: #c9184a;
+  border-radius: 12px;
+  background: var(--jb-border-subtle);
+  border: 2px solid var(--brand-navy);
+  color: var(--brand-navy);
   animation: jbEmptyFloat 3s ease-in-out infinite;
 }
 
 .jb-empty-icon {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border-color: var(--jb-pink-300);
-  color: var(--jb-pink-400);
+  background: var(--jb-bg);
+  border-color: var(--jb-border);
+  color: var(--brand-navy);
 }
 
 @keyframes jbEmptyFloat {
-
   0%,
   100% {
     transform: translateY(0);
@@ -963,23 +1074,47 @@ useHead({
 .jb-error-title,
 .jb-empty-title {
   font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-error-title {
-  color: #c9184a;
+  color: var(--brand-navy);
+}
+
+.jb-btn-linear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid var(--brand-navy);
+  border-radius: 8px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  box-shadow: var(--jb-shadow-sm);
+}
+
+.jb-btn-linear:hover {
+  background: var(--jb-pink-500);
+  border-color: var(--jb-pink-500);
+  transform: translateY(-1px);
+  box-shadow: var(--jb-shadow-md);
 }
 
 /* =========================================================
    ریسپانسیو
    ========================================================= */
 @media (max-width: 640px) {
-
   .jb-article-hero,
   .jb-article-content-section {
     padding: 20px;
-    border-radius: 22px;
+    border-radius: 9px;
   }
 
   .jb-article-title {
@@ -1006,7 +1141,7 @@ useHead({
   .jb-article-content-icon {
     width: 34px;
     height: 34px;
-    border-radius: 11px;
+    border-radius: 6px;
   }
 
   .jb-share-copy {

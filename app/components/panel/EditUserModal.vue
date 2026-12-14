@@ -1,21 +1,30 @@
 <template>
-  <div
-    v-if="show"
-    class="jb-edit-modal-overlay"
-    @click.self="emit('close')"
-  >
+  <div v-if="show" class="jb-edit-modal-overlay" @click.self="emit('close')">
     <div class="jb-edit-modal">
       <!-- دکمه بستن -->
-      <button class="jb-edit-modal-close" @click="emit('close')" aria-label="بستن">
+      <button
+        class="jb-edit-modal-close"
+        @click="emit('close')"
+        aria-label="بستن"
+      >
         <X class="w-4 h-4" />
       </button>
 
       <!-- هدر -->
       <div class="jb-edit-modal-header">
         <div class="jb-edit-modal-icon">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+            />
           </svg>
         </div>
         <h2 class="jb-edit-modal-title">ویرایش اطلاعات کاربری</h2>
@@ -37,9 +46,18 @@
               </label>
               <div class="jb-input-wrap">
                 <span class="jb-input-icon">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.2"
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
                   </svg>
                 </span>
                 <input
@@ -82,9 +100,18 @@
               </label>
               <div class="jb-input-wrap">
                 <span class="jb-input-icon">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.2"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                    />
                   </svg>
                 </span>
                 <input
@@ -106,9 +133,18 @@
               </label>
               <div class="jb-input-wrap">
                 <span class="jb-input-icon">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                      d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" />
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.2"
+                      d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0"
+                    />
                   </svg>
                 </span>
                 <input
@@ -131,9 +167,18 @@
             </label>
             <div class="jb-input-wrap">
               <span class="jb-input-icon">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
                 </svg>
               </span>
               <input
@@ -162,9 +207,18 @@
               </label>
               <div class="jb-input-wrap">
                 <span class="jb-input-icon">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                    />
                   </svg>
                 </span>
                 <input
@@ -185,9 +239,18 @@
               </label>
               <div class="jb-input-wrap">
                 <span class="jb-input-icon">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.2"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    />
                   </svg>
                 </span>
                 <input
@@ -212,16 +275,37 @@
           class="jb-btn-linear jb-edit-save-btn"
         >
           <span v-if="!loading" class="jb-edit-save-inner">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M5 13l4 4L19 7"
+              />
             </svg>
             ذخیره اطلاعات
           </span>
           <span v-else class="jb-edit-save-inner">
             <svg class="jb-spinner" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-              <path class="opacity-75" fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+                fill="none"
+              />
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              />
             </svg>
             در حال ذخیره...
           </span>
@@ -264,7 +348,7 @@ watch(
       confirmPassword.value = "";
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const { updateUserProfile } = useApi();
@@ -304,9 +388,7 @@ async function saveUser() {
     emit("close");
   } catch (error) {
     console.error("Failed to update profile:", error);
-    toast.error(
-      error.response?.data?.message || "خطا در به‌روزرسانی اطلاعات"
-    );
+    toast.error(error.response?.data?.message || "خطا در به‌روزرسانی اطلاعات");
   } finally {
     loading.value = false;
   }
@@ -314,319 +396,326 @@ async function saveUser() {
 </script>
 
 <style scoped>
-/* =========================================================
-   مودال ویرایش اطلاعات کاربری - تم پودری
-   ========================================================= */
-
+/* مودال ویرایش اطلاعات کاربری — پالت میراز هوم */
 .jb-edit-modal-overlay {
+  --edit-ink: var(--brand-navy, #060129);
+  --edit-text: var(--jb-text, #060129);
+  --edit-hover: var(--bg-secondary-fade, #100b33);
+  --edit-surface: var(--accent-fade, #ffffff);
+  --edit-on-navy: var(--text-primery, #ffffff);
+  --edit-line: var(--jb-border-subtle, #dcdcde);
+  --edit-border: var(--jb-border, #b4b4b9);
+  --edit-sage: var(--brand-sage, #dcdcde);
+  --edit-bg: var(--jb-bg, #f4f6f0);
+  --edit-inset: clamp(10px, 3vw, 16px);
+  --edit-gutter: clamp(14px, 4vw, 24px);
+
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(45, 20, 32, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: var(--edit-inset);
+  background: rgba(6, 1, 41, 0.55);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .jb-edit-modal {
   position: relative;
-  width: 100%;
-  max-width: 680px;
-  max-height: 92vh;
   display: flex;
   flex-direction: column;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 26px;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 680px;
+  min-inline-size: 0;
+  max-block-size: calc(100vh - 2 * var(--edit-inset));
+  max-block-size: calc(100dvh - 2 * var(--edit-inset));
   overflow: hidden;
-  box-shadow:
-    0 25px 60px rgba(214, 51, 132, 0.3),
-    0 10px 25px rgba(255, 122, 160, 0.2);
-  animation: jbEditModalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--edit-border);
+  border-radius: 12px;
+  background: var(--edit-surface);
+  color: var(--edit-text);
+  box-shadow: var(--jb-shadow-lg, 0 18px 40px rgb(6 1 41 / 11%));
+  direction: rtl;
+  animation: jbEditUserEnter 180ms ease-out both;
 }
 
-@keyframes jbEditModalIn {
-  0% {
+@keyframes jbEditUserEnter {
+  from {
     opacity: 0;
-    transform: translateY(30px) scale(0.96);
+    transform: translateY(6px);
   }
-  100% {
+  to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-/* ===== دکمه بستن ===== */
-.jb-edit-modal-close {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 11px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  color: var(--jb-text-soft);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  z-index: 10;
-}
-
-.jb-edit-modal-close:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: transparent;
-  transform: rotate(90deg);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
-}
-
-/* ===== هدر ===== */
 .jb-edit-modal-header {
   display: flex;
+  flex: none;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 20px 20px 16px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  flex-shrink: 0;
+  gap: 10px;
+  min-block-size: 72px;
+  box-sizing: border-box;
+  padding-block: 12px;
+  padding-inline: var(--edit-gutter) calc(var(--edit-gutter) + 48px);
+  background: var(--edit-bg);
+}
+
+.jb-edit-modal-icon,
+.jb-edit-modal-close,
+.jb-input-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 8px;
 }
 
 .jb-edit-modal-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  inline-size: 36px;
+  block-size: 36px;
+  background: var(--edit-ink);
+  color: var(--edit-on-navy);
 }
 
 .jb-edit-modal-title {
-  font-size: 1.05rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--edit-ink);
+  font-size: clamp(0.95rem, 3vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-/* خط بریده‌بریده */
-.jb-edit-dashed {
-  height: 0;
-  border-top: 1.5px dashed var(--jb-pink-300);
-  margin: 0 16px;
-  position: relative;
-  flex-shrink: 0;
-}
-
-.jb-edit-dashed::before,
-.jb-edit-dashed::after {
-  content: "";
+.jb-edit-modal-close {
   position: absolute;
-  top: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 2px #fff;
+  inset-block-start: 14px;
+  inset-inline-end: var(--edit-gutter);
+  z-index: 1;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--edit-border);
+  background: var(--edit-surface);
+  color: var(--edit-ink);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
-.jb-edit-dashed::before { right: -3px; }
-.jb-edit-dashed::after  { left: -3px; }
+@media (hover: hover) {
+  .jb-edit-modal-close:hover {
+    background: var(--edit-sage);
+    border-color: var(--edit-ink);
+  }
+}
 
-/* ===== بدنه ===== */
+.jb-edit-dashed {
+  flex: none;
+  border-block-start: 1px solid var(--edit-line);
+}
+
+/* فقط بدنهٔ فرم اسکرول می‌خورد. */
 .jb-edit-modal-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-block-size: 0;
   overflow-y: auto;
-  padding: 20px;
+  overscroll-behavior-y: contain;
+  padding: 18px var(--edit-gutter);
+  scroll-padding-block: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edit-border) var(--edit-surface);
 }
 
-.jb-edit-modal-body.jb-scroll::-webkit-scrollbar {
-  width: 6px;
+.jb-edit-form,
+.jb-form-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
 }
 
-.jb-edit-modal-body.jb-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, var(--jb-pink-400), var(--jb-fuchsia));
-  border-radius: 6px;
-}
-
-/* ===== فرم ===== */
 .jb-edit-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .jb-form-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
 @media (min-width: 640px) {
   .jb-form-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .jb-form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
-.jb-form-field-full {
-  grid-column: 1 / -1;
-}
-
-/* لیبل */
 .jb-form-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  color: var(--edit-ink);
   font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--jb-text);
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .jb-form-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 2px rgba(214, 51, 132, 0.18);
+  display: none;
 }
 
-/* اینپوت با آیکون */
 .jb-input-wrap {
   position: relative;
-  display: flex;
-  align-items: center;
+  min-inline-size: 0;
 }
 
 .jb-input-icon {
   position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  color: var(--jb-fuchsia);
-  pointer-events: none;
+  inset-block-start: 50%;
+  inset-inline-start: 9px;
   z-index: 1;
-  transition: all 0.25s ease;
+  inline-size: 28px;
+  block-size: 28px;
+  transform: translateY(-50%);
+  background: var(--edit-bg);
+  color: var(--edit-ink);
+  pointer-events: none;
 }
 
 .jb-form-input {
-  width: 100%;
-  padding: 12px 54px 12px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--jb-text);
-  outline: none;
-  transition: all 0.25s ease;
-  font-family: inherit;
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  padding-inline-start: 46px;
+  border: 1px solid var(--edit-border);
+  border-radius: 8px;
+  background: var(--edit-surface);
+  color: var(--edit-text);
+  font: inherit;
+  font-size: 1rem;
+  text-align: start;
+}
+
+/* متن LTR است ولی آیکون همچنان در سمت راست فیلد می‌ماند. */
+.jb-form-input[dir="ltr"] {
+  padding-inline: 12px 46px;
+  font-variant-numeric: tabular-nums;
 }
 
 .jb-form-input::placeholder {
-  color: var(--jb-text-muted);
-  font-weight: 500;
+  color: var(--jb-text-muted, #696973);
+  opacity: 1;
 }
 
 .jb-form-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+  border-color: var(--edit-ink);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.12);
 }
 
-.jb-form-input:focus + .jb-input-icon,
+.jb-form-input:focus-visible {
+  outline: 2px solid var(--edit-ink);
+  outline-offset: 2px;
+}
+
 .jb-input-wrap:focus-within .jb-input-icon {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+  background: var(--edit-ink);
+  color: var(--edit-on-navy);
 }
 
-/* ورودی تاریخ */
+/* آیکون و انتخابگر بومی تاریخ را مخفی نکن. */
 .jb-date-input {
-  padding-left: 16px;
+  min-inline-size: 0;
+  color-scheme: light;
 }
 
-.jb-date-input::-webkit-calendar-picker-indicator {
-  opacity: 0;
-  display: none;
-  position: absolute;
-  right: 0;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
+@supports selector(:has(*)) {
+  .jb-input-wrap:has(.jb-date-input) .jb-input-icon {
+    display: none;
+  }
+
+  .jb-date-input {
+    padding-inline: 12px;
+  }
 }
 
-.jb-date-input {
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-/* جداکننده بخش */
 .jb-form-section-divider {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 8px 0;
+  gap: 10px;
+  margin-block: 4px;
 }
 
 .jb-form-section-divider::before,
 .jb-form-section-divider::after {
   content: "";
   flex: 1;
-  height: 0;
-  border-top: 1.5px dashed var(--jb-pink-200);
+  border-block-start: 1px solid var(--edit-line);
 }
 
 .jb-form-section-text {
+  min-inline-size: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--edit-line);
+  border-radius: 6px;
+  background: var(--edit-bg);
+  color: var(--edit-ink);
   font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--jb-fuchsia);
-  padding: 4px 14px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border-radius: 999px;
-  border: 1.5px solid var(--jb-pink-200);
-  white-space: nowrap;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-/* ===== فوتر ===== */
 .jb-edit-modal-footer {
-  flex-shrink: 0;
-  padding: 16px 20px 20px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  border-top: 1.5px dashed var(--jb-pink-300);
+  flex: none;
+  padding: 12px var(--edit-gutter) 14px;
+  border-block-start: 1px solid var(--edit-line);
+  background: var(--edit-surface);
 }
 
-.jb-edit-save-btn {
-  width: 100%;
+.jb-edit-save-btn.jb-btn-linear {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding: 14px 24px !important;
-  font-size: 0.92rem !important;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  text-align: center;
+  background: var(--edit-ink);
+  border-color: var(--edit-ink);
+  color: var(--edit-on-navy);
 }
 
-.jb-edit-save-btn:disabled {
-  opacity: 0.7;
+.jb-edit-save-btn.jb-btn-linear:not(:disabled):hover {
+  background: var(--edit-hover);
+  border-color: var(--edit-hover);
+  transform: translateY(-1px);
+}
+
+.jb-edit-modal-close:focus-visible,
+.jb-edit-save-btn.jb-btn-linear:focus-visible {
+  outline: 2px solid var(--edit-ink);
+  outline-offset: 2px;
+}
+
+.jb-edit-save-btn.jb-btn-linear:disabled {
+  border-color: var(--edit-ink);
+  background: var(--edit-ink);
+  color: var(--edit-on-navy);
+  box-shadow: none;
+  transform: none;
+  opacity: 1;
   cursor: wait;
 }
 
@@ -637,50 +726,39 @@ async function saveUser() {
   gap: 8px;
 }
 
+.jb-edit-save-inner svg {
+  flex: none;
+}
+
+.jb-edit-save-btn.jb-btn-linear:hover .jb-edit-save-inner svg {
+  transform: none;
+}
+
 .jb-spinner {
-  width: 18px;
-  height: 18px;
-  animation: jbSpin 0.9s linear infinite;
+  inline-size: 18px;
+  block-size: 18px;
+  animation: jbEditUserSpin 0.9s linear infinite;
 }
 
-@keyframes jbSpin {
-  to { transform: rotate(360deg); }
+@keyframes jbEditUserSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* =========================================================
-   ریسپانسیو
-   ========================================================= */
-@media (max-width: 640px) {
-  .jb-edit-modal {
-    max-height: 95vh;
-    border-radius: 22px;
+@media (prefers-reduced-motion: reduce) {
+  .jb-edit-modal,
+  .jb-spinner {
+    animation: none;
   }
 
-  .jb-edit-modal-header {
-    padding: 16px;
+  .jb-edit-modal-close,
+  .jb-edit-save-btn.jb-btn-linear {
+    transition: none;
   }
 
-  .jb-edit-modal-body {
-    padding: 16px;
-  }
-
-  .jb-edit-modal-footer {
-    padding: 14px 16px 18px;
-  }
-
-  .jb-edit-modal-title {
-    font-size: 0.95rem;
-  }
-
-  .jb-form-input {
-    padding: 11px 48px 11px 14px;
-    font-size: 0.82rem;
-  }
-
-  .jb-input-icon {
-    width: 26px;
-    height: 26px;
-    right: 12px;
+  .jb-edit-save-btn.jb-btn-linear:not(:disabled):hover {
+    transform: none;
   }
 }
 </style>

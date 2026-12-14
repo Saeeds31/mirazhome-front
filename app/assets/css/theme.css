@@ -1,132 +1,160 @@
-/* =========================================================
-   Javid Baby - Frontend Theme
-   رنگ‌های پودری/صورتی با کنتراست بالا
-   ========================================================= */
-
+/* url(theme.css) */
 :root {
-  /* صورتی‌های اصلی */
-  --jb-pink-50: #fff0f5;
-  --jb-pink-100: #ffe0eb;
-  --jb-pink-200: #ffc2d6;
-  --jb-pink-300: #ff9db8;
-  --jb-pink-400: #ff7aa0;
-  --jb-pink-500: #ff4d80;
-  --jb-pink-600: #ec2f66;
-  --jb-pink-700: #c91f52;
-  --jb-pink-800: #9d1842;
-  --jb-pink-900: #6e0f2e;
+  /* =========================================================
+     طیف سازگاری (نام‌های jb-pink برای حفظ ۱۰۰٪ کارکرد قبلی)
+     تنظیم دقیق مقیاس نوری از استخوانی ملایم تا سرمه‌ای شب
+     ========================================================= */
+  --jb-pink-50: #ffffff; /* سطح سفید */
+  --jb-pink-100: #dcdcde; /* هاور روشن */
+  --jb-pink-200: #b4b4b9; /* حاشیهٔ مشخص‌تر */
+  --jb-pink-300: #8e8e95; /* حاشیهٔ تعاملی */
+  --jb-pink-400: #696973; /* خاکستری طبیعی آیکون‌ها و متن‌های خنثی */
+  --jb-pink-500: #1b1640; /* سرمه‌ای میانی */
+  --jb-pink-600: #100b33; /* سرمه‌ای هاور المان‌های تیره */
+  --jb-pink-700: #0a023f; /* بنفش تیره ساختاری */
+  --jb-pink-800: #060129; /* سرمه‌ای عمیق برند «میراز هوم» */
+  --jb-pink-900: #030018; /* عمیق‌ترین تن تاریکی برای کنتراست فوق‌العاده */
 
-  /* مکمل‌ها */
-  --jb-fuchsia: #d63384;
-  --jb-purple: #8b2f6b;
-  --jb-plum: #5c2a42;
-  --jb-cream: #fff8fb;
+  /* مکمل‌ها و متغیرهای نام‌گذاری شده */
+  --brand-navy: #060129;
+  --jb-fuchsia: var(--brand-navy);
+  --jb-purple: #0a023f;
+  --jb-plum: #060129;
+  --jb-cream: var(--jb-pink-50);
+
+  /* رنگ مکمل گرم (برنجی / شامپاینی مات - حس لوکس آشپزخانه) */
+  --jb-accent: #f0f0f2;
+  --jb-accent-hover: #28282e;
+  --jb-gold: var(--jb-accent);
+  --jb-gold-hover: var(--jb-accent-hover);
 
   /* متن‌ها */
-  --jb-text: #4a1428;
-  --jb-text-soft: #7a3a52;
-  --jb-text-muted: #a86e85;
+  --jb-text: #060129;
+  --jb-text-soft: #89898a;
+  --jb-text-muted: #696973;
+  /* پس‌زمینه و بردر */
+  /* --jb-bg: #f4f6f0; */
+  --jb-bg: #f6f6f6;
+  --jb-border: var(--jb-pink-200);
+  --jb-border-subtle: var(--jb-pink-100);
 
-  /* پس‌زمینه */
-  --jb-bg: #fff5f8;
-  --jb-border: #ffb8cf;
-
-  /* سایه‌های رنگی */
-  --jb-shadow-sm: 0 4px 12px rgba(214, 51, 132, 0.15);
-  --jb-shadow-md: 0 10px 25px rgba(214, 51, 132, 0.22);
-  --jb-shadow-lg: 0 20px 45px rgba(214, 51, 132, 0.28);
+  /* سایه‌های ارگانیک با ته‌مایه سرمه‌ای ملایم */
+  --jb-shadow-sm: 0 4px 14px rgba(6, 1, 41, 0.04);
+  --jb-shadow-md: 0 10px 24px rgba(6, 1, 41, 0.07);
+  --jb-shadow-lg: 0 18px 40px rgba(6, 1, 41, 0.11);
 }
 
 /* =========================================================
    کلاس‌های کمکی تم
    ========================================================= */
 
-/* پس‌زمینه گرادیانی کل سایت */
+/* پس‌زمینه کلی سایت */
 .jb-bg {
-  background: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 50%, #ffd0e0 100%);
+  background-color: var(--jb-bg);
   background-attachment: fixed;
   min-height: 100vh;
 }
 
 /* کارت‌ها */
 .jb-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 22px;
-  box-shadow: var(--jb-shadow-md);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: #ffffff;
+  border: 1px solid var(--jb-border);
+  border-radius: 12px;
+  box-shadow: var(--jb-shadow-sm);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .jb-card-hover {
-  transition: all 0.3s ease;
-}
-.jb-card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--jb-shadow-lg);
-  border-color: var(--jb-pink-400);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* دکمه اصلی */
+.jb-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--jb-shadow-md);
+  border-color: var(--brand-navy);
+}
+
+/* دکمه اصلی (سرمه‌ای با متن سفید) */
 .jb-btn-primary {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-radius: 14px;
+  background: var(--brand-navy);
+  color: #ffffff !important;
+  border-radius: 8px;
   font-weight: 700;
   padding: 10px 22px;
-  box-shadow: 0 6px 18px rgba(214, 51, 132, 0.4);
+  box-shadow: 0 4px 14px rgba(6, 1, 41, 0.16);
   transition: all 0.25s ease;
-  border: none;
+  border: 1px solid var(--brand-navy);
   cursor: pointer;
 }
+
 .jb-btn-primary:hover {
-  background: linear-gradient(135deg, var(--jb-pink-600), var(--jb-pink-800));
+  background: #100b33;
+  border-color: #100b33;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.55);
+  box-shadow: 0 8px 20px rgba(6, 1, 41, 0.22);
+  color: #ffffff !important;
 }
 
 /* دکمه ثانویه */
 .jb-btn-secondary {
-  background: #ffffff;
-  color: var(--jb-fuchsia);
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 14px;
+  background: var(--jb-pink-100);
+  color: var(--brand-navy);
+  border: 1px solid var(--jb-border);
+  border-radius: 8px;
   font-weight: 700;
   padding: 10px 22px;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   cursor: pointer;
 }
+
 .jb-btn-secondary:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: transparent;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
+  background: #ffffff;
+  color: var(--brand-navy);
+  border-color: var(--jb-pink-300);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(6, 1, 41, 0.08);
 }
 
-/* آیکون دکمه‌ای (فقط آیکون) */
+.jb-btn-secondary:focus-visible {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 3px;
+}
+
+.jb-btn-secondary:disabled {
+  background: var(--jb-pink-100);
+  color: var(--jb-text-muted);
+  border-color: var(--jb-border-subtle);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* آیکون دکمه‌ای */
 .jb-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
-  border: 2px solid var(--jb-pink-200);
-  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--jb-border);
+  background: #ffffff;
+  color: var(--brand-navy);
   padding: 8px;
   transition: all 0.25s ease;
   cursor: pointer;
 }
+
 .jb-icon-btn:hover {
   background: var(--jb-pink-100);
-  border-color: var(--jb-pink-400);
+  border-color: var(--brand-navy);
   transform: translateY(-2px);
 }
 
 /* اینپوت‌ها */
 .jb-input {
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
   padding: 10px 16px;
   color: var(--jb-text);
   font-weight: 500;
@@ -134,10 +162,12 @@
   outline: none;
   width: 100%;
 }
+
 .jb-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.18);
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.08);
 }
+
 .jb-input::placeholder {
   color: var(--jb-text-muted);
 }
@@ -146,123 +176,188 @@
 .jb-text {
   color: var(--jb-text);
 }
+
 .jb-text-soft {
   color: var(--jb-text-soft);
 }
+
 .jb-text-muted {
   color: var(--jb-text-muted);
 }
+
 .jb-text-pink {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
 
-/* خط جداکننده */
+/* =========================================================
+   خط جداکننده (مینیمال - تک‌منبع در theme.css)
+   ========================================================= */
 .jb-divider {
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--jb-pink-300),
-    transparent
-  );
-  border-radius: 10px;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--jb-border-subtle);
+  margin: 18px 0 24px;
+  background: none;
+  border-radius: 0;
 }
 
-/* بج */
+.jb-divider-lg {
+  margin: 32px 0;
+}
+
+.jb-divider-sm {
+  margin: 10px 0 14px;
+}
+
+.jb-divider-strong {
+  border-top-color: var(--jb-border);
+}
+
+/* نسخهٔ عمودی (در صورت نیاز) */
+.jb-divider-v {
+  width: 0;
+  height: auto;
+  align-self: stretch;
+  border-top: 0;
+  border-right: 1px solid var(--jb-border-subtle);
+  margin: 0 14px;
+}
+
+/* بج - لیبل‌های ویژه */
 .jb-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  border-radius: 999px;
-  padding: 2px 8px;
+  background: var(--brand-navy);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 3px 8px;
   min-width: 20px;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.4);
+  box-shadow: 0 2px 8px rgba(6, 1, 41, 0.15);
+}
+
+.jb-badge-accent {
+  background: var(--jb-gold);
+  color: #ffffff;
 }
 
 /* هدر - نوار بالا */
 .jb-topbar {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--jb-bg);
+  color: var(--brand-navy);
   font-size: 0.82rem;
   font-weight: 600;
   padding: 6px 0;
+  border-bottom: 1px solid var(--jb-border-subtle);
 }
 
 /* هدر - نوار اصلی */
 .jb-header {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 2px dashed var(--jb-pink-300);
-  box-shadow: 0 6px 22px rgba(214, 51, 132, 0.12);
+  background: var(--jb-bg);
+  color: var(--brand-navy);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--jb-border-subtle);
+  box-shadow: 0 2px 10px rgba(6, 1, 41, 0.03);
 }
 
 /* لینک منو */
 .jb-nav-link {
-  color: var(--jb-text);
-  font-weight: 700;
-  font-size: 0.8rem;
-  padding: 8px 12px;
-  border-radius: 10px;
-  transition: all 0.25s ease;
+  color: var(--jb-pink-800);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
   position: relative;
 }
+
 .jb-nav-link:hover {
-  color: var(--jb-fuchsia);
-  background: var(--jb-pink-50);
+  color: var(--brand-navy);
+  background: var(--jb-pink-100);
 }
+
 .jb-nav-link.active {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
   font-weight: 800;
 }
+
 .jb-nav-link.active::after {
   content: "";
   position: absolute;
   bottom: 0;
   left: 12px;
   right: 12px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--jb-pink-500), var(--jb-fuchsia));
-  border-radius: 10px;
+  height: 2px;
+  background: var(--brand-navy);
+  border-radius: 2px;
+}
+
+:where(.jb-topbar, .jb-header, .jb-header-shell)
+  .jb-nav-link:not(:where(.jb-mobile-drawer *)) {
+  color: var(--brand-navy);
+}
+
+:where(.jb-topbar, .jb-header, .jb-header-shell)
+  .jb-nav-link:not(:where(.jb-mobile-drawer *)):is(
+    :hover,
+    :focus-visible,
+    .active
+  ) {
+  color: var(--brand-navy);
+  background: var(--jb-pink-100);
 }
 
 /* زیرمنو */
 .jb-submenu {
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--jb-border);
+  border-radius: 10px;
   box-shadow: var(--jb-shadow-lg);
-  padding: 8px;
+  padding: 6px;
   min-width: 220px;
   overflow: hidden;
 }
+
 .jb-submenu-item {
   display: block;
-  padding: 8px 14px;
-  color: var(--jb-text-soft);
+  padding: 9px 14px;
+  color: var(--brand-navy);
   font-weight: 600;
   font-size: 0.85rem;
-  border-radius: 10px;
+  border-radius: 6px;
   transition: all 0.2s ease;
 }
-.jb-submenu-item:hover {
+
+.jb-submenu-item:hover,
+.jb-submenu-item:focus-visible {
   background: var(--jb-pink-100);
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
+
+:where(.jb-submenu) .jb-submenu-item {
+  color: var(--brand-navy);
+}
+
+:where(.jb-submenu) .jb-submenu-item:hover,
+:where(.jb-submenu) .jb-submenu-item:focus-visible {
+  background: var(--jb-pink-100);
+  color: var(--brand-navy);
+}
+
 .jb-submenu-item.active {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: #ffffff;
 }
 
 /* سایدبار موبایل */
 .jb-mobile-drawer {
-  background: linear-gradient(180deg, #fff8fb 0%, #ffe0eb 100%);
-  border-right: 2px solid var(--jb-pink-300);
-  box-shadow: -8px 0 30px rgba(214, 51, 132, 0.25);
+  background: var(--jb-bg);
+  border-right: 1px solid var(--jb-border);
+  box-shadow: -6px 0 24px rgba(6, 1, 41, 0.08);
+  color: var(--jb-text);
 }
 
 /* تب‌های موبایل */
@@ -273,20 +368,22 @@
   font-weight: 700;
   color: var(--jb-text-muted);
   position: relative;
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
 }
+
 .jb-tab.active {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
+
 .jb-tab.active::after {
   content: "";
   position: absolute;
   bottom: 0;
-  right: 20%;
-  left: 20%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--jb-pink-500), var(--jb-fuchsia));
-  border-radius: 999px;
+  right: 15%;
+  left: 15%;
+  height: 2.5px;
+  background: var(--brand-navy);
+  border-radius: 2px;
 }
 
 /* شبکه‌های اجتماعی */
@@ -295,25 +392,37 @@
   align-items: center;
   gap: 10px;
   padding: 6px 10px;
-  color: var(--jb-text-soft);
+  color: var(--brand-navy);
   font-weight: 600;
   font-size: 0.85rem;
-  border-radius: 10px;
-  transition: all 0.25s ease;
+  border-radius: 6px;
+  transition: all 0.2s ease;
 }
+
 .jb-social-link:hover {
   background: var(--jb-pink-100);
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
+
+:where(.jb-topbar, .jb-header, .jb-header-shell, .site-footer)
+  .jb-social-link:not(:where(.jb-mobile-drawer *)) {
+  color: var(--brand-navy);
+}
+
+:where(.jb-topbar, .jb-header, .jb-header-shell, .site-footer)
+  .jb-social-link:not(:where(.jb-mobile-drawer *)):is(:hover, :focus-visible) {
+  background: var(--jb-pink-100);
+  color: var(--brand-navy);
+}
+
 .jb-social-link img {
   width: 20px;
   height: 20px;
-  opacity: 0.85;
-  filter: hue-rotate(300deg) saturate(1.5);
-  transition: transform 0.25s ease;
+  transition: transform 0.2s ease;
 }
+
 .jb-social-link:hover img {
-  transform: scale(1.15);
+  transform: scale(1.1);
 }
 
 /* بج سبد خرید */
@@ -321,8 +430,8 @@
   position: absolute;
   top: -6px;
   right: -6px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: #ffffff;
   font-size: 0.7rem;
   font-weight: 800;
   border-radius: 999px;
@@ -331,105 +440,123 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 5px;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.5);
-  border: 2px solid #fff;
+  padding: 0 4px;
+  box-shadow: 0 2px 8px rgba(6, 1, 41, 0.2);
+  border: 2px solid #ffffff;
 }
 
-/* انیمیشن اسلاید */
-.slide-enter-active,
-.slide-leave-active {
-  transition: opacity 0.3s ease;
-}
-.slide-enter-from,
-.slide-leave-to {
-  opacity: 0;
-}
-.slide-enter-active .jb-mobile-drawer,
-.slide-leave-active .jb-mobile-drawer {
-  transition: transform 0.3s ease;
-}
-.slide-enter-from .jb-mobile-drawer,
-.slide-leave-to .jb-mobile-drawer {
-  transform: translateX(100%);
-}
-
-/* اسکرول‌بار */
+/* اسکرول‌بار نرم و هماهنگ */
 .jb-scroll::-webkit-scrollbar {
   width: 6px;
 }
+
 .jb-scroll::-webkit-scrollbar-track {
-  background: var(--jb-pink-100);
-}
-.jb-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, var(--jb-pink-400), var(--jb-fuchsia));
-  border-radius: 6px;
+  background: var(--jb-bg);
 }
 
-/* Utility: مخفی کردن اسکرول */
+.jb-scroll::-webkit-scrollbar-thumb {
+  background: var(--jb-border);
+  border-radius: 4px;
+}
+
+.jb-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--jb-pink-300);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* دکمه Linear تم */
+/* دکمه برجسته تم */
 .jb-btn-linear {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 32px;
-  border-radius: 999px;
-  font-weight: 800;
+  padding: 11px 28px;
+  border-radius: 8px;
+  font-weight: 700;
   font-size: 0.95rem;
-  color: #fff;
-  background: linear-gradient(
-    90deg,
-    var(--jb-pink-500) 0%,
-    var(--jb-fuchsia) 50%,
-    var(--jb-pink-600) 100%
-  );
-  background-size: 200% auto;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.45);
-  transition: all 0.4s ease;
-  border: 2px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  background: var(--brand-navy);
+  box-shadow: 0 4px 14px rgba(6, 1, 41, 0.16);
+  transition: all 0.3s ease;
+  border: 1px solid var(--brand-navy);
   position: relative;
   overflow: hidden;
   cursor: pointer;
   text-decoration: none;
 }
 
-.jb-btn-linear::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent 100%
-  );
-  transform: translateX(-100%);
-  transition: transform 0.6s ease;
-}
-
 .jb-btn-linear:hover {
-  background-position: 100% center;
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(214, 51, 132, 0.6);
-  color: #fff;
-}
-
-.jb-btn-linear:hover::before {
-  transform: translateX(100%);
+  background: #100b33;
+  border-color: #100b33;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(6, 1, 41, 0.24);
+  color: #ffffff;
 }
 
 .jb-btn-linear svg {
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .jb-btn-linear:hover svg {
-  transform: translateX(-5px);
+  transform: translateX(-4px);
+}
+
+/* کارت محصول */
+.jb-product-card button.jb-product-btn {
+  background: var(--brand-navy);
+  color: #ffffff;
+  border: 1px solid var(--brand-navy);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(6, 1, 41, 0.12);
+}
+
+.jb-product-card button.jb-product-btn:enabled:hover {
+  background: #100b33;
+  border-color: #100b33;
+  box-shadow: 0 6px 18px rgba(6, 1, 41, 0.18);
+}
+
+.jb-product-card button.jb-product-btn:disabled {
+  background: var(--jb-pink-100);
+  border-color: var(--jb-border-subtle);
+  color: var(--jb-text-muted);
+  box-shadow: none;
+}
+
+.jb-product-card button.jb-product-btn.is-unavailable,
+.jb-product-card button.jb-product-btn.is-unavailable:enabled:hover {
+  background: var(--jb-pink-100);
+  border-color: var(--jb-border-subtle);
+  color: var(--jb-text-muted);
+  box-shadow: none;
+}
+
+.jb-product-card button.jb-product-btn.is-unavailable .jb-btn-arrow {
+  transform: none;
+}
+.jb-product-card button.jb-fav-btn {
+  background: #ffffff;
+  color: var(--brand-navy);
+  border: 1px solid var(--jb-border);
+  border-radius: 8px;
+  box-shadow: var(--jb-shadow-sm);
+}
+
+.jb-product-card button.jb-fav-btn:hover {
+  background: var(--jb-pink-100);
+  border-color: var(--brand-navy);
+}
+
+.jb-product-card button.jb-fav-btn.is-active {
+  background: var(--brand-navy);
+  color: #ffffff;
+  border-color: var(--brand-navy);
+  box-shadow: 0 4px 12px rgba(6, 1, 41, 0.16);
 }

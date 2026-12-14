@@ -7,7 +7,7 @@
     />
 
     <SharedHeader />
-    <main>
+    <main class="pb-[calc(84px+env(safe-area-inset-bottom))] md:pb-0">
       <slot />
     </main>
 
@@ -21,6 +21,7 @@
     />
 
     <sharedFooter />
+    <SharedMobileBottomNav />
   </div>
 </template>
 

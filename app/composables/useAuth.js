@@ -28,6 +28,13 @@ export const useAuth = () => {
     otp.value = "";
     step.value = "mobile";
   };
+  const startOtpTimer = () => {
+    timer.value = 120;
+    const interval = setInterval(() => {
+      timer.value--;
+      if (timer.value <= 0) clearInterval(interval);
+    }, 1000);
+  };
 
   const checkMobile = async () => {
     if (!mobile.value) {
@@ -47,7 +54,8 @@ export const useAuth = () => {
         step.value = "login";
       } else {
         // کاربر جدید - OTP ارسال می‌شه
-        await sendOtpAgain();
+        // await sendOtpAgain();
+        startOtpTimer();
         step.value = "token";
       }
     } catch (error) {
@@ -58,19 +66,30 @@ export const useAuth = () => {
     }
   };
 
+  // const sendOtpAgain = async () => {
+  //   btnLoader.value = true;
+  //   try {
+  //     await $api.post("/front/send-otp", { mobile: mobile.value });
+
+  //     timer.value = 120;
+  //     const interval = setInterval(() => {
+  //       timer.value--;
+  //       if (timer.value <= 0) {
+  //         clearInterval(interval);
+  //       }
+  //     }, 1000);
+  //   } catch (error) {
+  //     console.error("❌ Send OTP error:", error);
+  //     alert("خطا در ارسال کد تایید");
+  //   } finally {
+  //     btnLoader.value = false;
+  //   }
+  // };
   const sendOtpAgain = async () => {
     btnLoader.value = true;
     try {
       await $api.post("/front/send-otp", { mobile: mobile.value });
-
-      // شروع تایمر 120 ثانیه
-      timer.value = 120;
-      const interval = setInterval(() => {
-        timer.value--;
-        if (timer.value <= 0) {
-          clearInterval(interval);
-        }
-      }, 1000);
+      startOtpTimer();
     } catch (error) {
       console.error("❌ Send OTP error:", error);
       alert("خطا در ارسال کد تایید");
@@ -98,7 +117,6 @@ export const useAuth = () => {
         // لاگین موفق - ذخیره در localStorage
         localStorage.setItem("auth-token", response.data.token);
         localStorage.setItem("user", JSON.stringify(response.data.user));
-
 
         closeModal();
         window.location.reload();
@@ -128,7 +146,6 @@ export const useAuth = () => {
       localStorage.setItem("auth-token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
 
-
       closeModal();
       window.location.reload();
     } catch (error) {
@@ -157,7 +174,6 @@ export const useAuth = () => {
       localStorage.setItem("auth-token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
 
-
       closeModal();
       window.location.reload();
     } catch (error) {
@@ -172,8 +188,6 @@ export const useAuth = () => {
     sendOtpAgain();
     step.value = "token";
   };
-
-
 
   return {
     loginModal,

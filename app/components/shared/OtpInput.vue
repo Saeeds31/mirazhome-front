@@ -3,7 +3,7 @@
     <input
       v-for="(digit, index) in length"
       :key="index"
-      :ref="el => inputRefs[index] = el"
+      :ref="(el) => (inputRefs[index] = el)"
       v-model="digits[index]"
       type="text"
       inputmode="numeric"
@@ -42,7 +42,7 @@ watch(
       }
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const handleInput = (index, event) => {
@@ -105,7 +105,10 @@ const handleKeyDown = (index, event) => {
 const handlePaste = (event) => {
   event.preventDefault();
   const pastedData = event.clipboardData.getData("text");
-  const numbers = pastedData.replace(/\D/g, "").split("").slice(0, props.length);
+  const numbers = pastedData
+    .replace(/\D/g, "")
+    .split("")
+    .slice(0, props.length);
 
   numbers.forEach((num, i) => {
     digits.value[i] = num;
@@ -137,7 +140,7 @@ onMounted(() => {
 
 <style scoped>
 /* =========================================================
-   OTP Input - تم پودری
+   OTP Input - پالت میراز هوم
    ========================================================= */
 
 .jb-otp-container {
@@ -153,15 +156,15 @@ onMounted(() => {
   height: 62px;
   text-align: center;
   font-size: 26px;
-  font-weight: 900;
-  color: var(--jb-text);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 16px;
-  background: #fff;
+  font-weight: 600;
+  color: var(--brand-navy);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 6px;
+  background: var(--jb-bg);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
   font-family: inherit;
-  caret-color: var(--jb-fuchsia);
+  caret-color: var(--brand-navy);
 }
 
 .jb-otp-input::placeholder {
@@ -170,34 +173,34 @@ onMounted(() => {
 
 /* هاور */
 .jb-otp-input:hover {
-  border-color: var(--jb-pink-400);
+  border-color: var(--brand-navy);
 }
 
 /* فوکوس */
 .jb-otp-input:focus {
-  border-color: var(--jb-fuchsia);
-  background: #fff;
+  border-color: var(--brand-navy);
+  background: var(--accent-fade, #ffffff);
   box-shadow:
-    0 0 0 4px rgba(214, 51, 132, 0.18),
-    0 8px 20px rgba(214, 51, 132, 0.15);
-  transform: translateY(-3px) scale(1.06);
+    0 0 0 3px rgba(6, 1, 41, 0.08),
+    var(--jb-shadow-sm);
+  transform: translateY(-2px);
 }
 
 /* پر شده */
 .jb-otp-input.is-filled {
-  border-color: var(--jb-pink-400);
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  color: var(--jb-fuchsia);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.15);
+  border-color: var(--brand-navy);
+  background: var(--jb-border-subtle);
+  color: var(--brand-navy);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 /* پر شده + فوکوس */
 .jb-otp-input.is-filled:focus {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border-color: var(--jb-fuchsia);
+  background: var(--jb-bg);
+  border-color: var(--brand-navy);
   box-shadow:
-    0 0 0 4px rgba(214, 51, 132, 0.22),
-    0 10px 24px rgba(214, 51, 132, 0.22);
+    0 0 0 3px rgba(6, 1, 41, 0.1),
+    var(--jb-shadow-md);
 }
 
 /* =========================================================
@@ -212,7 +215,7 @@ onMounted(() => {
     width: 42px;
     height: 52px;
     font-size: 20px;
-    border-radius: 13px;
+    border-radius: 5px;
   }
 }
 
@@ -225,7 +228,7 @@ onMounted(() => {
     width: 36px;
     height: 46px;
     font-size: 18px;
-    border-radius: 11px;
+    border-radius: 4px;
   }
 }
 </style>

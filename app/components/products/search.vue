@@ -1,5 +1,5 @@
 <template>
-  <form @submit.prevent="onSubmit" class="jb-search-box  mb-3 mt-3">
+  <form @submit.prevent="onSubmit" class="jb-search-box mb-3 mt-3">
     <div class="jb-search-header">
       <span class="jb-filter-box-dot"></span>
       <h3 class="jb-search-title">جستجو کنید</h3>
@@ -13,9 +13,18 @@
         placeholder="نام محصول را وارد کنید..."
       />
       <button type="submit" class="jb-search-btn" aria-label="جستجو">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          />
         </svg>
       </button>
     </div>
@@ -41,16 +50,13 @@ function onSubmit() {
 
 <style scoped>
 .jb-search-box {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 18px;
+  background: var(--accent-fade, #ffffff);
+  border: 1px solid var(--jb-border);
+  border-radius: 8px;
   padding: 14px 16px;
-  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.06);
-  transition: all 0.3s ease;
-}
-
-.jb-search-box:hover {
-  border-color: var(--jb-pink-300);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .jb-search-header {
@@ -64,14 +70,14 @@ function onSubmit() {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.1);
 }
 
 .jb-search-title {
   font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-search-input-wrap {
@@ -80,25 +86,29 @@ function onSubmit() {
 
 .jb-search-input {
   width: 100%;
-  padding: 11px 42px 11px 14px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 12px;
+  padding: 10px 42px 10px 14px;
+  background: var(--accent-fade, #ffffff);
+  border: 1px solid var(--jb-border-subtle);
+  border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--jb-text);
-  transition: all 0.25s ease;
+  color: var(--brand-navy);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   outline: none;
+  font-family: inherit;
 }
 
 .jb-search-input::placeholder {
   color: var(--jb-text-muted);
   font-weight: 500;
+  opacity: 0.7;
 }
 
 .jb-search-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.08);
 }
 
 .jb-search-btn {
@@ -106,22 +116,26 @@ function onSubmit() {
   left: 6px;
   top: 50%;
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  border-radius: 5px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
   border: none;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-search-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-600), var(--jb-pink-800));
-  transform: translateY(-50%) scale(1.05);
+  background: var(--jb-pink-500);
+  transform: translateY(-50%) scale(1.03);
+  box-shadow: var(--jb-shadow-md);
 }
 </style>

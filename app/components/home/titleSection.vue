@@ -6,9 +6,6 @@
       <span class="jb-title-strong">{{ titleStrong }}</span>
     </h2>
 
-    <!-- خط تزئینی -->
-    <div class="jb-title-line"></div>
-
     <!-- توضیحات -->
     <p v-if="description" class="jb-title-desc">{{ description }}</p>
   </div>
@@ -31,77 +28,59 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   text-align: center;
-  padding: 8px 0;
+  padding: 4px 0;
 }
 
 /* ===== تیتر ===== */
 .jb-title {
-  font-size: 1.25rem;
-  font-weight: 900;
-  line-height: 1.5;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.6;
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  gap: 6px;
-  letter-spacing: -0.3px;
+  gap: 7px;
+  letter-spacing: -0.01em;
 }
 
 /* کلمه معمولی */
 .jb-title-black {
-  color: var(--jb-text);
+  color: var(--jb-text, #1c1c1a);
+  font-weight: 500;
 }
 
-/* کلمه تأکیدی با گرادیان */
+/* کلمه تأکیدی: همان رنگ، فقط وزن بیشتر */
 .jb-title-strong {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-weight: 900;
-  text-shadow: 0 2px 8px rgba(214, 51, 132, 0.15);
-}
-
-/* ===== خط تزئینی ===== */
-.jb-title-line {
-  width: 72px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--jb-pink-400),
-    var(--jb-fuchsia),
-    var(--jb-pink-400),
-    transparent
-  );
-  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.25);
+  color: var(--jb-text, #1c1c1a);
+  font-weight: 700;
 }
 
 /* ===== توضیحات ===== */
 .jb-title-desc {
-  color: var(--jb-text-muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.8;
+  margin: 0;
+  color: var(--jb-text-muted, #8d8d87);
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.9;
   max-width: 480px;
-  padding: 0 8px;
+  padding: 0 12px;
 }
 
 /* ===== ریسپانسیو ===== */
 @media (min-width: 768px) {
+  .jb-title-section {
+    gap: 10px;
+  }
   .jb-title {
     font-size: 1.6rem;
-    gap: 8px;
-  }
-  .jb-title-line {
-    width: 90px;
-    height: 4px;
+    gap: 9px;
   }
   .jb-title-desc {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 }
 
@@ -109,11 +88,8 @@ export default {
   .jb-title {
     font-size: 1.9rem;
   }
-  .jb-title-line {
-    width: 110px;
-  }
   .jb-title-desc {
-    font-size: 1rem;
+    font-size: 1.2rem;
   }
 }
 </style>

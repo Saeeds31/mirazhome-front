@@ -1,9 +1,5 @@
 <template>
-  <div
-    v-if="show"
-    class="jb-address-modal-overlay"
-    @click.self="emit('close')"
-  >
+  <div v-if="show" class="jb-address-modal-overlay" @click.self="emit('close')">
     <div class="jb-address-modal">
       <!-- نوار پیشرفت -->
       <div v-if="isSaving" class="jb-address-progress-track">
@@ -27,11 +23,24 @@
 
         <h2 class="jb-address-title">
           <span class="jb-address-title-icon">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
             </svg>
           </span>
           {{ editAddress ? "ویرایش آدرس" : "افزودن آدرس" }}
@@ -269,21 +278,43 @@
           class="jb-btn-linear jb-address-save-btn"
         >
           <span v-if="!isSaving" class="jb-address-save-inner">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                d="M5 13l4 4L19 7" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M5 13l4 4L19 7"
+              />
             </svg>
             ذخیره آدرس
           </span>
 
           <span v-else class="jb-address-save-inner">
             <svg class="jb-spinner" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-              <path class="opacity-75" fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+                fill="none"
+              />
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              />
             </svg>
             {{ saveAttempt > 1 ? "تلاش مجدد..." : "در حال ذخیره..." }}
-            <span class="jb-address-save-percent">({{ Math.round(progress) }}%)</span>
+            <span class="jb-address-save-percent"
+              >({{ Math.round(progress) }}%)</span
+            >
           </span>
         </button>
       </div>
@@ -312,7 +343,7 @@ watch(
         abortController = null;
       }
     }
-  }
+  },
 );
 
 const { createAddress, updateAddress, loading } = useAddresses();
@@ -430,14 +461,14 @@ watch(
         address_line.value = props.editAddress.address_line || "";
 
         const foundProvince = (provinces.value || []).find(
-          (p) => p.id === province_id.value
+          (p) => p.id === province_id.value,
         );
         provinceSearch.value = foundProvince ? foundProvince.name : "";
 
         if (province_id.value) {
           await fetchCities(province_id.value);
           const found = (cities.value || []).find(
-            (c) => c.id === city_id.value
+            (c) => c.id === city_id.value,
           );
           citySearch.value = found ? found.name : "";
         }
@@ -455,7 +486,7 @@ watch(
         provinceDropdownOpen.value = false;
       }
     }
-  }
+  },
 );
 
 watch(province_id, async (newProvinceId, oldProvinceId) => {
@@ -587,7 +618,7 @@ const isFormValid = computed(() => {
 
 async function executeWithTimeoutAndRetry(
   fn,
-  { timeout = TIMEOUT_MS, retries = 1 } = {}
+  { timeout = TIMEOUT_MS, retries = 1 } = {},
 ) {
   let lastError = null;
 
@@ -611,7 +642,10 @@ async function executeWithTimeoutAndRetry(
         throw err;
       }
 
-      console.warn(`⏱️ Attempt ${attempt + 1} failed, retrying...`, err?.message);
+      console.warn(
+        `⏱️ Attempt ${attempt + 1} failed, retrying...`,
+        err?.message,
+      );
       await new Promise((r) => setTimeout(r, 300));
     }
   }
@@ -671,7 +705,8 @@ async function saveAddress() {
     return;
   }
 
-  const receiver_name = `${first_name.value.trim()} ${last_name.value.trim()}`.trim();
+  const receiver_name =
+    `${first_name.value.trim()} ${last_name.value.trim()}`.trim();
   const addressData = {
     receiver_name: receiver_name,
     province_id: province_id.value,
@@ -691,7 +726,7 @@ async function saveAddress() {
         isEdit
           ? updateAddress(props.editAddress.id, addressData, signal)
           : createAddress(addressData, signal),
-      { timeout: TIMEOUT_MS, retries: 1 }
+      { timeout: TIMEOUT_MS, retries: 1 },
     );
 
     finishProgress();
@@ -729,8 +764,7 @@ async function saveAddress() {
         errors.value.first_name = serverErrors.receiver_name[0];
       if (serverErrors.province_id)
         errors.value.province_id = serverErrors.province_id[0];
-      if (serverErrors.city_id)
-        errors.value.city_id = serverErrors.city_id[0];
+      if (serverErrors.city_id) errors.value.city_id = serverErrors.city_id[0];
       if (serverErrors.postal_code)
         errors.value.postal_code = serverErrors.postal_code[0];
       if (serverErrors.address_line)
@@ -742,11 +776,7 @@ async function saveAddress() {
 </script>
 
 <style scoped>
-/* =========================================================
-   مودال آدرس - تم پودری
-   ========================================================= */
-
-/* ===== Overlay ===== */
+/* مودال آدرس — پالت میراز هوم */
 .jb-address-modal-overlay {
   position: fixed;
   inset: 0;
@@ -754,67 +784,68 @@ async function saveAddress() {
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   padding: 16px;
-  background: rgba(45, 20, 32, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(6, 1, 41, 0.55);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
-/* ===== مودال ===== */
 .jb-address-modal {
+  --address-surface: var(--accent-fade, #ffffff);
+  --address-gutter: 24px;
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   max-width: 640px;
-  height: 90vh;
-  max-height: 780px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 26px;
-  box-shadow:
-    0 25px 60px rgba(214, 51, 132, 0.3),
-    0 10px 25px rgba(255, 122, 160, 0.2);
+  max-height: min(780px, calc(100vh - 32px));
+  max-height: min(780px, calc(100dvh - 32px));
+  background: var(--address-surface);
+  color: var(--jb-text, #060129);
+  border: 1px solid var(--jb-border, #b4b4b9);
+  border-radius: 12px;
+  box-shadow: var(--jb-shadow-lg, 0 18px 40px rgba(6, 1, 41, 0.11));
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: jbModalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: jbModalIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes jbModalIn {
-  0% {
+  from {
     opacity: 0;
-    transform: translateY(30px) scale(0.96);
+    transform: translateY(20px) scale(0.97);
   }
-  100% {
+  to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-/* ===== نوار پیشرفت ===== */
 .jb-address-progress-track {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: var(--jb-pink-100);
+  height: 3px;
+  direction: rtl;
+  background: var(--jb-border-subtle, #dcdcde);
   z-index: 20;
 }
 
 .jb-address-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--jb-pink-500), var(--jb-fuchsia));
+  background: var(--brand-navy, #060129);
   transition: width 0.2s ease-out;
-  border-radius: 0 4px 4px 0;
-  box-shadow: 0 0 12px rgba(214, 51, 132, 0.6);
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
 }
 
-/* ===== هدر ===== */
 .jb-address-header {
   position: relative;
   flex-shrink: 0;
-  padding: 20px 20px 16px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
+  padding: 16px 68px;
+  background: var(--jb-bg, #f4f6f0);
 }
 
 .jb-address-title {
@@ -823,88 +854,83 @@ async function saveAddress() {
   justify-content: center;
   gap: 10px;
   font-size: 1.05rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy, #060129);
   text-align: center;
+  margin: 0;
+  min-height: 44px;
+  line-height: 1.5;
 }
 
 .jb-address-title-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  border-radius: 8px;
+  background: var(--brand-navy, #060129);
+  color: var(--text-primery, #ffffff);
 }
 
 .jb-address-close-btn {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 36px;
-  height: 36px;
+  top: 50%;
+  left: var(--address-gutter);
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  color: var(--jb-text-soft);
+  border-radius: 8px;
+  background: var(--address-surface);
+  border: 1px solid var(--jb-border, #b4b4b9);
+  color: var(--brand-navy, #060129);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
   z-index: 10;
 }
 
 .jb-address-close-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: transparent;
-  transform: rotate(90deg);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
+  background: var(--brand-sage, #dcdcde);
+  border-color: var(--brand-navy, #060129);
 }
 
-/* خط بریده‌بریده */
+.jb-address-close-btn:focus-visible,
+.jb-address-save-btn:focus-visible {
+  outline: 2px solid var(--brand-navy, #060129);
+  outline-offset: 2px;
+}
+
 .jb-address-dashed {
-  height: 0;
-  border-top: 1.5px dashed var(--jb-pink-300);
-  margin: 0 16px;
-  position: relative;
-  flex-shrink: 0;
+  flex: none;
+  border-top: 1px solid var(--jb-border-subtle, #dcdcde);
 }
 
-.jb-address-dashed::before,
-.jb-address-dashed::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 2px #fff;
-}
-
-.jb-address-dashed::before { right: -3px; }
-.jb-address-dashed::after  { left: -3px; }
-
-/* ===== بدنه ===== */
 .jb-address-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding: 20px;
+  overscroll-behavior-y: contain;
+  padding: 20px var(--address-gutter);
 }
 
 .jb-address-body.jb-scroll::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .jb-address-body.jb-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, var(--jb-pink-400), var(--jb-fuchsia));
-  border-radius: 6px;
+  background: var(--jb-border, #b4b4b9);
+  border-radius: 3px;
+}
+
+.jb-address-body.jb-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--jb-accent, #474751);
 }
 
 .jb-address-form {
@@ -919,127 +945,145 @@ async function saveAddress() {
   pointer-events: none;
 }
 
-/* ===== ردیف‌های فرم ===== */
 .jb-form-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 14px;
 }
 
 @media (min-width: 640px) {
   .jb-form-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .jb-form-field {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
 }
 
-.jb-form-field-full {
-  grid-column: 1 / -1;
+.jb-form-field:has(> .jb-form-dropdown) {
+  z-index: 2;
 }
 
-/* ===== لیبل ===== */
 .jb-form-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--jb-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--brand-navy, #060129);
 }
 
 .jb-form-label-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 2px rgba(214, 51, 132, 0.18);
+  background: var(--brand-navy, #060129);
+  box-shadow: 0 0 0 2px var(--jb-border-subtle, #dcdcde);
 }
 
-/* ===== اینپوت‌ها ===== */
 .jb-form-input {
+  box-sizing: border-box;
   width: 100%;
-  padding: 12px 14px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--jb-text);
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--address-surface);
+  border: 1px solid var(--jb-border, #b4b4b9);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--jb-text, #060129);
   outline: none;
-  transition: all 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
   font-family: inherit;
 }
 
 .jb-form-input::placeholder {
-  color: var(--jb-text-muted);
+  color: var(--jb-text-muted, #696973);
   font-weight: 500;
+  opacity: 1;
 }
 
 .jb-form-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+  border-color: var(--brand-navy, #060129);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.12);
 }
 
 .jb-form-input:disabled {
-  background: var(--jb-pink-50);
-  opacity: 0.7;
+  background: var(--jb-bg, #f4f6f0);
+  color: var(--jb-text-muted, #696973);
   cursor: not-allowed;
 }
 
 .jb-form-input.is-error {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+  border-color: var(--red, #b3261e);
+}
+
+.jb-form-input.is-error:focus {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.16);
 }
 
 .jb-form-textarea {
   resize: none;
   min-height: 88px;
-  line-height: 1.9;
+  line-height: 1.8;
 }
 
-/* ===== دراپ‌داون ===== */
 .jb-form-dropdown {
+  /* ردیف دوم خود فیلد: متن خطا جای منو را جابه‌جا نمی‌کند. */
   position: absolute;
-  top: calc(100% - 22px);
-  right: 0;
-  left: 0;
+  grid-area: 2 / 1 / 3 / 2;
+  inset-block-start: calc(100% + 6px);
+  inset-inline: 0;
   max-height: 220px;
+  max-height: min(220px, 36dvh);
   overflow-y: auto;
-  background: #fff;
-  border: 2px solid var(--jb-pink-300);
-  border-radius: 14px;
-  box-shadow: 0 12px 30px rgba(214, 51, 132, 0.2);
-  padding: 6px;
-  z-index: 50;
-  margin-top: 6px;
+  overscroll-behavior-y: contain;
+  background: var(--address-surface);
+  border: 1px solid var(--jb-border, #b4b4b9);
+  border-radius: 8px;
+  box-shadow: var(--jb-shadow-md, 0 10px 24px rgba(6, 1, 41, 0.07));
+  list-style: none;
+  padding: 5px;
+  z-index: 3;
+  margin: 0;
   animation: jbDropdownIn 0.2s ease;
 }
 
 @keyframes jbDropdownIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .jb-form-dropdown-item {
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 9px 12px;
+  border-radius: 4px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--jb-text-soft);
+  color: var(--brand-navy, #060129);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .jb-form-dropdown-item:hover {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  background: var(--brand-sage, #dcdcde);
 }
 
 .jb-form-dropdown-empty {
@@ -1047,49 +1091,62 @@ async function saveAddress() {
   text-align: center;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--jb-text-muted);
+  color: var(--jb-text-muted, #696973);
 }
 
-/* ===== خطا ===== */
 .jb-form-error {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #dc2626;
-  padding: 4px 10px;
-  background: #fef2f2;
-  border-radius: 8px;
+  color: var(--red, #b3261e);
+  padding: 3px 8px;
+  background: rgba(179, 38, 30, 0.07);
+  border-radius: 4px;
   width: fit-content;
 }
 
-/* ===== فوتر ===== */
 .jb-address-footer {
   flex-shrink: 0;
-  padding: 16px 20px 20px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  border-top: 1.5px dashed var(--jb-pink-300);
+  padding: 14px var(--address-gutter);
+  background: var(--address-surface);
+  border-top: 1px solid var(--jb-border-subtle, #dcdcde);
 }
 
-.jb-address-save-btn {
+.jb-address-footer .jb-address-save-btn {
   width: 100%;
+  min-height: 44px;
   justify-content: center;
-  padding: 14px 24px !important;
-  font-size: 0.92rem !important;
+  padding: 10px 16px;
+  font-size: 0.94rem;
+  color: var(--text-primery, #ffffff);
 }
 
-.jb-address-save-btn:disabled {
-  opacity: 0.7;
+.jb-address-footer .jb-address-save-btn:not(:disabled):hover {
+  background: var(--bg-secondary-fade, #100b33);
+  border-color: var(--bg-secondary-fade, #100b33);
+  transform: translateY(-1px);
+}
+
+.jb-address-footer .jb-address-save-btn:disabled {
+  background: var(--brand-navy, #060129);
+  border-color: var(--brand-navy, #060129);
+  color: var(--text-primery, #ffffff);
   cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
+.jb-address-footer .jb-address-save-btn:hover svg {
+  transform: none;
 }
 
 .jb-address-save-inner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .jb-address-save-percent {
@@ -1097,7 +1154,6 @@ async function saveAddress() {
   opacity: 0.85;
 }
 
-/* اسپینر */
 .jb-spinner {
   width: 18px;
   height: 18px;
@@ -1105,41 +1161,63 @@ async function saveAddress() {
 }
 
 @keyframes jbSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* ===== ریسپانسیو ===== */
-@media (max-width: 640px) {
+@media (width < 640px) {
+  .jb-address-modal-overlay {
+    padding: 12px;
+  }
+
   .jb-address-modal {
-    height: 95vh;
-    max-height: none;
-    border-radius: 22px;
+    --address-gutter: 14px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
   }
 
   .jb-address-header {
-    padding: 16px;
+    padding: 10px 64px;
   }
-
   .jb-address-body {
-    padding: 16px;
-  }
-
-  .jb-address-footer {
-    padding: 14px 16px 18px;
+    padding-block: 16px;
   }
 
   .jb-address-title {
     font-size: 0.95rem;
+    gap: 6px;
   }
 
   .jb-address-title-icon {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 
   .jb-form-input {
-    padding: 11px 12px;
-    font-size: 0.82rem;
+    padding-inline: 12px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-address-modal,
+  .jb-form-dropdown,
+  .jb-spinner {
+    animation: none;
+  }
+
+  .jb-address-progress-bar,
+  .jb-address-form,
+  .jb-address-close-btn,
+  .jb-form-input,
+  .jb-form-dropdown-item,
+  .jb-address-footer .jb-address-save-btn {
+    transition: none;
+  }
+
+  .jb-address-footer .jb-address-save-btn:not(:disabled):hover {
+    transform: none;
   }
 }
 </style>

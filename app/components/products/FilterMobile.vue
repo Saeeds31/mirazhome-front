@@ -11,7 +11,7 @@
         <span class="jb-mf-tab-icon">
           <component :is="tab.icon" class="w-4 h-4" />
         </span>
-        <span>{{ tab.label }}</span>
+        <span class="jb-mf-tab-label">{{ tab.label }}</span>
       </button>
     </div>
 
@@ -31,12 +31,19 @@
         <div class="jb-mf-drawer-header">
           <div class="jb-mf-drawer-header-title">
             <span class="jb-mf-header-icon">
-              <component :is="tabs.find((t) => t.key === currentTab)?.icon" class="w-4 h-4" />
+              <component
+                :is="tabs.find((t) => t.key === currentTab)?.icon"
+                class="w-4 h-4"
+              />
             </span>
             <h3>{{ currentTabLabel }}</h3>
           </div>
 
-          <button class="jb-mf-close-btn" @click="drawerOpen = false" aria-label="بستن">
+          <button
+            class="jb-mf-close-btn"
+            @click="drawerOpen = false"
+            aria-label="بستن"
+          >
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -95,7 +102,10 @@
 
         <!-- فوتر -->
         <div class="jb-mf-drawer-footer">
-          <button class="jb-btn-linear w-full justify-center" @click="applyFilters">
+          <button
+            class="jb-btn-linear w-full justify-center"
+            @click="applyFilters"
+          >
             <Filter class="w-4 h-4" />
             <span>اعمال فیلتر</span>
           </button>
@@ -165,7 +175,7 @@ const emit = defineEmits([
 const drawerOpen = ref(false);
 const currentTab = ref("");
 const currentTabLabel = computed(
-  () => tabs.find((t) => t.key === currentTab.value)?.label || ""
+  () => tabs.find((t) => t.key === currentTab.value)?.label || "",
 );
 
 const localSelectedCategories = ref([...props.selectedCategories]);
@@ -204,26 +214,30 @@ function applyFilters() {
 
 <style scoped>
 /* =========================================================
-   فیلتر موبایل - تم پودری
+   فیلتر موبایل - پالت میراز هوم (مینیمال با انحنای ملایم)
    ========================================================= */
 
 .jb-mobile-filter {
   position: relative;
 }
 
-/* ===== تب‌های بالا ===== */
 .jb-mf-tabs {
   display: flex;
+  align-items: stretch;
   overflow-x: auto;
-  gap: 8px;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.85);
+  gap: 4px; /* بود: 8px */
+  padding: 8px 6px; /* بود: 10px 8px */
+  background: var(--accent-fade, #ffffff);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.08);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
+  box-shadow: var(--jb-shadow-sm);
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 6px;
+  overscroll-behavior-x: contain;
 }
 
 .jb-mf-tabs::-webkit-scrollbar {
@@ -233,47 +247,41 @@ function applyFilters() {
 .jb-mf-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  background: #fff;
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--jb-text-soft);
+  justify-content: center;
+  flex: 1 1 auto; /* بود: flex-shrink: 0 ← علت اصلی اسکرول */
+  min-width: 0; /* اجازه‌ی جمع شدن */
+  gap: 4px; /* بود: 8px */
+  padding: 7px 6px; /* بود: 7px 12px */
+  background: var(--accent-fade, #ffffff);
+  font-size: 0.72rem; /* بود: 0.78rem */
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--jb-text-muted);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   white-space: nowrap;
-  flex-shrink: 0;
+  scroll-snap-align: start;
   font-family: inherit;
 }
 
 .jb-mf-tab:hover {
-  background: var(--jb-pink-50);
-  border-color: var(--jb-pink-400);
-  color: var(--jb-fuchsia);
-  transform: translateY(-2px);
+  color: var(--brand-navy);
 }
 
-.jb-mf-tab-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
+.jb-mf-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ===== Overlay ===== */
 .jb-mf-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(45, 20, 32, 0.55);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(6, 1, 41, 0.5);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   z-index: 40;
 }
 
@@ -285,22 +293,22 @@ function applyFilters() {
   height: 100vh;
   width: 88vw;
   max-width: 380px;
-  background: linear-gradient(180deg, #fff8fb 0%, #ffeaf2 100%);
-  border-left: 2px solid var(--jb-pink-300);
-  box-shadow: -10px 0 40px rgba(214, 51, 132, 0.35);
+  background: var(--accent-fade, #ffffff);
+  border-left: 2px solid var(--jb-border);
+  box-shadow: var(--jb-shadow-lg);
   z-index: 50;
   display: flex;
   flex-direction: column;
 }
 
-/* هدر */
+/* هدر دراور */
 .jb-mf-drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.7);
-  border-bottom: 1.5px solid rgba(255, 184, 207, 0.6);
+  padding: 14px 16px;
+  background: var(--jb-bg);
+  border-bottom: 1.5px solid var(--jb-border-subtle);
   flex-shrink: 0;
 }
 
@@ -311,49 +319,47 @@ function applyFilters() {
 }
 
 .jb-mf-drawer-header-title h3 {
-  font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-mf-header-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-mf-close-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #fff;
-  border: 1.5px solid var(--jb-pink-200);
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
   color: var(--jb-text-soft);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 .jb-mf-close-btn:hover {
-  background: var(--jb-pink-100);
-  color: var(--jb-fuchsia);
-  border-color: var(--jb-pink-400);
-  transform: rotate(90deg);
+  background: var(--jb-border-subtle);
+  color: var(--brand-navy);
+  border-color: var(--brand-navy);
 }
 
-/* خط بریده‌بریده */
+/* خط جداکننده */
 .jb-mf-dashed {
   height: 0;
-  border-top: 1.5px dashed var(--jb-pink-300);
+  border-top: 1.5px solid var(--jb-border);
   margin: 0 16px;
   position: relative;
 }
@@ -362,117 +368,144 @@ function applyFilters() {
 .jb-mf-dashed::after {
   content: "";
   position: absolute;
-  top: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 2px #fff8fb;
+  top: -3.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--brand-navy);
 }
 
-.jb-mf-dashed::before { right: -3px; }
-.jb-mf-dashed::after  { left: -3px; }
+.jb-mf-dashed::before {
+  right: -3px;
+}
+.jb-mf-dashed::after {
+  left: -3px;
+}
 
-/* بدنه */
+/* بدنه دراور */
 .jb-mf-drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: 20px 16px;
+  padding: 16px;
   scrollbar-width: thin;
 }
 
 .jb-mf-drawer-body::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .jb-mf-drawer-body::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, var(--jb-pink-400), var(--jb-fuchsia));
-  border-radius: 6px;
+  background: var(--jb-border);
+  border-radius: 2px;
 }
 
-/* فوتر */
+/* فوتر دراور */
 .jb-mf-drawer-footer {
   flex-shrink: 0;
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  border-top: 1.5px dashed var(--jb-pink-300);
+  padding: 12px 16px;
+  background: var(--jb-bg);
+  border-top: 1.5px solid var(--jb-border-subtle);
+}
+
+.jb-btn-linear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  border: 1px solid var(--brand-navy);
+  border-radius: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--jb-shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.jb-btn-linear:hover {
+  background: var(--jb-pink-500);
+  border-color: var(--jb-pink-500);
+  box-shadow: var(--jb-shadow-md);
 }
 
 /* ===== لیست مرتب‌سازی ===== */
 .jb-mf-sort-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .jb-mf-sort-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 16px;
+  padding: 10px 12px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border-subtle);
+  border-radius: 5px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   font-family: inherit;
 }
 
 .jb-mf-sort-item:hover {
-  border-color: var(--jb-pink-400);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.15);
+  border-color: var(--brand-navy);
+  background: var(--jb-bg);
 }
 
 .jb-mf-sort-item.is-active {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.22);
+  background: var(--jb-bg);
+  border-color: var(--brand-navy);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-mf-sort-item-inner {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .jb-mf-sort-item-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--jb-pink-100);
-  color: var(--jb-pink-700);
-  transition: all 0.25s ease;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--jb-bg);
+  border: 1px solid var(--jb-border-subtle);
+  color: var(--jb-text-soft);
+  transition: all 0.2s ease;
 }
 
 .jb-mf-sort-item.is-active .jb-mf-sort-item-icon {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.4);
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-mf-sort-item-label {
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--jb-text-soft);
 }
 
 .jb-mf-sort-item.is-active .jb-mf-sort-item-label {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
 
 .jb-mf-sort-check {
-  color: var(--jb-fuchsia);
+  color: var(--brand-navy);
 }
 
 /* ===== انیمیشن‌ها ===== */
 .jb-slide-enter-active,
 .jb-slide-leave-active {
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .jb-slide-enter-from,
@@ -482,11 +515,35 @@ function applyFilters() {
 
 .jb-overlay-enter-active,
 .jb-overlay-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
 }
 
 .jb-overlay-enter-from,
 .jb-overlay-leave-to {
   opacity: 0;
+}
+.jb-mf-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px; /* بود: 22px */
+  height: 18px;
+  flex: 0 0 auto;
+  border-radius: 3px;
+}
+
+.jb-mf-tab-icon svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 420px) {
+  .jb-mf-tab-icon {
+    display: none;
+  }
+
+  .jb-mf-tab {
+    padding: 0px;
+    font-size: 0.75rem;
+  }
 }
 </style>

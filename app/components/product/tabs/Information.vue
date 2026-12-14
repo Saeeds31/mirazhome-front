@@ -1,16 +1,7 @@
 <template>
   <div class="jb-description-wrapper">
     <!-- خط تزئینی بالای متن -->
-    <div class="jb-desc-top-line">
-      <span class="jb-desc-line"></span>
-      <span class="jb-desc-icon">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      </span>
-      <span class="jb-desc-line"></span>
-    </div>
+    <!-- <div class="jb-desc-top-line"></div> -->
 
     <!-- محتوای اصلی (از ادیتور) -->
     <div class="jb-description-content" v-html="props.description"></div>
@@ -25,7 +16,7 @@ const props = defineProps({
 
 <style scoped>
 /* =========================================================
-   توضیحات محصول - تم پودری با تایپوگرافی خوانا
+   توضیحات محصول - پالت میراز هوم (تایپوگرافی خوانا و مینیمال)
    ========================================================= */
 
 .jb-description-wrapper {
@@ -34,33 +25,39 @@ const props = defineProps({
 }
 
 /* خط تزئینی بالای متن */
-.jb-desc-top-line {
+/* .jb-desc-top-line {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 28px;
-}
+  margin-bottom: 24px;
+} */
 
-.jb-desc-line {
+/* .jb-desc-line {
   flex: 1;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--jb-pink-300), transparent);
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--jb-border),
+    transparent
+  );
   border-radius: 999px;
-}
+} */
 
-.jb-desc-icon {
+/* .jb-desc-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-primery);
+  box-shadow: 0 4px 14px
+    color-mix(in srgb, var(--bg-secondary) 25%, transparent);
+  border: 1.5px solid var(--jb-pink-50);
   flex-shrink: 0;
-}
+} */
 
 /* =========================================================
    تایپوگرافی محتوای ادیتور
@@ -69,7 +66,7 @@ const props = defineProps({
 .jb-description-content {
   font-size: 0.95rem;
   line-height: 2.15;
-  color: var(--jb-text-soft);
+  color: var(--text);
   font-weight: 500;
   word-break: break-word;
 }
@@ -87,9 +84,9 @@ const props = defineProps({
 /* اولین پاراگراف پررنگ‌تر */
 .jb-description-content :deep(p:first-of-type) {
   font-size: 1rem;
-  font-weight: 600;
-  color: var(--jb-text);
-  line-height: 2.25;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 2.2;
 }
 
 /* ===== تیترها ===== */
@@ -100,12 +97,12 @@ const props = defineProps({
 .jb-description-content :deep(h5),
 .jb-description-content :deep(h6) {
   position: relative;
-  color: var(--jb-text);
-  font-weight: 900;
+  color: var(--text-strong);
+  font-weight: 600;
   line-height: 1.6;
-  margin-top: 32px;
-  margin-bottom: 16px;
-  padding-right: 18px;
+  margin-top: 30px;
+  margin-bottom: 14px;
+  padding-right: 16px;
   padding-bottom: 8px;
   letter-spacing: -0.2px;
 }
@@ -116,7 +113,7 @@ const props = defineProps({
   margin-top: 0;
 }
 
-/* خط عمودی گرادیانی کنار تیترها */
+/* خط عمودی کنار تیترها */
 .jb-description-content :deep(h1::before),
 .jb-description-content :deep(h2::before),
 .jb-description-content :deep(h3::before),
@@ -126,12 +123,12 @@ const props = defineProps({
   content: "";
   position: absolute;
   right: 0;
-  top: 0.15em;
+  top: 0.2em;
   bottom: 0.4em;
-  width: 5px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+  width: 4px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--bg-secondary) 25%, transparent);
 }
 
 /* خط تزئینی زیر تیتر */
@@ -141,25 +138,33 @@ const props = defineProps({
   content: "";
   position: absolute;
   bottom: 0;
-  right: 18px;
+  right: 16px;
   left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--jb-pink-300), transparent);
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--jb-border), transparent);
   border-radius: 999px;
 }
 
-.jb-description-content :deep(h1) { font-size: 1.5rem; }
-.jb-description-content :deep(h2) { font-size: 1.3rem; }
-.jb-description-content :deep(h3) { font-size: 1.15rem; }
+.jb-description-content :deep(h1) {
+  font-size: 1.45rem;
+}
+.jb-description-content :deep(h2) {
+  font-size: 1.25rem;
+}
+.jb-description-content :deep(h3) {
+  font-size: 1.12rem;
+}
 .jb-description-content :deep(h4),
 .jb-description-content :deep(h5),
-.jb-description-content :deep(h6) { font-size: 1rem; }
+.jb-description-content :deep(h6) {
+  font-size: 0.98rem;
+}
 
 /* ===== لیست‌ها ===== */
 .jb-description-content :deep(ul),
 .jb-description-content :deep(ol) {
   margin: 16px 0 20px;
-  padding-right: 22px;
+  padding-right: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -175,11 +180,11 @@ const props = defineProps({
 /* بولت سفارشی برای ul */
 .jb-description-content :deep(ul) {
   list-style: none;
-  padding-right: 8px;
+  padding-right: 6px;
 }
 
 .jb-description-content :deep(ul li) {
-  padding-right: 26px;
+  padding-right: 24px;
 }
 
 .jb-description-content :deep(ul li::before) {
@@ -187,23 +192,23 @@ const props = defineProps({
   position: absolute;
   right: 4px;
   top: 0.85em;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.15);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg-secondary) 15%, transparent);
 }
 
 /* شماره‌ها برای ol */
 .jb-description-content :deep(ol) {
   counter-reset: jb-counter;
   list-style: none;
-  padding-right: 8px;
+  padding-right: 6px;
 }
 
 .jb-description-content :deep(ol li) {
   counter-increment: jb-counter;
-  padding-right: 42px;
+  padding-right: 38px;
 }
 
 .jb-description-content :deep(ol li::before) {
@@ -211,17 +216,17 @@ const props = defineProps({
   position: absolute;
   right: 0;
   top: 0.4em;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-primery);
   font-size: 0.72rem;
-  font-weight: 900;
-  box-shadow: 0 4px 10px rgba(214, 51, 132, 0.35);
+  font-weight: 600;
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--bg-secondary) 25%, transparent);
   line-height: 1;
 }
 
@@ -235,57 +240,58 @@ const props = defineProps({
 /* ===== بولد و ایتالیک ===== */
 .jb-description-content :deep(strong),
 .jb-description-content :deep(b) {
-  color: var(--jb-fuchsia);
-  font-weight: 900;
+  color: var(--text-strong);
+  font-weight: 600;
 }
 
 .jb-description-content :deep(em),
 .jb-description-content :deep(i) {
-  color: var(--jb-pink-700);
+  color: var(--bg-secondary);
   font-style: italic;
 }
 
 /* ===== لینک‌ها ===== */
 .jb-description-content :deep(a) {
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  color: var(--text-strong);
+  font-weight: 600;
   text-decoration: none;
-  border-bottom: 2px dashed var(--jb-pink-400);
-  transition: all 0.25s ease;
+  border-bottom: 1.5px dashed var(--bg-secondary);
+  transition: all 0.2s ease;
 }
 
 .jb-description-content :deep(a:hover) {
-  color: var(--jb-pink-600);
-  border-bottom-color: var(--jb-fuchsia);
+  color: var(--bg-secondary-fade);
+  background-color: var(--jb-pink-100);
+  border-bottom-color: var(--bg-secondary-fade);
 }
 
 /* ===== نقل‌قول ===== */
 .jb-description-content :deep(blockquote) {
   position: relative;
-  margin: 24px 0;
-  padding: 18px 22px 18px 22px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border-right: 4px solid transparent;
-  border-image: linear-gradient(180deg, var(--jb-pink-500), var(--jb-fuchsia)) 1;
-  border-radius: 16px;
-  color: var(--jb-text);
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: var(--jb-pink-50);
+  border-right: 4px solid var(--bg-secondary);
+  border-radius: 8px;
+  color: var(--text-strong);
   font-weight: 700;
   font-style: italic;
   line-height: 2;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.1);
+  box-shadow: 0 4px 16px
+    color-mix(in srgb, var(--bg-secondary) 06%, transparent);
 }
 
 .jb-description-content :deep(blockquote::before) {
   content: "❞";
   position: absolute;
-  top: -12px;
-  right: 16px;
-  font-size: 2.2rem;
-  color: var(--jb-pink-400);
+  top: -10px;
+  right: 14px;
+  font-size: 1.8rem;
+  color: var(--bg-secondary);
   line-height: 1;
-  background: #fff;
-  padding: 0 8px;
-  border-radius: 8px;
+  background: var(--jb-pink-50);
+  padding: 0 6px;
+  border-radius: 4px;
 }
 
 .jb-description-content :deep(blockquote p:last-child) {
@@ -294,27 +300,28 @@ const props = defineProps({
 
 /* ===== کد ===== */
 .jb-description-content :deep(code) {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  color: var(--jb-pink-800);
-  padding: 2px 10px;
-  border-radius: 8px;
+  background: var(--jb-pink-50);
+  color: var(--text-strong);
+  padding: 2px 8px;
+  border-radius: 5px;
   font-family: "Vazirmatn", monospace;
   font-size: 0.85em;
   font-weight: 700;
-  border: 1.5px solid var(--jb-pink-200);
+  border: 1px solid var(--jb-border);
 }
 
 .jb-description-content :deep(pre) {
   margin: 20px 0;
-  padding: 16px 18px;
-  background: linear-gradient(135deg, #2d1420, #3d1a2b);
-  color: #ffd0e0;
-  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--bg-secondary);
+  color: var(--text-primery);
+  border-radius: 8px;
   overflow-x: auto;
   font-size: 0.85rem;
   line-height: 1.9;
-  border: 2px solid var(--jb-pink-700);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.2);
+  border: 1.5px solid var(--bg-secondary-fade);
+  box-shadow: 0 6px 18px
+    color-mix(in srgb, var(--bg-secondary) 15%, transparent);
 }
 
 .jb-description-content :deep(pre code) {
@@ -329,65 +336,91 @@ const props = defineProps({
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 22px auto;
-  border-radius: 20px;
-  border: 3px solid #fff;
-  box-shadow: 0 12px 30px rgba(214, 51, 132, 0.2);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  margin: 20px auto;
+  border-radius: 10px;
+  border: 2px solid var(--jb-pink-50);
+  box-shadow: 0 8px 24px
+    color-mix(in srgb, var(--bg-secondary) 12%, transparent);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .jb-description-content :deep(img:hover) {
-  transform: scale(1.02);
-  box-shadow: 0 18px 40px rgba(214, 51, 132, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px
+    color-mix(in srgb, var(--bg-secondary) 18%, transparent);
 }
 
 /* ===== جدول ===== */
 .jb-description-content :deep(table) {
   width: 100%;
-  margin: 22px 0;
+  margin: 20px 0;
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 2px solid var(--jb-pink-200);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.1);
+  border: 1.5px solid var(--jb-border);
+  box-shadow: 0 4px 16px
+    color-mix(in srgb, var(--bg-secondary) 06%, transparent);
 }
 
 .jb-description-content :deep(thead) {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--bg-secondary);
+  color: var(--text-primery);
 }
 
 .jb-description-content :deep(th) {
-  padding: 14px 16px;
+  padding: 12px 14px;
   font-size: 0.85rem;
-  font-weight: 900;
+  font-weight: 600;
   text-align: right;
 }
 
 .jb-description-content :deep(td) {
-  padding: 12px 16px;
+  padding: 11px 14px;
   font-size: 0.85rem;
-  border-top: 1.5px dashed var(--jb-pink-200);
-  background: #fff;
-  color: var(--jb-text-soft);
+  border-top: 1.5px dashed var(--jb-border);
+  background: var(--jb-pink-50);
+  color: var(--text);
   font-weight: 600;
 }
 
 .jb-description-content :deep(tbody tr:hover td) {
-  background: var(--jb-pink-50);
+  background: var(--jb-pink-100);
 }
 
-.jb-description-content :deep(tbody tr:nth-child(even) td) {
-  background: #fffafc;
+.jb-description-content :deep(tbody tr:nth-child(even):not(:hover) td) {
+  background: color-mix(in srgb, var(--jb-pink-100) 38%, var(--jb-pink-50));
+}
+
+/* متن تو‌در‌تو در بخش‌های تیره، رنگ روشن خودش را حفظ می‌کند. */
+.jb-description-content :deep(thead :is(p, strong, b, em, i, a)),
+.jb-description-content :deep(pre :is(strong, b, em, i, a)) {
+  color: inherit;
+}
+
+.jb-description-content :deep(thead a),
+.jb-description-content :deep(pre a) {
+  border-bottom-color: currentColor;
+}
+
+.jb-description-content :deep(thead a:hover),
+.jb-description-content :deep(pre a:hover) {
+  background-color: var(--bg-secondary-fade);
 }
 
 /* ===== خط افقی ===== */
 .jb-description-content :deep(hr) {
-  margin: 28px 0;
+  margin: 26px 0;
   border: none;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--jb-pink-300), transparent);
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--jb-border),
+    transparent
+  );
   border-radius: 999px;
 }
 
@@ -396,10 +429,11 @@ const props = defineProps({
 .jb-description-content :deep(video) {
   width: 100%;
   max-width: 100%;
-  margin: 22px 0;
-  border-radius: 20px;
-  border: 3px solid #fff;
-  box-shadow: 0 12px 30px rgba(214, 51, 132, 0.2);
+  margin: 20px 0;
+  border-radius: 10px;
+  border: 2px solid var(--jb-pink-50);
+  box-shadow: 0 8px 24px
+    color-mix(in srgb, var(--bg-secondary) 12%, transparent);
 }
 
 /* ===== واکنش‌گرا ===== */
@@ -409,27 +443,33 @@ const props = defineProps({
     line-height: 2.05;
   }
 
-  .jb-description-content :deep(h1) { font-size: 1.25rem; }
-  .jb-description-content :deep(h2) { font-size: 1.1rem; }
-  .jb-description-content :deep(h3) { font-size: 1rem; }
+  .jb-description-content :deep(h1) {
+    font-size: 1.25rem;
+  }
+  .jb-description-content :deep(h2) {
+    font-size: 1.1rem;
+  }
+  .jb-description-content :deep(h3) {
+    font-size: 1rem;
+  }
 
   .jb-description-content :deep(p:first-of-type) {
     font-size: 0.92rem;
   }
 
   .jb-desc-top-line {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
-  .jb-desc-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 11px;
-  }
+  /* .jb-desc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+  } */
 
   .jb-description-content :deep(img) {
-    border-radius: 16px;
-    margin: 18px auto;
+    border-radius: 8px;
+    margin: 16px auto;
   }
 }
 </style>

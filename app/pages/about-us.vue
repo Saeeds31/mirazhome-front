@@ -1,14 +1,23 @@
+<!-- app/pages/about-us.vue -->
 <template>
   <main class="jb-about-page">
-    <div class="container mx-auto px-4 md:px-8 lg:px-12 xl:px-28">
+    <div class="container mx-auto">
       <SharedBreadCrumb :items="[{ label: 'درباره ما', href: '/about-us' }]" />
 
-      <AboutHeroCollage :image-src="aboutData.hero.imageSrc" :alt="aboutData.hero.alt"
-        :fallback-src="aboutData.hero.fallbackSrc" />
+      <AboutHeroCollage
+        :image-src="aboutData.hero.imageSrc"
+        :alt="aboutData.hero.alt"
+        :fallback-src="aboutData.hero.fallbackSrc"
+      />
 
-      <AboutStorySection :title="aboutData.story.title" :paragraphs="aboutData.story.paragraphs"
-        :highlight="aboutData.story.highlight" :image-src="aboutData.story.imageSrc"
-        :image-alt="aboutData.story.imageAlt" :fallback-src="aboutData.story.fallbackSrc" />
+      <AboutStorySection
+        :title="aboutData.story.title"
+        :paragraphs="aboutData.story.paragraphs"
+        :highlight="aboutData.story.highlight"
+        :image-src="aboutData.story.imageSrc"
+        :image-alt="aboutData.story.imageAlt"
+        :fallback-src="aboutData.story.fallbackSrc"
+      />
 
       <AboutFAQSection />
     </div>
@@ -18,23 +27,26 @@
 <script setup>
 import { computed } from "vue";
 
+const siteUrl = "https://mirazhome.ir";
+
 const defaultAbout = {
   hero: {
     imageSrc: "/about/Group.jpg",
-    alt: "فروشگاه سیسمونی جاوید در گرگان",
+    alt: "لوازم آشپزخانه و ظروف میراز هوم",
     fallbackSrc: "/contact/Group.svg",
   },
   story: {
-    title: "فروشگاه سیسمونی جاوید، انتخابی شایسته",
+    title: "میراز هوم؛ آشپزخانه‌ای که دوستش دارید",
     paragraphs: [
-      "مجموعه سیسمونی جاوید از سال ۱۳۹۵ فعالیت خود را با عشق و علاقه به دنیای کودکان آغاز کرد و با تلاش آقای رحیمی نژاد از یک فروشگاه محلی به یکی از فروشگاه‌های محبوب سیسمونی در سطح کشور تبدیل شد.",
-      "ما همواره در تلاشیم با ارائه‌ی محصولات باکیفیت و قیمت‌های مناسب، بهترین تجربه‌ی خرید را برای والدین عزیز و کوچولوی دوست‌داشتنی‌شان فراهم کنیم.",
-      "سیسمونی جاوید مجموعه‌ای متنوع از لباس نوزاد، اسباب‌بازی، لوازم بهداشتی و سیسمونی را در اختیار شما قرار می‌دهد تا متناسب با سلیقه و نیاز خود، بهترین انتخاب را داشته باشید.",
+      "میراز هوم از سال ۱۳۹۵ کار خود را با یک هدف روشن آغاز کرد: رساندن لوازم آشپزخانه‌ای که هم زیبا باشند و هم در استفاده‌ی روزمره دوام بیاورند. از همان ابتدا تمرکز ما روی یک گوشه‌ی مشخص از خانه بود؛ آشپزخانه؛ جایی که بیشترین ساعت‌های زندگی روزمره در آن می‌گذرد و کیفیت وسایلش مستقیماً روی حس آن روز اثر می‌گذارد.",
+      "امروز مجموعه‌ی ما از سرویس‌های غذاخوری و ظروف پذیرایی تا قابلمه و ماهیتابه، ابزار آشپزی، ظروف نگهداری مواد غذایی و اکسسوری‌های چیدمان میز را در بر می‌گیرد. تلاش کرده‌ایم برای آشپزخانه‌های کوچک آپارتمانی و آشپزخانه‌های بزرگ، برای شروع زندگی مشترک و برای تکمیل خانه‌ی سال‌ها ساخته‌شده، گزینه‌ای متناسب با فضا، سلیقه و بودجه داشته باشیم.",
+      "معیار ما برای انتخاب محصول ساده است: جنس بدنه و کیفیت پوشش سطح، مقاومت در برابر حرارت و خط‌وخش، و راحتی استفاده در آشپزخانه‌ی واقعی. در توضیحات هر کالا شفاف می‌نویسیم چه چیزی را باید انتظار داشته باشید؛ مناسب بودن برای ماشین ظرفشویی، مایکروویو یا اجاق‌های القایی، ظرفیت واقعی و نوع جنس. ترجیح می‌دهیم پیش از خرید بدانید دقیقاً چه چیزی می‌گیرید.",
+      "میراز هوم یک فروشگاه اینترنتی است، اما خودمان را فقط فروشنده نمی‌دانیم؛ همراه شما در چیدن آشپزخانه‌ای هستیم که هر بار واردش می‌شوید حس خوبی داشته باشید. سفارش‌ها با بسته‌بندی ایمن و ضربه‌گیر به سراسر ایران ارسال می‌شود و اگر برای انتخاب ست هماهنگ یا تکمیل آشپزخانه تردید داشتید، کارشناسان ما آماده‌ی مشاوره‌اند.",
     ],
     highlight:
-      "ما به دنبال ایجاد تعادل میان کیفیت، ایمنی و زیبایی برای کوچولوی شما هستیم. محصولاتی که با مواد باکیفیت، دوخت دقیق و دغدغه‌ی سلامت پوست نوزاد طراحی شده‌اند؛ چون برای ما، آرامش و لبخند کودک شما، مهم‌ترین است.",
+      "آشپزخانه‌ی خوب با وسایل گران‌قیمت ساخته نمی‌شود؛ با وسایلی ساخته می‌شود که هر روز بی‌دغدغه در دست بگیرید. ما محصولات را با همین معیار انتخاب می‌کنیم: دوام، ایمنی و زیبایی در استفاده‌ی روزمره.",
     imageSrc: "/about/model-pink.jpg",
-    imageAlt: "لباس نوزاد و سیسمونی باکیفیت در سیسمونی جاوید",
+    imageAlt: "سرویس غذاخوری و ظروف آشپزخانه میراز هوم",
     fallbackSrc: "/contact/Group.svg",
   },
 };
@@ -44,57 +56,67 @@ const { data } = await useAsyncData("about-page", async () => {
 });
 
 const aboutData = computed(() => data.value ?? defaultAbout);
+
 useSeoMeta({
-  title: 'درباره ما | سیسمونی جاوید - فروشگاه سیسمونی و لوازم نوزاد در گرگان',
-  description: 'آشنایی با فروشگاه سیسمونی جاوید؛ از سال ۱۳۹۵ با تلاش سه خواهر، ارائه‌دهنده لباس نوزاد، اسباب‌بازی و لوازم سیسمونی باکیفیت در گرگان و سراسر کشور.',
-  ogTitle: 'درباره سیسمونی جاوید',
-  ogDescription: 'داستان سیسمونی جاوید؛ از یک فروشگاه محلی در گرگان تا یکی از فروشگاه‌های محبوب سیسمونی در کشور.',
-  ogImage: 'https://sismonijavid.ir/about/Group.jpg', // آدرس کامل تصویر هیرو
-  ogUrl: 'https://sismonijavid.ir/about-us',
-  ogType: 'website',
-  twitterCard: 'summary_large_image',
-  robots: 'index, follow',
-})
+  title: "درباره ما | میراز هوم - فروشگاه آنلاین لوازم آشپزخانه",
+  description:
+    "آشنایی با میراز هوم؛ از سال ۱۳۹۵ با انتخابی دقیق از لوازم آشپزخانه: سرویس غذاخوری، قابلمه و ماهیتابه، ابزار آشپزی، ظروف نگهداری و اکسسوری میز؛ با ارسال به سراسر ایران.",
+  ogTitle: "درباره میراز هوم",
+  ogDescription:
+    "داستان میراز هوم؛ انتخاب لوازم آشپزخانه بر پایه‌ی دوام، ایمنی و زیبایی در استفاده‌ی روزمره.",
+  ogImage: `${siteUrl}/about/Group.jpg`,
+  ogUrl: `${siteUrl}/about-us`,
+  ogType: "website",
+  twitterCard: "summary_large_image",
+  robots: "index, follow",
+});
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://sismonijavid.ir/about-us' }],
+  link: [{ rel: "canonical", href: `${siteUrl}/about-us` }],
   script: [
     {
-      type: 'application/ld+json',
-      key: 'about-jsonld',
+      type: "application/ld+json",
+      key: "about-jsonld",
       innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'AboutPage',
-        'mainEntity': {
-          '@type': 'OnlineStore',
-          'name': 'سیسمونی جاوید',
-          'url': 'https://sismonijavid.ir',
-          'logo': 'https://sismonijavid.ir/logo.png',
-          'foundingDate': '2016', // سال ۱۳۹۵ شمسی ≈ ۲۰۱۶ میلادی
-          'description': 'فروشگاه سیسمونی جاوید از سال ۱۳۹۵ با تلاش سه خواهر فعالیت خود را آغاز کرد و اکنون یکی از فروشگاه‌های محبوب سیسمونی در سطح کشور است.',
-          'telephone': '+989375015769',
-          'address': {
-            '@type': 'PostalAddress',
-            'streetAddress': 'خیابان سرخواجه، مجتمع آفتاب، طبقه همکف',
-            'addressLocality': 'گرگان',
-            'addressRegion': 'گلستان',
-            'addressCountry': 'IR',
-          },
-          'sameAs': [
-            'https://t.me/sismonijavid',
-            'https://instagram.com/sismonijavid',
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        url: `${siteUrl}/about-us`,
+        mainEntity: {
+          "@type": "OnlineStore",
+          name: "میراز هوم",
+          alternateName: "Miraz Home",
+          url: siteUrl,
+          logo: `${siteUrl}/logo.png`,
+          foundingDate: "2016", // سال ۱۳۹۵ شمسی ≈ ۲۰۱۶ میلادی
+          description:
+            "میراز هوم فروشگاه آنلاین لوازم آشپزخانه است؛ از سرویس غذاخوری و ظروف پذیرایی تا قابلمه و ماهیتابه، ابزار آشپزی، ظروف نگهداری مواد غذایی و اکسسوری چیدمان میز.",
+          knowsAbout: [
+            "لوازم آشپزخانه",
+            "سرویس غذاخوری",
+            "ظروف پذیرایی",
+            "قابلمه و ماهیتابه",
+            "ابزار آشپزی",
+            "ظروف نگهداری مواد غذایی",
           ],
+          areaServed: {
+            "@type": "Country",
+            name: "Iran",
+          },
+          // ⚠️ اگر آدرس/تلفن/شبکه‌های اجتماعی رسمی دارید اینجا اضافه کنید
+          // telephone: "+98...",
+          // address: { "@type": "PostalAddress", ... },
+          // sameAs: ["https://instagram.com/..."],
         },
       }),
     },
   ],
-})
+});
 </script>
 
 <style scoped>
 .jb-about-page {
   padding-bottom: 80px;
-  background: linear-gradient(135deg, #fff8fb 0%, #fff0f5 50%, #ffeaf2 100%);
+  background: var(--jb-bg);
   background-attachment: fixed;
   min-height: 100vh;
 }

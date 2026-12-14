@@ -4,17 +4,29 @@
 
     <section class="flex flex-col lg:flex-row gap-6 mt-0 md:mt-10">
       <!-- سایدبار فیلتر -->
-      <ProductsAside class="hidden lg:block" :selectedCategories="hasCategory ? [category.id] : []"
-        v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
-        v-model:priceRange="filters.priceRange" v-model:query="filters.search" @apply-filter="applyFilters" />
+      <ProductsAside
+        class="hidden lg:block"
+        :selectedCategories="hasCategory ? [category.id] : []"
+        v-model:selectedWeight="filters.weights"
+        v-model:onlyAvailable="filters.inStock"
+        v-model:priceRange="filters.priceRange"
+        v-model:query="filters.search"
+        @apply-filter="applyFilters"
+      />
 
       <!-- نمایش محصولات -->
       <div class="flex-1">
         <ProductsSort class="hidden lg:block" v-model="sortBy" />
-        <ProductsFilterMobile class="lg:hidden" :selectedCategories="hasCategory ? [category.id] : []"
-          v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
-          v-model:priceRange="filters.priceRange" v-model:query="filters.search" v-model:sortBy="sortBy"
-          @apply-filter="applyFilters" />
+        <ProductsFilterMobile
+          class="lg:hidden"
+          :selectedCategories="hasCategory ? [category.id] : []"
+          v-model:selectedWeight="filters.weights"
+          v-model:onlyAvailable="filters.inStock"
+          v-model:priceRange="filters.priceRange"
+          v-model:query="filters.search"
+          v-model:sortBy="sortBy"
+          @apply-filter="applyFilters"
+        />
 
         <div v-if="pending" class="text-center text-gray-500 mt-6">
           <SharedLoadingSpinner size="lg" />
@@ -24,19 +36,37 @@
           خطا در دریافت محصولات
         </div>
 
-        <div v-else-if="!products?.length" class="text-center text-gray-500 mt-6">
+        <div
+          v-else-if="!products?.length"
+          class="text-center text-gray-500 mt-6"
+        >
           محصولی یافت نشد.
         </div>
 
-        <div v-else id="productList" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-md:gap-3 mt-6">
-          <SharedProductCard v-for="item in products" :key="item.id" :product="item" />
+        <div
+          v-else
+          id="productList"
+          class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-md:gap-3 mt-6"
+        >
+          <SharedProductCard
+            v-for="item in products"
+            :key="item.id"
+            :product="item"
+          />
         </div>
 
-        <ProductsPagination v-if="!pending && !error && products?.length" v-model="currentPage"
-          :total-pages="totalPages" class="mt-6" />
+        <ProductsPagination
+          v-if="!pending && !error && products?.length"
+          v-model="currentPage"
+          :total-pages="totalPages"
+          class="mt-6"
+        />
       </div>
     </section>
-    <section v-if="!pending && hasCategory" class="mt-12 border-t border-gray-200 pt-8">
+    <section
+      v-if="!pending && hasCategory"
+      class="mt-12 border-t border-gray-200 pt-8"
+    >
       <h1 class="text-xl font-bold mb-4 text-gray-800">
         {{ categoryHeading }}
       </h1>
@@ -58,12 +88,13 @@ const { loadPageWithBase } = usePageLoading();
 const route = useRoute();
 const router = useRouter();
 const config = useRuntimeConfig();
-const requestUrl = useRequestURL();        // ✅ اینجا sync و در setup
-const siteUrl = config.public.siteUrl   // از nuxt.config تعریف کن
-const origin = requestUrl.origin;           // ✅ مقدار ثابت
+const requestUrl = useRequestURL(); // ✅ اینجا sync و در setup
+const siteUrl = config.public.siteUrl; // از nuxt.config تعریف کن
+const origin = requestUrl.origin; // ✅ مقدار ثابت
 
 // ✅ مقدار امن برای آدرس تصاویر (قبل از هر await)
-const siteImageUrl = config.public.siteImageUrl || "https://your-default-domain.com";
+const siteImageUrl =
+  config.public.siteImageUrl || "https://your-default-domain.com";
 
 const slugArray = computed(() => {
   const s = route.params.slug;
@@ -96,7 +127,9 @@ const apiParams = computed(() => ({
   min_price: filters.value.priceRange[0] || undefined,
   max_price: filters.value.priceRange[1] || undefined,
   category_slug: filters.value.category || undefined,
-  weight: filters.value.weights.length ? filters.value.weights.join(",") : undefined,
+  weight: filters.value.weights.length
+    ? filters.value.weights.join(",")
+    : undefined,
   sort_by: sortBy.value || undefined,
   page: currentPage.value || undefined,
 }));
@@ -108,13 +141,13 @@ const { data, pending, error, refresh } = await useAsyncData(
     const response = await getProducts(apiParams.value);
     return response;
   },
-  { watch: [apiParams] } // ✅ با تغییر فیلترها خودکار refetch می‌شود
+  { watch: [apiParams] }, // ✅ با تغییر فیلترها خودکار refetch می‌شود
 );
 
 // ✅ wishlist را جداگانه و بدون await در setup اصلی لود می‌کنیم
 // اگر نیاز به await دارید، آن را داخل useAsyncData دیگری بگذارید
 onMounted(() => {
-  fetchWishlist().catch(() => { });
+  fetchWishlist().catch(() => {});
 });
 
 const products = computed(() => data.value?.data?.data || []);
@@ -129,16 +162,19 @@ const hasCategory = computed(() => !!category.value?.id);
 const pageTitle = computed(() =>
   hasCategory.value
     ? category.value.meta_title || `${category.value.title} | سیمون جاوید`
-    : "همه محصولات | سیمون جاوید"
+    : "همه محصولات | سیمون جاوید",
 );
 
 const pageDescription = computed(() =>
   hasCategory.value
     ? category.value.meta_description ||
-    (category.value.description
-      ? category.value.description.replace(/<[^>]*>/g, "").slice(0, 160).trim()
-      : `خرید ${category.value.title} از سیمون جاوید با ارسال سریع.`)
-    : "مشاهده‌ی همه‌ی محصولات فروشگاه سیمون جاوید با امکان فیلتر بر اساس دسته‌بندی، قیمت و موجودی."
+      (category.value.description
+        ? category.value.description
+            .replace(/<[^>]*>/g, "")
+            .slice(0, 160)
+            .trim()
+        : `خرید ${category.value.title} از سیمون جاوید با ارسال سریع.`)
+    : "مشاهده‌ی همه‌ی محصولات فروشگاه سیمون جاوید با امکان فیلتر بر اساس دسته‌بندی، قیمت و موجودی.",
 );
 
 const canonicalUrl = computed(() => {
@@ -164,7 +200,7 @@ const breadcrumbItems = computed(() => {
 });
 
 const categoryHeading = computed(() =>
-  hasCategory.value ? `درباره‌ی ${category.value.title}` : "درباره‌ی محصولات"
+  hasCategory.value ? `درباره‌ی ${category.value.title}` : "درباره‌ی محصولات",
 );
 
 const categoryDescription = computed(() => {
@@ -225,19 +261,25 @@ async function applyFilters(dataSended) {
   if (apiParams.value.in_stock) query.in_stock = apiParams.value.in_stock;
   if (apiParams.value.min_price) query.min_price = apiParams.value.min_price;
   if (apiParams.value.max_price) query.max_price = apiParams.value.max_price;
-  if (filters.value.weights.length) query.weight = filters.value.weights.join(",");
+  if (filters.value.weights.length)
+    query.weight = filters.value.weights.join(",");
   if (sortBy.value && sortBy.value !== "newest") query.sort_by = sortBy.value;
   currentPage.value = 1;
-  if (dataSended.categories && dataSended.categories.length == 1 && dataSended.categories[0] == category.value.id) {
-
+  if (
+    dataSended.categories &&
+    dataSended.categories.length == 1 &&
+    dataSended.categories[0] == category.value.id
+  ) {
     await router.push({ query });
   } else {
-    query.category_ids = dataSended.categories.join(',')
-    await router.push({ path: '/products', query: query })
+    query.category_ids = dataSended.categories.join(",");
+    await router.push({ path: "/products", query: query });
   }
 }
 
-watch(sortBy, () => { applyFilters(); });
+watch(sortBy, () => {
+  applyFilters();
+});
 
 watch(currentPage, async (newPage) => {
   const query = { ...route.query };
@@ -262,14 +304,16 @@ watch(
     filters.value.search = newQuery.search || "";
     filters.value.inStock = newQuery.in_stock === "1";
     filters.value.category = lastSlug.value;
-    filters.value.weights = newQuery.weight ? newQuery.weight.split(",").map(Number) : [];
+    filters.value.weights = newQuery.weight
+      ? newQuery.weight.split(",").map(Number)
+      : [];
     filters.value.priceRange = [
       newQuery.min_price ? Number(newQuery.min_price) : 0,
       newQuery.max_price ? Number(newQuery.max_price) : 2000000,
     ];
     sortBy.value = newQuery.sort_by || "newest";
     currentPage.value = Number(newQuery.page) || 1;
-  }
+  },
 );
 </script>
 
@@ -284,7 +328,7 @@ watch(
 .category-description :deep(h1),
 .category-description :deep(h2),
 .category-description :deep(h3) {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--jb-text, #1f2937);
   margin: 1.5rem 0 0.75rem;
   padding-right: 12px;
@@ -322,7 +366,7 @@ watch(
 
 .category-description :deep(th) {
   padding: 14px 18px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.85rem;
   color: var(--jb-text, #1f2937);
   text-align: right;

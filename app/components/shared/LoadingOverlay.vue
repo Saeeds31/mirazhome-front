@@ -8,7 +8,11 @@
       leave-from-class="opacity-100"
       leave-to-class="opacity-0"
     >
-      <div v-if="show" class="loading-overlay" :class="{ 'full-screen': fullScreen }">
+      <div
+        v-if="show"
+        class="loading-overlay"
+        :class="{ 'full-screen': fullScreen }"
+      >
         <div class="loading-content">
           <SharedLoadingSpinner :size="size" :color="color" />
           <p v-if="message" class="loading-message">{{ message }}</p>
@@ -22,25 +26,25 @@
 const props = defineProps({
   show: {
     type: Boolean,
-    default: false
+    default: false,
   },
   message: {
     type: String,
-    default: ''
+    default: "",
   },
   fullScreen: {
     type: Boolean,
-    default: true
+    default: true,
   },
   size: {
     type: String,
-    default: 'lg'
+    default: "lg",
   },
   color: {
     type: String,
-    default: '#4F46E5'
-  }
-})
+    default: "#4F46E5",
+  },
+});
 </script>
 
 <style scoped>
@@ -50,7 +54,7 @@ const props = defineProps({
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(58, 58, 56, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,15 +72,16 @@ const props = defineProps({
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  padding: 32px;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e8e2d4;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(58, 58, 56, 0.16);
 }
 
 .loading-message {
   font-size: 16px;
-  color: #374151;
+  color: #3a3a38;
   margin: 0;
   text-align: center;
   font-weight: 500;

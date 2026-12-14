@@ -6,9 +6,18 @@
       <div class="jb-step" :class="{ 'is-active': currentStep >= 1 }">
         <div class="jb-step-icon-wrap">
           <div class="jb-step-icon">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              />
             </svg>
           </div>
         </div>
@@ -24,11 +33,24 @@
       <div class="jb-step" :class="{ 'is-active': currentStep >= 2 }">
         <div class="jb-step-icon-wrap">
           <div class="jb-step-icon">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
             </svg>
           </div>
         </div>
@@ -44,9 +66,18 @@
       <div class="jb-step" :class="{ 'is-active': currentStep >= 3 }">
         <div class="jb-step-icon-wrap">
           <div class="jb-step-icon">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+              />
             </svg>
           </div>
         </div>
@@ -68,7 +99,7 @@ defineProps({
 
 <style scoped>
 /* =========================================================
-   مراحل خرید - تم پودری
+   مراحل خرید - پالت مینیمال میراز هوم
    ========================================================= */
 
 .jb-steps-wrapper {
@@ -77,12 +108,14 @@ defineProps({
   align-items: center;
   margin-bottom: 32px;
   padding: 20px 16px;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--accent-fade);
+
+  /* background: color-mix(in srgb, var(--jb-bg) 92%, transparent); */
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 22px;
-  box-shadow: 0 6px 18px rgba(214, 51, 132, 0.08);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-steps-row {
@@ -119,34 +152,35 @@ defineProps({
   justify-content: center;
   width: 46px;
   height: 46px;
-  border-radius: 16px;
-  background: #fff;
+  border-radius: 8px;
+  background: #ffffff;
   color: var(--jb-text-muted);
-  border: 2px solid var(--jb-pink-200);
+  border: 1.5px solid var(--jb-border);
   transition: all 0.35s ease;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.08);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-step:hover .jb-step-icon {
   transform: translateY(-2px);
-  border-color: var(--jb-pink-400);
+  border-color: var(--brand-navy);
 }
 
 /* استپ فعال */
 .jb-step.is-active .jb-step-icon {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: linear-gradient(135deg, var(--brand-navy), var(--jb-pink-500));
+  color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.45);
+  box-shadow: 0 6px 18px rgba(6, 1, 41, 0.28);
   animation: jbStepPulse 2.5s ease-in-out infinite;
 }
 
 @keyframes jbStepPulse {
-  0%, 100% {
-    box-shadow: 0 8px 22px rgba(214, 51, 132, 0.45);
+  0%,
+  100% {
+    box-shadow: 0 6px 18px rgba(6, 1, 41, 0.24);
   }
   50% {
-    box-shadow: 0 10px 28px rgba(214, 51, 132, 0.65);
+    box-shadow: 0 8px 24px rgba(6, 1, 41, 0.38);
   }
 }
 
@@ -161,8 +195,8 @@ defineProps({
 }
 
 .jb-step.is-active .jb-step-label {
-  color: var(--jb-fuchsia);
-  font-weight: 900;
+  color: var(--brand-navy);
+  font-weight: 600;
   font-size: 0.78rem;
 }
 
@@ -173,8 +207,8 @@ defineProps({
   min-width: 30px;
   max-width: 100px;
   height: 3px;
-  background: linear-gradient(90deg, var(--jb-pink-100), var(--jb-pink-200));
-  border-radius: 999px;
+  background: linear-gradient(90deg, var(--jb-border-subtle), var(--jb-border));
+  border-radius: 2px;
   margin: 0 4px;
   transition: all 0.4s ease;
   align-self: flex-start;
@@ -190,21 +224,21 @@ defineProps({
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--jb-pink-200);
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(214, 51, 132, 0.2);
+  background: var(--jb-border);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(6, 1, 41, 0.1);
   transition: all 0.35s ease;
 }
 
 /* خط پرشده */
 .jb-step-line.is-filled {
-  background: linear-gradient(90deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.35);
+  background: linear-gradient(90deg, var(--brand-navy), var(--jb-pink-500));
+  box-shadow: 0 2px 7px rgba(6, 1, 41, 0.2);
 }
 
 .jb-step-line.is-filled .jb-step-line-dot {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+  background: linear-gradient(135deg, var(--brand-navy), var(--jb-pink-500));
+  box-shadow: 0 0 0 4px rgba(6, 1, 41, 0.1);
 }
 
 /* =========================================================
@@ -228,7 +262,7 @@ defineProps({
   .jb-step-icon {
     width: 40px;
     height: 40px;
-    border-radius: 13px;
+    border-radius: 6px;
   }
 
   .jb-step-icon svg {

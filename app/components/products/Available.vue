@@ -30,23 +30,24 @@ const emit = defineEmits(["update:onlyAvailable"]);
 const localOnlyAvailable = ref(props.onlyAvailable);
 
 watch(localOnlyAvailable, (val) => emit("update:onlyAvailable", val));
-watch(() => props.onlyAvailable, (val) => (localOnlyAvailable.value = val));
+watch(
+  () => props.onlyAvailable,
+  (val) => (localOnlyAvailable.value = val),
+);
 </script>
 
 <style scoped>
+/* =========================================================
+   کامپوننت فیلتر حالت نمایش (فقط کالاهای موجود) - پالت میراز هوم
+   ========================================================= */
+
 .jb-filter-box {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 18px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
   overflow: hidden;
   padding: 14px 16px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.06);
-}
-
-.jb-filter-box:hover {
-  border-color: var(--jb-pink-300);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.12);
+  transition: all 0.25s ease;
 }
 
 .jb-available-header {
@@ -63,14 +64,14 @@ watch(() => props.onlyAvailable, (val) => (localOnlyAvailable.value = val));
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.1);
 }
 
 .jb-available-title {
   font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-available-row {
@@ -83,7 +84,7 @@ watch(() => props.onlyAvailable, (val) => (localOnlyAvailable.value = val));
 
 .jb-available-label {
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--jb-text-soft);
 }
 
@@ -106,10 +107,10 @@ watch(() => props.onlyAvailable, (val) => (localOnlyAvailable.value = val));
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background: #e9dbe1;
+  background: var(--jb-bg);
   border-radius: 999px;
   transition: all 0.3s ease;
-  border: 2px solid var(--jb-pink-200);
+  border: 1.5px solid var(--jb-border-subtle);
 }
 
 .jb-slider-dot {
@@ -120,19 +121,19 @@ watch(() => props.onlyAvailable, (val) => (localOnlyAvailable.value = val));
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: var(--accent-fade, #ffffff);
+  box-shadow: 0 2px 6px rgba(6, 1, 41, 0.12);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .jb-switch input:checked + .jb-slider {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  border-color: transparent;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  box-shadow: 0 3px 10px rgba(6, 1, 41, 0.22);
 }
 
 .jb-switch input:checked + .jb-slider .jb-slider-dot {
   right: calc(100% - 22px);
-  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.4);
+  box-shadow: 0 2px 8px rgba(6, 1, 41, 0.18);
 }
 </style>

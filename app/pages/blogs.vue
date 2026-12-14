@@ -1,6 +1,6 @@
 <template>
   <main class="jb-blogs-page">
-    <div class="container mx-auto px-4 md:px-8 lg:px-12 xl:px-28">
+    <div class="container mx-auto">
       <!-- ===== Skeleton لودینگ ===== -->
       <div v-if="pending" class="jb-blogs-skeleton">
         <!-- Featured skeleton -->
@@ -22,9 +22,18 @@
       <!-- ===== خطا ===== -->
       <div v-else-if="error" class="jb-blogs-error">
         <div class="jb-error-icon">
-          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          <svg
+            class="w-12 h-12"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
           </svg>
         </div>
         <h3 class="jb-error-title">خطایی در بارگذاری مقالات رخ داد</h3>
@@ -32,9 +41,18 @@
           لطفاً اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید
         </p>
         <button @click="refresh" class="jb-btn-linear">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            />
           </svg>
           دوباره تلاش کن
         </button>
@@ -48,9 +66,18 @@
         <div class="jb-blogs-header">
           <div class="jb-blogs-header-title">
             <span class="jb-blogs-header-icon">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                />
               </svg>
             </span>
             <h1 class="jb-blogs-title">
@@ -68,21 +95,38 @@
 
         <!-- ===== گرید مقالات ===== -->
         <div v-if="gridBlogs.length > 0" class="jb-blogs-grid" id="blogsList">
-          <HomeArticlesBigCard v-for="blog in gridBlogs" :key="blog.id" :card="blog" />
+          <HomeArticlesBigCard
+            v-for="blog in gridBlogs"
+            :key="blog.id"
+            :card="blog"
+          />
         </div>
 
         <!-- ===== Pagination ===== -->
-        <ProductsPagination v-if="pagination" :model-value="currentPage" :total-pages="totalPages" class="mt-10"
-          @update:model-value="goToPage" />
-
+        <ProductsPagination
+          v-if="pagination"
+          :model-value="currentPage"
+          :total-pages="totalPages"
+          class="mt-10"
+          @update:model-value="goToPage"
+        />
       </div>
 
       <!-- ===== خالی ===== -->
       <div v-else class="jb-blogs-empty">
         <div class="jb-empty-icon">
-          <svg class="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          <svg
+            class="w-14 h-14"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
           </svg>
         </div>
         <h3 class="jb-empty-title">مقاله‌ای یافت نشد</h3>
@@ -120,7 +164,7 @@ const { pending, error, refresh } = await useAsyncData(
   },
   {
     watch: [currentPage],
-  }
+  },
 );
 
 const blogs = computed(() => blogStore.blogs || []);
@@ -131,7 +175,9 @@ const totalPages = computed(() => pagination.value?.last_page || 1);
 // 🔹 تغییر صفحه با به‌روزرسانی URL (نه فقط تغییر ref)
 const goToPage = (page) => {
   if (page < 1 || page > totalPages.value) return;
-  router.push({ query: { ...route.query, page: page === 1 ? undefined : page } });
+  router.push({
+    query: { ...route.query, page: page === 1 ? undefined : page },
+  });
 };
 
 // 🔹 اسکرول به لیست بعد از تغییر صفحه
@@ -144,7 +190,7 @@ watch(currentPage, () => {
 });
 
 // ============ SEO ============
-const siteUrl = "https://sismonijavid.ir";
+const siteUrl = "https://mirazhome.ir";
 const currentPageUrl = computed(() => {
   const base = `${siteUrl}/blogs`;
   return currentPage.value > 1 ? `${base}?page=${currentPage.value}` : base;
@@ -161,8 +207,9 @@ useSeoMeta({
     currentPage.value > 1
       ? `مقالات سیسمونی جاوید - صفحه ${currentPage.value}`
       : "مقالات سیسمونی جاوید",
-  ogDescription: "راهنماها و نکات کاربردی برای والدین در زمینه سیسمونی و لوازم نوزاد.",
-  ogImage: "https://sismonijavid.ir/_nuxt/logo.BGpC-RES.png",
+  ogDescription:
+    "راهنماها و نکات کاربردی برای والدین در زمینه سیسمونی و لوازم نوزاد.",
+  ogImage: "https://mirazhome.ir/_nuxt/logo.BGpC-RES.png",
   ogUrl: () => currentPageUrl.value,
   ogType: "website",
   twitterCard: "summary_large_image",
@@ -188,7 +235,10 @@ useHead({
           "@type": "ItemList",
           itemListElement: blogs.value.map((blog, index) => ({
             "@type": "ListItem",
-            position: (currentPage.value - 1) * (pagination.value?.per_page || 12) + index + 1,
+            position:
+              (currentPage.value - 1) * (pagination.value?.per_page || 12) +
+              index +
+              1,
             url: `${siteUrl}/blog/${blog.slug || blog.id}`,
           })),
         });
@@ -200,12 +250,12 @@ useHead({
 
 <style scoped>
 /* =========================================================
-   صفحه مقالات - تم پودری
+   صفحه مقالات - پالت میراز هوم
    ========================================================= */
 
 .jb-blogs-page {
   padding-bottom: 80px;
-  background: linear-gradient(135deg, #fff8fb 0%, #fff0f5 50%, #ffeaf2 100%);
+  background: var(--jb-bg);
   background-attachment: fixed;
   min-height: 100vh;
   padding-top: 20px;
@@ -235,26 +285,23 @@ useHead({
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.35);
-  border: 3px solid #fff;
+  border-radius: 9px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  box-shadow: var(--jb-shadow-md);
+  border: 2px solid var(--accent-fade, #ffffff);
   flex-shrink: 0;
 }
 
 .jb-blogs-title {
   font-size: 1.5rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
   letter-spacing: -0.5px;
 }
 
 .jb-blogs-title-strong {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--brand-navy);
 }
 
 .jb-blogs-desc {
@@ -263,34 +310,6 @@ useHead({
   font-weight: 600;
   line-height: 1.9;
   padding-right: 54px;
-}
-
-/* خط بریده‌بریده */
-.jb-divider {
-  height: 0;
-  border-top: 2px dashed var(--jb-pink-200);
-  margin: 24px 0;
-  position: relative;
-}
-
-.jb-divider::before,
-.jb-divider::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 3px #fff;
-}
-
-.jb-divider::before {
-  right: -4px;
-}
-
-.jb-divider::after {
-  left: -4px;
 }
 
 /* =========================================================
@@ -307,13 +326,13 @@ useHead({
   top: -10px;
   right: 20px;
   padding: 6px 16px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
   font-size: 0.72rem;
-  font-weight: 900;
-  border-radius: 999px;
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.4);
-  border: 2px solid #fff;
+  font-weight: 600;
+  border-radius: 7px;
+  box-shadow: var(--jb-shadow-md);
+  border: 2px solid var(--accent-fade, #ffffff);
   z-index: 10;
 }
 
@@ -350,24 +369,24 @@ useHead({
 
 .jb-skeleton-featured {
   height: 340px;
-  border-radius: 28px;
-  background: linear-gradient(90deg, #f5e6ee 0%, #ffeaf2 50%, #f5e6ee 100%);
+  border-radius: 12px;
+  background: var(--jb-border-subtle);
   background-size: 200% 100%;
   animation: jbShimmer 1.6s ease-in-out infinite;
   margin-bottom: 32px;
-  border: 2px solid var(--jb-pink-200);
+  border: 2px solid var(--jb-border);
 }
 
 .jb-skeleton-card {
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 24px;
+  background: var(--accent-fade, #ffffff);
+  border: 2px solid var(--jb-border);
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .jb-skeleton-img {
   height: 200px;
-  background: linear-gradient(90deg, #f5e6ee 0%, #ffeaf2 50%, #f5e6ee 100%);
+  background: var(--jb-border-subtle);
   background-size: 200% 100%;
   animation: jbShimmer 1.6s ease-in-out infinite;
 }
@@ -381,8 +400,8 @@ useHead({
 
 .jb-skeleton-line {
   height: 14px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #f5e6ee 0%, #ffeaf2 50%, #f5e6ee 100%);
+  border-radius: 4px;
+  background: var(--jb-border-subtle);
   background-size: 200% 100%;
   animation: jbShimmer 1.6s ease-in-out infinite;
 }
@@ -402,11 +421,15 @@ useHead({
 
 @keyframes jbShimmer {
   0% {
-    background-position: -200% 0;
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
   }
 
   100% {
-    background-position: 200% 0;
+    opacity: 1;
   }
 }
 
@@ -432,22 +455,21 @@ useHead({
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffe0e8, #ffc2d6);
-  border: 3px dashed #ff9db8;
-  color: #c9184a;
+  border-radius: 12px;
+  background: var(--jb-border-subtle);
+  border: 2px solid var(--brand-navy);
+  color: var(--brand-navy);
   margin-bottom: 8px;
   animation: jbEmptyFloat 3s ease-in-out infinite;
 }
 
 .jb-empty-icon {
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border-color: var(--jb-pink-300);
-  color: var(--jb-pink-400);
+  background: var(--jb-bg);
+  border-color: var(--jb-border);
+  color: var(--brand-navy);
 }
 
 @keyframes jbEmptyFloat {
-
   0%,
   100% {
     transform: translateY(0);
@@ -461,12 +483,12 @@ useHead({
 .jb-error-title,
 .jb-empty-title {
   font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-error-title {
-  color: #c9184a;
+  color: var(--brand-navy);
 }
 
 .jb-error-desc,
@@ -476,6 +498,32 @@ useHead({
   font-weight: 600;
   line-height: 1.9;
   max-width: 400px;
+}
+
+.jb-btn-linear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--brand-navy);
+  border-radius: 8px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  box-shadow: var(--jb-shadow-sm);
+}
+
+.jb-btn-linear:hover {
+  background: var(--jb-pink-500);
+  border-color: var(--jb-pink-500);
+  transform: translateY(-1px);
+  box-shadow: var(--jb-shadow-md);
 }
 
 /* =========================================================
@@ -498,7 +546,7 @@ useHead({
 
   .jb-skeleton-featured {
     height: 240px;
-    border-radius: 22px;
+    border-radius: 9px;
   }
 
   .jb-skeleton-img {

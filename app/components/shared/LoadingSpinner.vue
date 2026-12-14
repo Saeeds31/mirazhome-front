@@ -26,7 +26,7 @@ const sizeClass = computed(() => `size-${props.size}`);
 
 <style scoped>
 /* =========================================================
-   لودر - سه حباب پودری با هاله‌ی گرادیانی
+   لودر - سه حباب با هاله‌ی نرم
    ========================================================= */
 
 .jb-loader {
@@ -45,8 +45,8 @@ const sizeClass = computed(() => `size-${props.size}`);
   border-radius: 999px;
   background: radial-gradient(
     circle,
-    rgba(255, 122, 160, 0.25) 0%,
-    rgba(255, 122, 160, 0.08) 50%,
+    rgba(6, 1, 41, 0.16) 0%,
+    rgba(6, 1, 41, 0.06) 50%,
     transparent 80%
   );
   animation: jbGlowPulse 1.6s ease-in-out infinite;
@@ -54,7 +54,8 @@ const sizeClass = computed(() => `size-${props.size}`);
 }
 
 @keyframes jbGlowPulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.6;
     transform: scale(0.95);
   }
@@ -70,19 +71,26 @@ const sizeClass = computed(() => `size-${props.size}`);
   z-index: 1;
   display: block;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-400), var(--jb-fuchsia));
+  background: var(--brand-navy, #060129);
   box-shadow:
-    0 4px 12px rgba(214, 51, 132, 0.4),
-    inset 0 -2px 4px rgba(110, 15, 46, 0.25),
-    inset 0 2px 3px rgba(255, 255, 255, 0.5);
+    0 4px 12px var(--jb-shadow-sm),
+    inset 0 -2px 4px rgba(6, 1, 41, 0.24),
+    inset 0 2px 3px rgba(255, 255, 255, 0.65);
   animation: jbBounce 1.1s ease-in-out infinite both;
 }
 
-.jb-loader-dot:nth-child(2) { animation-delay: -0.2s; }
-.jb-loader-dot:nth-child(3) { animation-delay: -0.4s; }
+.jb-loader-dot:nth-child(2) {
+  animation-delay: -0.2s;
+}
+
+.jb-loader-dot:nth-child(3) {
+  animation-delay: -0.4s;
+}
 
 @keyframes jbBounce {
-  0%, 80%, 100% {
+  0%,
+  80%,
+  100% {
     transform: translateY(0) scale(1);
     opacity: 0.7;
   }
@@ -101,6 +109,7 @@ const sizeClass = computed(() => `size-${props.size}`);
   gap: 4px;
   padding: 4px 6px;
 }
+
 .size-xs .jb-loader-dot {
   width: 6px;
   height: 6px;
@@ -111,6 +120,7 @@ const sizeClass = computed(() => `size-${props.size}`);
   gap: 5px;
   padding: 5px 8px;
 }
+
 .size-sm .jb-loader-dot {
   width: 8px;
   height: 8px;
@@ -121,6 +131,7 @@ const sizeClass = computed(() => `size-${props.size}`);
   gap: 6px;
   padding: 6px 10px;
 }
+
 .size-md .jb-loader-dot {
   width: 11px;
   height: 11px;
@@ -131,6 +142,7 @@ const sizeClass = computed(() => `size-${props.size}`);
   gap: 8px;
   padding: 8px 14px;
 }
+
 .size-lg .jb-loader-dot {
   width: 15px;
   height: 15px;
@@ -141,6 +153,7 @@ const sizeClass = computed(() => `size-${props.size}`);
   gap: 10px;
   padding: 10px 18px;
 }
+
 .size-xl .jb-loader-dot {
   width: 20px;
   height: 20px;

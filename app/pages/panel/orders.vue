@@ -4,9 +4,18 @@
     <div class="jb-orders-header">
       <h3 class="jb-orders-header-title">
         <span class="jb-orders-header-icon">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-              d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.2"
+              d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+            />
           </svg>
         </span>
         سفارش‌ها
@@ -24,9 +33,18 @@
     <!-- ===== خالی ===== -->
     <div v-else-if="orders.length === 0" class="jb-state-block jb-state-empty">
       <div class="jb-state-icon">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        <svg
+          class="w-10 h-10"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+          />
         </svg>
       </div>
       <span>هیچ سفارشی یافت نشد</span>
@@ -34,21 +52,35 @@
 
     <!-- ===== لیست سفارشات ===== -->
     <div v-else class="jb-orders-list">
-      <div v-for="order in orders" :key="order.id" class="jb-order-card"
-        :class="`status-${getStatusClass(order.status)}`">
+      <div
+        v-for="order in orders"
+        :key="order.id"
+        class="jb-order-card"
+        :class="`status-${getStatusClass(order.status)}`"
+      >
         <div class="jb-order-card-inner">
           <!-- ===== بالای کارت: وضعیت + مشاهده ===== -->
           <div class="jb-order-top">
             <div class="jb-order-status">
-              <span class="jb-order-status-icon" :class="`status-icon-${getStatusClass(order.status)}`">
+              <span
+                class="jb-order-status-icon"
+                :class="`status-icon-${getStatusClass(order.status)}`"
+              >
                 <component :is="getStatusIcon(order.status)" class="w-4 h-4" />
               </span>
-              <span class="jb-order-status-text" :class="`status-text-${getStatusClass(order.status)}`">
+              <span
+                class="jb-order-status-text"
+                :class="`status-text-${getStatusClass(order.status)}`"
+              >
                 {{ getStatusText(order.status) }}
               </span>
             </div>
 
-            <NuxtLink :to="`order/${order.id}`" class="jb-order-view-btn" aria-label="مشاهده جزئیات">
+            <NuxtLink
+              :to="`order/${order.id}`"
+              class="jb-order-view-btn"
+              aria-label="مشاهده جزئیات"
+            >
               <ChevronLeft class="w-4 h-4" />
             </NuxtLink>
           </div>
@@ -56,9 +88,18 @@
           <!-- ===== اطلاعات سفارش ===== -->
           <div class="jb-order-meta">
             <span class="jb-order-meta-item">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
               </svg>
               {{ order.date }}
             </span>
@@ -66,9 +107,18 @@
             <span class="jb-order-meta-dot"></span>
 
             <span class="jb-order-meta-item">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"
+                />
               </svg>
               کد سفارش:
               <strong class="jb-order-meta-strong">#{{ order.id }}</strong>
@@ -77,9 +127,18 @@
             <span class="jb-order-meta-dot"></span>
 
             <span class="jb-order-meta-item">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
               مبلغ:
               <strong class="jb-order-meta-strong">
@@ -92,8 +151,11 @@
           <!-- ===== محصول ===== -->
           <div v-if="order.items.length" class="jb-order-product">
             <div class="jb-order-product-img-wrap">
-              <img :src="$getImageUrl(order.items[0].product.main_image)" :alt="order.items[0].product.title"
-                class="jb-order-product-img" />
+              <img
+                :src="$getImageUrl(order.items[0].product.main_image)"
+                :alt="order.items[0].product.title"
+                class="jb-order-product-img"
+              />
             </div>
             <div class="jb-order-product-info">
               <span class="jb-order-product-title">
@@ -119,12 +181,7 @@ definePageMeta({
   middleware: "auth",
 });
 
-import {
-  CheckCircle,
-  Clock,
-  AlertCircle,
-  ChevronLeft,
-} from "lucide-vue-next";
+import { CheckCircle, Clock, AlertCircle, ChevronLeft } from "lucide-vue-next";
 
 const { getOrders } = useApi();
 
@@ -141,7 +198,7 @@ const { data: ordersData } = await useAsyncData(
   {
     lazy: true,
     server: false,
-  }
+  },
 );
 
 const orders = computed(() => ordersData.value?.orders || []);
@@ -204,456 +261,352 @@ function getStatusClass(status) {
   }
 }
 useSeoMeta({
-  title: () => 'سفارشات پنل کاربری | سیسمونی جاوید',
-  description: 'لیست سفارشات کاربر در پنل اختصاصی',
-  robots: 'noindex, nofollow',
-})
+  title: () => "سفارش‌ها | پنل کاربری میراز هوم",
+  description: "لیست سفارشات کاربر در پنل اختصاصی",
+  robots: "noindex, nofollow",
+});
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://sismonijavid.ir/panel/orders' }],
+  link: [{ rel: "canonical", href: "https://mirazhome.ir/panel/orders" }],
   // 🔹 جلوگیری از ایندکس شدن با متا تگ اضافی برای اطمینان بیشتر
   meta: [
-    { name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet' },
+    { name: "robots", content: "noindex, nofollow, noarchive, nosnippet" },
   ],
-})
+});
 </script>
 
 <style scoped>
-/* =========================================================
-   صفحه لیست سفارشات - تم پودری
-   ========================================================= */
-
+/* پنل سفارش‌ها — پالت میراز هوم */
 .jb-orders-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 24px;
+  --orders-surface: var(--accent-fade, #ffffff);
+  --orders-soft: var(--jb-bg, #f4f6f0);
+  --orders-ink: var(--brand-navy, #060129);
+  --orders-line: var(--jb-border-subtle, #dcdcde);
+  min-width: 0;
   padding: 24px;
-  box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1);
-}
-
-/* ===== هدر ===== */
-.jb-orders-header {
-  margin-bottom: 4px;
+  border: 1px solid var(--jb-pink-200);
+  border-radius: 12px;
+  background: var(--orders-surface);
+  color: var(--jb-text, #060129);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-orders-header-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  gap: 10px;
+  margin: 0;
+  color: var(--orders-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.jb-orders-header-icon,
+.jb-state-icon,
+.jb-order-status-icon,
+.jb-order-view-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 8px;
 }
 
 .jb-orders-header-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  inline-size: 36px;
+  block-size: 36px;
+  background: var(--orders-ink);
+  color: var(--text-primery, #ffffff);
 }
 
-/* خط بریده‌بریده */
 .jb-divider {
-  height: 0;
-  border-top: 2px dashed var(--jb-pink-200);
-  margin: 16px 0 24px;
-  position: relative;
+  margin-block: 16px 20px;
 }
 
-.jb-divider::before,
-.jb-divider::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--jb-pink-400);
-  box-shadow: 0 0 0 3px #fff;
-}
-
-.jb-divider::before {
-  right: -4px;
-}
-
-.jb-divider::after {
-  left: -4px;
-}
-
-/* ===== حالت‌ها ===== */
+/* حالت بارگذاری و لیست خالی */
 .jb-state-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-  text-align: center;
+  display: grid;
+  place-content: center;
+  justify-items: center;
   gap: 12px;
-  color: var(--jb-text-muted);
-  font-size: 0.88rem;
+  min-block-size: 176px;
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--jb-text-soft, #474751);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
+.jb-state-empty {
+  border: 1px solid var(--orders-line);
+  border-radius: 10px;
+  background: var(--orders-soft);
+}
+
 .jb-state-icon {
-  width: 84px;
-  height: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  border: 3px dashed var(--jb-pink-300);
-  color: var(--jb-pink-400);
-  margin-bottom: 4px;
-  animation: jbEmptyFloat 3s ease-in-out infinite;
+  inline-size: 68px;
+  block-size: 68px;
+  border: 1px solid var(--orders-line);
+  background: var(--orders-surface);
+  color: var(--orders-ink);
 }
 
-@keyframes jbEmptyFloat {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-/* =========================================================
-   لیست سفارشات
-   ========================================================= */
+/* کارت و وضعیت سفارش */
 .jb-orders-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 14px;
 }
 
-/* ===== کارت سفارش ===== */
 .jb-order-card {
+  --order-marker: var(--jb-pink-300, #8e8e95);
+  --order-status-bg: var(--orders-soft);
+  --order-status-icon: var(--orders-ink);
+  --order-status-text: var(--jb-text-soft, #474751);
   position: relative;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 20px;
-  padding: 18px;
-  transition: all 0.3s ease;
-  overflow: hidden;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--orders-line);
+  border-radius: 10px;
+  background: var(--orders-surface);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-/* خط رنگی کنار کارت بر اساس وضعیت */
 .jb-order-card::before {
   content: "";
   position: absolute;
-  top: 12px;
-  bottom: 12px;
-  right: 0;
-  width: 4px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  transition: all 0.3s ease;
+  inset-block: 12px;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: 4px;
+  background: var(--order-marker);
+  pointer-events: none;
 }
 
-.jb-order-card.status-cancelled::before {
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+.jb-order-card.status-pending {
+  --order-marker: var(--jb-accent, #474751);
+  --order-status-bg: var(--jb-pink-100, #dcdcde);
+  --order-status-text: var(--orders-ink);
 }
 
-.jb-order-card.status-pending::before {
-  background: linear-gradient(135deg, #ffb84d, #ffa31a);
+.jb-order-card.status-success {
+  --order-marker: var(--orders-ink);
+  --order-status-bg: var(--orders-ink);
+  --order-status-icon: var(--text-primery, #ffffff);
+  --order-status-text: var(--orders-ink);
 }
 
-.jb-order-card.status-success::before {
-  background: linear-gradient(135deg, #4ade80, #16a34a);
+.jb-order-card.status-cancelled {
+  --order-marker: var(--red, #b3261e);
+  --order-status-bg: rgba(179, 38, 30, 0.08);
+  --order-status-icon: var(--red, #b3261e);
+  --order-status-text: var(--red, #b3261e);
 }
 
-.jb-order-card.status-muted::before {
-  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
-}
-
-.jb-order-card:hover {
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 12px 28px rgba(214, 51, 132, 0.16);
-  transform: translateY(-3px);
-}
-
-.jb-order-card.status-cancelled:hover {
-  border-color: rgba(201, 24, 74, 0.5);
-  box-shadow: 0 12px 28px rgba(201, 24, 74, 0.16);
-}
-
-.jb-order-card.status-pending:hover {
-  border-color: rgba(255, 163, 26, 0.5);
-  box-shadow: 0 12px 28px rgba(255, 163, 26, 0.16);
-}
-
-.jb-order-card.status-success:hover {
-  border-color: rgba(34, 197, 94, 0.5);
-  box-shadow: 0 12px 28px rgba(34, 197, 94, 0.16);
+.jb-order-card:focus-within {
+  border-color: var(--jb-pink-300, #8e8e95);
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-order-card-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* ===== بالای کارت ===== */
-.jb-order-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
-.jb-order-status {
-  display: inline-flex;
+.jb-order-top,
+.jb-order-status,
+.jb-order-product {
+  display: flex;
   align-items: center;
   gap: 10px;
 }
 
+.jb-order-top {
+  justify-content: space-between;
+}
+
+.jb-order-status {
+  min-width: 0;
+}
+
 .jb-order-status-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 2px solid #fff;
-  flex-shrink: 0;
-}
-
-.status-icon-cancelled {
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(201, 24, 74, 0.35);
-}
-
-.status-icon-pending {
-  background: linear-gradient(135deg, #ffb84d, #ffa31a);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(255, 163, 26, 0.35);
-}
-
-.status-icon-success {
-  background: linear-gradient(135deg, #4ade80, #16a34a);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
-}
-
-.status-icon-muted {
-  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
-  color: #fff;
+  inline-size: 32px;
+  block-size: 32px;
+  background: var(--order-status-bg);
+  color: var(--order-status-icon);
 }
 
 .jb-order-status-text {
-  font-size: 0.85rem;
-  font-weight: 900;
+  color: var(--order-status-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
-.status-text-cancelled {
-  color: #c9184a;
-}
-
-.status-text-pending {
-  color: #b45309;
-}
-
-.status-text-success {
-  color: #16a34a;
-}
-
-.status-text-muted {
-  color: var(--jb-text-muted);
-}
-
-/* دکمه مشاهده */
 .jb-order-view-btn {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background: var(--jb-pink-50);
-  border: 1.5px solid var(--jb-pink-200);
-  color: var(--jb-fuchsia);
-  transition: all 0.25s ease;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--jb-border, #b4b4b9);
+  background: var(--orders-surface);
+  color: var(--orders-ink);
   text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.jb-order-view-btn:hover {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  border-color: transparent;
-  transform: translateX(-3px);
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
+.jb-order-view-btn:focus-visible {
+  outline: 2px solid var(--orders-ink);
+  outline-offset: 2px;
 }
 
-/* ===== اطلاعات سفارش ===== */
+@media (hover: hover) {
+  .jb-order-card:hover {
+    border-color: var(--jb-pink-300, #8e8e95);
+    box-shadow: var(--jb-shadow-sm);
+  }
+
+  .jb-order-view-btn:hover {
+    border-color: var(--orders-ink);
+    background: var(--brand-sage, #dcdcde);
+    color: var(--orders-ink);
+  }
+}
+
+/* اطلاعات و پیش‌نمایش محصول */
 .jb-order-meta {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 8px 18px;
   padding: 10px 12px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border-radius: 12px;
-  border: 1.5px dashed var(--jb-pink-200);
-  font-size: 0.78rem;
+  border: 1px solid var(--orders-line);
+  border-radius: 8px;
+  background: var(--orders-soft);
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 
 .jb-order-meta-item {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
-  color: var(--jb-text-soft);
-  font-weight: 700;
+  gap: 2px 5px;
+  min-width: 0;
+  color: var(--jb-text-soft, #474751);
+  overflow-wrap: anywhere;
 }
 
 .jb-order-meta-item svg {
-  color: var(--jb-fuchsia);
-  flex-shrink: 0;
+  flex: none;
+  color: var(--orders-ink);
 }
 
 .jb-order-meta-strong {
-  color: var(--jb-text);
-  font-weight: 900;
+  min-width: 0;
+  color: var(--orders-ink);
+  font-weight: 600;
 }
 
 .jb-order-meta-unit {
-  font-size: 0.68rem;
-  color: var(--jb-text-muted);
+  margin-inline-start: 2px;
+  color: var(--jb-text-muted, #696973);
+  font-size: 0.75rem;
   font-weight: 600;
-  margin-right: 2px;
 }
 
 .jb-order-meta-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--jb-pink-300);
-  box-shadow: 0 0 0 2px rgba(214, 51, 132, 0.12);
-  flex-shrink: 0;
+  display: none;
 }
 
-/* ===== محصول ===== */
 .jb-order-product {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1.5px dashed var(--jb-pink-200);
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--orders-line);
 }
 
 .jb-order-product-img-wrap {
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #fff5f8, #ffe0eb);
-  border: 2px solid var(--jb-pink-200);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
+  flex: none;
+  inline-size: 60px;
+  block-size: 60px;
+  padding: 4px;
   overflow: hidden;
+  border: 1px solid var(--orders-line);
+  border-radius: 8px;
+  background: var(--orders-surface);
 }
 
 .jb-order-product-img {
-  width: 100%;
-  height: 100%;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
-  border-radius: 9px;
 }
 
 .jb-order-product-info {
+  display: grid;
   flex: 1;
-  display: flex;
-  flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
 
 .jb-order-product-title {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--jb-text);
-  line-height: 1.6;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--orders-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.65;
 }
 
 .jb-order-product-more {
-  font-size: 0.72rem;
-  color: var(--jb-fuchsia);
-  font-weight: 800;
-  padding: 3px 10px;
-  background: var(--jb-pink-50);
-  border: 1.5px solid var(--jb-pink-200);
-  border-radius: 999px;
-  width: fit-content;
+  justify-self: start;
+  max-inline-size: 100%;
+  padding: 2px 8px;
+  border: 1px solid var(--orders-line);
+  border-radius: 6px;
+  background: var(--orders-soft);
+  color: var(--jb-text-soft, #474751);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-/* =========================================================
-   ریسپانسیو
-   ========================================================= */
 @media (max-width: 640px) {
   .jb-orders-card {
-    padding: 16px;
-    border-radius: 20px;
+    padding: 14px;
   }
-
   .jb-orders-header-title {
     font-size: 1rem;
   }
-
-  .jb-orders-header-icon {
-    width: 32px;
-    height: 32px;
-  }
-
   .jb-order-card {
-    padding: 14px;
-    border-radius: 16px;
+    padding: 12px;
   }
-
   .jb-order-meta {
-    font-size: 0.72rem;
-    gap: 6px;
-  }
-
-  .jb-order-meta-dot {
-    width: 5px;
-    height: 5px;
+    gap: 6px 12px;
   }
 
   .jb-order-product-img-wrap {
-    width: 56px;
-    height: 56px;
-  }
-
-  .jb-order-product-title {
-    font-size: 0.8rem;
+    inline-size: 52px;
+    block-size: 52px;
   }
 }
 
 @media (max-width: 400px) {
   .jb-order-meta {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    align-items: stretch;
   }
+}
 
-  .jb-order-meta-dot {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .jb-order-card,
+  .jb-order-view-btn {
+    transition: none;
   }
 }
 </style>

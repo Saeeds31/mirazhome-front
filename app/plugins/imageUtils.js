@@ -1,6 +1,6 @@
 // app/plugins/imageUtils.js
 export default defineNuxtPlugin((nuxtApp) => {
-  const baseURL = "https://api.sismonijavid.ir/storage_public/";
+  const baseURL = "https://api.mirazhome.ir/storage_public/";
   const getImageUrl = (path) => {
     if (!path) return "";
 

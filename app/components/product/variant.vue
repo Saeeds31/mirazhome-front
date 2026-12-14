@@ -29,7 +29,7 @@ const selectedSecondaryId = ref(null);
 const quantity = ref(1);
 
 const isDualAttribute = computed(
-  () => !!props.primaryAttribute && !!props.secondaryAttribute
+  () => !!props.primaryAttribute && !!props.secondaryAttribute,
 );
 
 const hasAnyAvailableVariant = (attributeId, valueId) => {
@@ -40,11 +40,11 @@ const hasAnyAvailableVariant = (attributeId, valueId) => {
         (v) =>
           v.is_available === true &&
           v.stock > 0 &&
-          v.values?.some((val) => val.id === valueId)
+          v.values?.some((val) => val.id === valueId),
       );
     }
     return Object.values(map).some(
-      (variant) => variant.is_available === true && variant.stock > 0
+      (variant) => variant.is_available === true && variant.stock > 0,
     );
   }
 
@@ -77,7 +77,7 @@ const primaryOptions = computed(() => {
     }
 
     const variant = props.variants.find(
-      (v) => v.values?.length === 1 && v.values[0].id === value.id
+      (v) => v.values?.length === 1 && v.values[0].id === value.id,
     );
     const available = variant
       ? variant.is_available === true && variant.stock > 0
@@ -122,7 +122,7 @@ const secondaryOptions = computed(() => {
 
   return attribute.values.map((value) => {
     const variant = props.variants.find(
-      (v) => v.values?.length === 1 && v.values[0].id === value.id
+      (v) => v.values?.length === 1 && v.values[0].id === value.id,
     );
     const available = variant
       ? variant.is_available === true && variant.stock > 0
@@ -150,7 +150,7 @@ const resolveVariant = (primaryId, secondaryId) => {
   }
 
   return props.variants.find((variant) =>
-    variant.values?.some((value) => value.id === primaryId)
+    variant.values?.some((value) => value.id === primaryId),
   );
 };
 
@@ -172,7 +172,7 @@ watch(selectedPrimaryId, () => {
   const allowedIds = Object.keys(allowedMap).map(Number);
   if (!allowedIds.includes(selectedSecondaryId.value)) {
     const firstAvailable = secondaryOptions.value.find(
-      (option) => option.isAvailable
+      (option) => option.isAvailable,
     );
     selectedSecondaryId.value = firstAvailable?.id ?? null;
   }
@@ -226,9 +226,18 @@ watch(quantity, (newQuantity) => {
     <transition name="jb-error-slide">
       <div v-if="addToCartMessage" class="jb-variant-error-msg">
         <span class="jb-variant-error-icon">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
           </svg>
         </span>
         <span>{{ addToCartMessage }}</span>
@@ -251,13 +260,13 @@ watch(quantity, (newQuantity) => {
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  background: linear-gradient(135deg, #fff5f8, #ffe0e8);
-  border: 2px solid #ffb8c8;
+  background: color-mix(in srgb, var(--red) 12%, var(--jb-pink-50));
+  border: 2px solid color-mix(in srgb, var(--red) 24%, var(--jb-pink-50));
   border-radius: 14px;
-  color: #c9184a;
+  color: var(--red);
   font-size: 0.85rem;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(201, 24, 74, 0.12);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--red) 12%, transparent);
 }
 
 .jb-variant-error-icon {
@@ -268,9 +277,9 @@ watch(quantity, (newQuantity) => {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: linear-gradient(135deg, #ff4d6d, #c9184a);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(201, 24, 74, 0.35);
+  background: var(--red);
+  color: var(--text-primery);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--red) 35%, transparent);
 }
 
 .jb-error-slide-enter-active,

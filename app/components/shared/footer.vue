@@ -1,46 +1,89 @@
 <!-- components/layout/Footer.vue -->
 <template>
-  <footer class="jb-footer">
-    <!-- حباب‌های تزئینی پس‌زمینه -->
-    <div class="jb-footer-bubble jb-footer-bubble-1"></div>
-    <div class="jb-footer-bubble jb-footer-bubble-2"></div>
-
-    <div class="container mx-auto px-4 md:px-8 lg:px-12 xl:px-28 relative z-10">
+  <footer class="jb-footer max-md:!pb-24">
+    <div class="container mx-auto relative z-10">
       <!-- ============================================================
-           ردیف بالا: لوگو + مزیت‌ها (کارت‌های کوچک)
+           نوار مزیت‌ها — یک ردیف افقی مینیمال با خطوط مویی
       ============================================================ -->
-      <div class="jb-advantages-row">
-        <!-- لوگو -->
-        <NuxtLink to="/" class="jb-footer-logo">
-          <img src="~/assets/images/logoGreen.png" :alt="siteName" />
-        </NuxtLink>
-
-        <!-- مزیت‌ها -->
-        <div class="jb-advantages-grid">
-          <div v-for="item in advantages" :key="item.title" class="jb-advantage-card">
-            <div class="jb-advantage-icon">
-              <img v-if="!item.enamad" :src="item.icon" :alt="item.title" />
-              <a referrerpolicy='origin' v-else target='_blank'
-                href='https://trustseal.enamad.ir/?id=702342&Code=u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV'><img
-                  referrerpolicy='origin'
-                  src='https://trustseal.enamad.ir/logo.aspx?id=702342&Code=u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV' alt=''
-                  style='cursor:pointer' code='u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV'></a>
-
-            </div>
+      <div class="jb-advantages-grid">
+        <div
+          v-for="item in advantages"
+          :key="item.title"
+          class="jb-advantage-card"
+        >
+          <div class="jb-advantage-icon">
+            <img v-if="!item.enamad" :src="item.icon" :alt="item.title" />
+            <a
+              referrerpolicy="origin"
+              v-else
+              target="_blank"
+              href="https://trustseal.enamad.ir/?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X0X"
+            >
+              <img
+                referrerpolicy="origin"
+                src="https://trustseal.enamad.ir/logo.aspx?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X1X"
+                alt="اینماد"
+                style="cursor: pointer"
+                code="GAPGPTMASKTOKENmxjojfp5s4X2X"
+              />
+            </a>
+          </div>
+          <div class="jb-advantage-copy">
             <h4 class="jb-advantage-title">{{ item.title }}</h4>
             <p class="jb-advantage-subtitle">{{ item.subtitle }}</p>
           </div>
         </div>
       </div>
 
-      <!-- خط جداکننده بریده‌بریده -->
+      <!-- خط جداکننده مینیمال پیوسته -->
       <div class="jb-footer-divider"></div>
 
       <!-- ============================================================
-           ردیف میانی: ستون‌های لینک
+           بدنه اصلی: برند + ستون‌های لینک
       ============================================================ -->
       <div class="jb-footer-columns">
-        <!-- ستون ۱: دسترسی سریع -->
+        <!-- ستون ۱: برند + شبکه‌های اجتماعی -->
+        <div class="jb-footer-col jb-footer-col-brand">
+          <NuxtLink to="/" class="jb-footer-logo">
+            <img src="~/assets/images/logo1.jpg" :alt="siteName" />
+          </NuxtLink>
+
+          <h5 class="jb-footer-col-title">
+            <span class="jb-footer-col-dot"></span>
+            ما را دنبال کنید
+          </h5>
+          <div class="jb-footer-socials">
+            <a
+              v-for="item in socialLinks"
+              :key="item.label"
+              :href="item.href"
+              target="_blank"
+              rel="noopener"
+              class="jb-social-card"
+              :title="item.label"
+            >
+              <img :src="item.icon" :alt="item.label" />
+              <span>{{ item.label }}</span>
+            </a>
+            <a
+              referrerpolicy="origin"
+              target="_blank"
+              href="https://trustseal.enamad.ir/?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X3X"
+              class="jb-social-enamad"
+            >
+              <img
+                referrerpolicy="origin"
+                class="jb-social-card"
+                src="https://trustseal.enamad.ir/logo.aspx?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X4X"
+                alt="اینماد میراز هوم"
+                style="cursor: pointer"
+                code="GAPGPTMASKTOKENmxjojfp5s4X5X"
+              />
+            </a>
+          </div>
+        </div>
+
+        <!-- ستون ۲: دسترسی سریع -->
         <div class="jb-footer-col">
           <h5 class="jb-footer-col-title">
             <span class="jb-footer-col-dot"></span>
@@ -56,11 +99,11 @@
           </ul>
         </div>
 
-        <!-- ستون ۲: دسته‌بندی‌ها -->
+        <!-- ستون ۳: دسته‌بندی‌ها -->
         <div class="jb-footer-col">
           <h5 class="jb-footer-col-title">
             <span class="jb-footer-col-dot"></span>
-            دسته‌بندی‌ها
+            دسته‌بندی‌های آشپزخانه
           </h5>
           <ul class="jb-footer-links">
             <li v-for="(item, i) in flatCategories" :key="`c-${i}`">
@@ -72,26 +115,6 @@
           </ul>
         </div>
 
-        <!-- ستون ۳: شبکه‌های اجتماعی -->
-        <div class="jb-footer-col">
-          <h5 class="jb-footer-col-title">
-            <span class="jb-footer-col-dot"></span>
-            ما را دنبال کنید
-          </h5>
-          <div class="jb-footer-socials">
-            <a v-for="item in socialLinks" :key="item.label" :href="item.href" target="_blank" rel="noopener"
-              class="jb-social-card" :title="item.label">
-              <img :src="item.icon" :alt="item.label" />
-              <span>{{ item.label }}</span>
-            </a>
-            <a referrerpolicy='origin' target='_blank'
-              href='https://trustseal.enamad.ir/?id=702342&Code=u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV'><img
-                referrerpolicy='origin' class="jb-social-card"
-                src='https://trustseal.enamad.ir/logo.aspx?id=702342&Code=u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV' alt=''
-                style='cursor:pointer' code='u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV'></a>
-          </div>
-        </div>
-
         <!-- ستون ۴: اطلاعات تماس -->
         <div class="jb-footer-col">
           <h5 class="jb-footer-col-title">
@@ -99,11 +122,20 @@
             اطلاعات تماس
           </h5>
           <ul class="jb-footer-contacts">
-            <li v-for="item in contactItems" :key="item.label" class="jb-contact-item">
+            <li
+              v-for="item in contactItems"
+              :key="item.label"
+              class="jb-contact-item"
+            >
               <span v-if="item.icon" class="jb-contact-icon">
                 <img :src="item.icon" :alt="item.label" />
               </span>
-              <a v-if="item.href" :href="item.href" class="jb-contact-text" :dir="item.dir || 'rtl'">
+              <a
+                v-if="item.href"
+                :href="item.href"
+                class="jb-contact-text"
+                :dir="item.dir || 'rtl'"
+              >
                 {{ item.label }}
               </a>
               <span v-else class="jb-contact-text">{{ item.label }}</span>
@@ -121,14 +153,33 @@
       <div class="jb-footer-bottom">
         <p class="jb-footer-copy">{{ footerNote }}</p>
 
-        <a href="https://padhosha.ir" target="_blank" class="jb-footer-copy jb-footer-copy-link">
+        <a
+          href="https://padhosha.ir"
+          target="_blank"
+          class="jb-footer-copy jb-footer-copy-link"
+        >
           پیاده‌سازی توسط پدهوشا
         </a>
 
         <!-- دکمه برگشت به بالا -->
-        <button type="button" class="jb-scroll-top" @click="scrollTop" aria-label="برگشت به بالا">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+        <button
+          type="button"
+          class="jb-scroll-top jb-btn-secondary"
+          @click="scrollTop"
+          aria-label="برگشت به بالا"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M5 15l7-7 7 7"
+            />
           </svg>
           <span>برگشت به بالا</span>
         </button>
@@ -145,31 +196,54 @@ import { storeToRefs } from "pinia";
 const settingStore = useSettingStore();
 const { settings, menus } = storeToRefs(settingStore);
 
-const siteName = computed(
-  () => settings.value?.site?.site_name || "سیسمونی جاوید"
-);
+const siteName = computed(() => settings.value?.site?.site_name || "میراز هوم");
 
 const footerNote = computed(() => {
-  return settings.value?.site?.site_footer_note || "© تمامی حقوق برای سیسمونی جاوید محفوظ است";
+  return (
+    settings.value?.site?.site_footer_note ||
+    "© تمامی حقوق برای فروشگاه لوازم آشپزخانه میراز هوم محفوظ است"
+  );
 });
 
 /* ============================================================
    مزیت‌ها
 ============================================================ */
 const advantages = [
-  { title: "ارسال سریع", subtitle: "۳ تا ۷ روز کاری", icon: "/icons/delivery.svg" },
-  { title: "پشتیبانی", subtitle: "در روزهای کاری", icon: "/icons/support.svg" },
-  { title: "قیمت مناسب", subtitle: "خرید بدون واسطه", icon: "/icons/quality.svg" },
-  { title: "پرداخت امن", subtitle: "درگاه بانکی", icon: "/icons/payment.svg" },
-  { title: "ضمانت کیفیت", subtitle: "خرید با اطمینان", icon: "/icons/quality.svg", enamad: true },
+  {
+    title: "ارسال سریع و ایمن",
+    subtitle: "۳ تا ۵ روز کاری",
+    icon: "/icons/delivery.svg",
+  },
+  {
+    title: "مشاوره تخصصی",
+    subtitle: "راهنمای تجهیز آشپزخانه",
+    icon: "/icons/support.svg",
+  },
+  {
+    title: "اصالت کالا",
+    subtitle: "تضمین بهترین کیفیت",
+    icon: "/icons/quality.svg",
+  },
+  {
+    title: "پرداخت مطمئن",
+    subtitle: "درگاه رسمی بانکی",
+    icon: "/icons/payment.svg",
+  },
+  {
+    title: "ضمانت بازگشت",
+    subtitle: "۷ روز مهلت تست",
+    icon: "/icons/quality.svg",
+    enamad: true,
+  },
 ];
+
 /* ============================================================
    دسترسی سریع - از منوها یا fallback
 ============================================================ */
 const fallbackQuickAccess = [
-  { label: "درباره ما", href: "/about-us" },
+  { label: "درباره میراز هوم", href: "/about-us" },
   { label: "تماس با ما", href: "/contact-us" },
-  { label: "قوانین و مقررات", href: "/terms" },
+  { label: "شرایط و قوانین", href: "/terms" },
   { label: "حریم خصوصی", href: "/privacy" },
   { label: "سوالات متداول", href: "/faq" },
   { label: "پیگیری سفارش", href: "/panel/orders" },
@@ -186,15 +260,15 @@ const flatQuickAccess = computed(() => {
 });
 
 /* ============================================================
-   دسته‌بندی‌ها
+   دسته‌بندی‌های لوازم آشپزخانه
 ============================================================ */
 const fallbackCategories = [
-  { label: "لباس نوزاد", href: "/category/baby-clothes" },
-  { label: "اسباب‌بازی", href: "/category/toys" },
-  { label: "لوازم بهداشتی", href: "/category/hygiene" },
-  { label: "کالسکه و تخت", href: "/category/stroller" },
-  { label: "شیشه شیر", href: "/category/bottle" },
-  { label: "پوشک و دستمال", href: "/category/diaper" },
+  { label: "ظروف پخت‌وپز و قابلمه", href: "/category/cookware" },
+  { label: "ظروف پذیرایی و سرو", href: "/category/serveware" },
+  { label: "ابزار و اکسسوری آشپزی", href: "/category/kitchen-tools" },
+  { label: "سرویس قاشق، چنگال و چاقو", href: "/category/cutlery" },
+  { label: "ماگ و سرو نوشیدنی", href: "/category/drinkware" },
+  { label: "بانکه و نظم‌دهنده آشپزخانه", href: "/category/storage" },
 ];
 
 const flatCategories = computed(() => fallbackCategories);
@@ -203,8 +277,16 @@ const flatCategories = computed(() => fallbackCategories);
    شبکه‌های اجتماعی
 ============================================================ */
 const fallbackSocials = [
-  { label: "اینستاگرام", href: "https://instagram.com/sismonijavid", icon: "/icons/instagram.svg" },
-  { label: "تلگرام", href: "https://t.me/sismonijavid", icon: "/icons/telegram.svg" },
+  {
+    label: "اینستاگرام",
+    href: "https://instagram.com/mirazhome",
+    icon: "/icons/instagram.svg",
+  },
+  {
+    label: "تلگرام",
+    href: "https://t.me/mirazhome",
+    icon: "/icons/telegram.svg",
+  },
 ];
 
 const socialLinks = computed(() => {
@@ -232,8 +314,16 @@ const socialLinks = computed(() => {
    اطلاعات تماس
 ============================================================ */
 const fallbackContacts = [
-  { label: "09210133186-09022072235", href: "tel:09375015769", icon: "/icons/phone.svg", dir: "ltr" },
-  { label: "گرگان، خیابان سرخواجه، مجتمع آفتاب، طبقه همکف", icon: "/icons/location.svg" },
+  {
+    label: "09210133186 - 09022072235",
+    href: "tel:09210133186",
+    icon: "/icons/phone.svg",
+    dir: "ltr",
+  },
+  {
+    label: "گرگان، خیابان رسالت، پاساژ رسالت",
+    icon: "/icons/location.svg",
+  },
 ];
 
 const contactItems = computed(() => {
@@ -275,197 +365,105 @@ const scrollTop = () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 </script>
+
 <style scoped>
 /* =========================================================
-   فوتر - پس‌زمینه خنثی + لهجه‌های سبز از لوگو
-   پالت خنثی:        #1A1D1F → #2A2E31 → #383D41
-   متن خنثی روشن:    #E5E7EB
-   متن خنثی کم‌رنگ:  #9CA3AF
-   لهجه سبز لوگو:    #7DBFA3 / #5FA689 / #A8D5BD
+   فوتر مینیمال ادیتوریال — Brand Navy (#060129)
    ========================================================= */
-
 .jb-footer {
-  /* پالت خنثی */
-  --jb-neutral-900: #1A1D1F;
-  --jb-neutral-800: #22262A;
-  --jb-neutral-700: #2A2E31;
-  --jb-neutral-600: #383D41;
-  --jb-neutral-500: #4B5157;
-  --jb-neutral-400: #6B7280;
-  --jb-neutral-300: #9CA3AF;
-  --jb-neutral-200: #D1D5DB;
-  --jb-neutral-100: #E5E7EB;
-  --jb-neutral-50: #F3F4F6;
-
-  /* لهجه سبز لوگو */
-  --jb-accent-light: #A8D5BD;
-  --jb-accent: #7DBFA3;
-  --jb-accent-dark: #5FA689;
-  --jb-accent-deep: #4A8F73;
+  --brand-navy: #060129;
+  --navy-hover: #0e054a;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-light: rgba(255, 255, 255, 0.24);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --text-main: #f4f6f0;
+  --text-muted: #9ca3af;
+  --text-dimmed: #6b7280;
 
   position: relative;
-  background: linear-gradient(180deg, #1A1D1F 0%, #22262A 50%, #2A2E31 100%);
-  color: var(--jb-neutral-100);
-  padding: 56px 0 20px;
-  overflow: hidden;
-  border-top: 3px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--jb-accent), transparent) 1;
-}
-
-/* حباب‌های تزئینی - خیلی ملایم با لهجه سبز */
-.jb-footer-bubble {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.jb-footer-bubble-1 {
-  width: 380px;
-  height: 380px;
-  background: radial-gradient(circle, rgba(125, 191, 163, 0.08), transparent 70%);
-  top: -140px;
-  right: -100px;
-}
-
-.jb-footer-bubble-2 {
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(168, 213, 189, 0.05), transparent 70%);
-  bottom: -100px;
-  left: -80px;
+  background-color: var(--brand-navy);
+  color: var(--text-main);
+  padding: 48px 0 24px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 /* =========================================================
-   ردیف مزیت‌ها
+   نوار مزیت‌ها — کارت‌ها حذف، فقط آیکون + متن با خط مویی
    ========================================================= */
-.jb-advantages-row {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin-bottom: 40px;
-}
-
-.jb-footer-logo {
-  display: block;
-  width: 180px;
-  margin: 0 auto;
-  padding: 18px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 2px dashed rgba(125, 191, 163, 0.35);
-  transition: all 0.3s ease;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.jb-footer-logo:hover {
-  background: rgba(125, 191, 163, 0.08);
-  border-color: rgba(125, 191, 163, 0.6);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(95, 166, 137, 0.2);
-}
-
-.jb-footer-logo img {
-  width: 100%;
-  height: auto;
-  opacity: 1;
-}
-
-/* گرید مزیت‌ها */
 .jb-advantages-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 0;
 }
 
 .jb-advantage-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 16px 12px;
-  text-align: center;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.jb-advantage-card:hover {
-  background: rgba(125, 191, 163, 0.08);
-  border-color: rgba(125, 191, 163, 0.45);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(95, 166, 137, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+  transition: opacity 0.2s ease;
 }
 
 .jb-advantage-icon {
-  width: 46px;
-  height: 46px;
-  margin: 0 auto 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(125, 191, 163, 0.4);
-  transition: all 0.3s ease;
-}
-
-.jb-advantage-card:hover .jb-advantage-icon {
-  background: linear-gradient(135deg, var(--jb-accent), var(--jb-accent-dark));
-  border-color: transparent;
-  box-shadow: 0 8px 20px rgba(95, 166, 137, 0.45);
-  transform: scale(1.08) rotate(-4deg);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .jb-advantage-icon img {
-  width: 22px;
-  height: 22px;
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.jb-advantage-copy {
+  min-width: 0;
 }
 
 .jb-advantage-title {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--jb-neutral-100);
-  margin-bottom: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-main);
+  margin: 0;
 }
 
 .jb-advantage-subtitle {
-  font-size: 0.68rem;
-  color: var(--jb-neutral-300);
+  font-size: 0.7rem;
+  font-weight: 400;
   line-height: 1.5;
-  font-weight: 500;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .jb-advantage-card:hover .jb-advantage-icon {
+    background-color: var(--navy-hover);
+    border-color: var(--border-light);
+  }
 }
 
 /* =========================================================
-   خط بریده‌بریده - با لهجه سبز
+   خط جداکننده
    ========================================================= */
 .jb-footer-divider {
-  height: 0;
-  border-top: 1.5px dashed rgba(255, 255, 255, 0.12);
-  margin: 40px 0;
-  position: relative;
-}
-
-.jb-footer-divider::before,
-.jb-footer-divider::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--jb-accent);
-  box-shadow: 0 0 0 3px #1A1D1F;
-}
-
-.jb-footer-divider::before {
-  right: -4px;
-}
-
-.jb-footer-divider::after {
-  left: -4px;
+  height: 1px;
+  width: 100%;
+  background-color: var(--border-subtle);
+  margin: 28px 0;
 }
 
 /* =========================================================
@@ -477,172 +475,208 @@ const scrollTop = () => {
   gap: 32px;
 }
 
-.jb-footer-col-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--jb-neutral-100);
-  margin-bottom: 18px;
-  position: relative;
-  padding-bottom: 10px;
+.jb-footer-col {
+  min-width: 0;
 }
 
-.jb-footer-col-title::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 40px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--jb-accent), var(--jb-accent-dark));
-  box-shadow: 0 2px 8px rgba(95, 166, 137, 0.5);
+/* ستون برند */
+.jb-footer-col-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.jb-footer-logo {
+  display: inline-flex;
+  width: 150px;
+  margin-bottom: 24px;
+  transition: opacity 0.25s ease;
+}
+
+.jb-footer-logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.jb-footer-logo:hover {
+  opacity: 0.85;
+}
+
+.jb-footer-col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-main);
+  margin: 0 0 16px;
+}
+
+.jb-footer-col-brand .jb-footer-col-title {
+  justify-content: center;
 }
 
 .jb-footer-col-dot {
-  width: 8px;
-  height: 8px;
+  flex: none;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-accent), var(--jb-accent-dark));
-  box-shadow: 0 0 0 3px rgba(125, 191, 163, 0.2);
+  background-color: var(--text-dimmed);
 }
 
-/* ===== لینک‌ها - متن خنثی، هاور سبز ===== */
+/* لینک‌ها */
 .jb-footer-links {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .jb-footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  color: var(--jb-neutral-300);
-  font-weight: 500;
-  transition: all 0.25s ease;
-  position: relative;
-}
-
-.jb-footer-link:hover {
-  color: var(--jb-accent-light);
-  transform: translateX(-4px);
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .jb-footer-arrow {
-  color: var(--jb-accent);
-  font-size: 1.1rem;
+  color: var(--text-dimmed);
+  font-size: 0.95rem;
   line-height: 1;
-  transition: all 0.25s ease;
-  opacity: 0.7;
+  transition: color 0.2s ease;
 }
 
-.jb-footer-link:hover .jb-footer-arrow {
-  color: var(--jb-accent-light);
-  opacity: 1;
-  transform: translateX(-2px);
+@media (hover: hover) {
+  .jb-footer-link:hover {
+    color: var(--text-main);
+    transform: translateX(-3px);
+  }
+
+  .jb-footer-link:hover .jb-footer-arrow {
+    color: var(--text-main);
+  }
 }
 
 /* =========================================================
-   شبکه‌های اجتماعی - کارت‌های خنثی با لهجه سبز
+   شبکه‌های اجتماعی
    ========================================================= */
 .jb-footer-socials {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
 .jb-social-card {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--jb-neutral-300);
-  transition: all 0.25s ease;
-  width: fit-content;
-}
-
-.jb-social-card:hover {
-  background: linear-gradient(135deg, var(--jb-accent), var(--jb-accent-dark));
-  border-color: transparent;
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(95, 166, 137, 0.4);
+  gap: 8px;
+  padding: 7px 12px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .jb-social-card img {
-  width: 18px;
-  height: 18px;
-  opacity: 0.85;
-  transition: all 0.25s ease;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
-.jb-social-card:hover img {
-  opacity: 1;
-  filter: brightness(0) invert(1);
+.jb-social-enamad {
+  display: inline-flex;
+}
+
+.jb-social-enamad .jb-social-card {
+  padding: 6px 10px;
+  background-color: #fff;
+  border-color: transparent;
+}
+
+@media (hover: hover) {
+  .jb-social-card:hover {
+    background-color: var(--navy-hover);
+    border-color: var(--border-light);
+    color: var(--text-main);
+  }
+
+  .jb-social-enamad .jb-social-card:hover {
+    background-color: #fff;
+  }
 }
 
 /* =========================================================
-   اطلاعات تماس - آیکون‌ها با لهجه سبز
+   اطلاعات تماس
    ========================================================= */
 .jb-footer-contacts {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .jb-contact-item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .jb-contact-icon {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(125, 191, 163, 0.35);
-  margin-top: 1px;
-  transition: all 0.25s ease;
-}
-
-.jb-contact-item:hover .jb-contact-icon {
-  background: linear-gradient(135deg, var(--jb-accent), var(--jb-accent-dark));
-  border-color: transparent;
-  box-shadow: 0 6px 16px rgba(95, 166, 137, 0.4);
-  transform: scale(1.05);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
 }
 
 .jb-contact-icon img {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
   filter: brightness(0) invert(1);
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 .jb-contact-text {
-  color: var(--jb-neutral-300);
-  font-weight: 500;
-  line-height: 1.8;
-  transition: color 0.25s ease;
+  padding-top: 4px;
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.7;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  word-break: break-word;
 }
 
-a.jb-contact-text:hover {
-  color: var(--jb-accent-light);
+@media (hover: hover) {
+  a.jb-contact-text:hover {
+    color: var(--text-main);
+  }
 }
 
 /* =========================================================
@@ -652,127 +686,131 @@ a.jb-contact-text:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-align: center;
 }
 
 .jb-footer-copy {
-  font-size: 0.8rem;
-  color: var(--jb-neutral-400);
-  font-weight: 500;
-  line-height: 1.8;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-dimmed);
 }
 
 .jb-footer-copy-link {
-  color: var(--jb-accent);
-  font-weight: 700;
-  transition: color 0.25s ease;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.jb-footer-copy-link:hover {
-  color: var(--jb-accent-light);
+@media (hover: hover) {
+  .jb-footer-copy-link:hover {
+    color: var(--text-main);
+  }
 }
 
-/* دکمه برگشت به بالا - با لهجه سبز */
 .jb-scroll-top {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 24px;
-  background: linear-gradient(135deg, var(--jb-accent), var(--jb-accent-dark));
-  color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 800;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
   font-family: inherit;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 8px 22px rgba(95, 166, 137, 0.4);
-  margin-top: 6px;
-  position: relative;
-  overflow: hidden;
+  font-size: 0.75rem;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.jb-scroll-top::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: translateX(-100%);
-  transition: transform 0.6s ease;
-}
-
-.jb-scroll-top:hover::before {
-  transform: translateX(100%);
-}
-
-.jb-scroll-top:hover {
-  background: linear-gradient(135deg, var(--jb-accent-dark), var(--jb-accent-deep));
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(95, 166, 137, 0.55);
+.jb-scroll-top svg {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
 }
 
 /* =========================================================
    ریسپانسیو
    ========================================================= */
-
-/* تبلت */
 @media (min-width: 640px) {
   .jb-advantages-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .jb-footer-socials {
+    justify-content: flex-start;
+  }
+
+  .jb-footer-col-brand .jb-footer-col-title {
+    justify-content: flex-start;
   }
 }
 
-/* دسکتاپ */
 @media (min-width: 768px) {
   .jb-footer {
-    padding: 64px 0 24px;
+    padding: 56px 0 26px;
   }
 
   .jb-footer-columns {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+
+  .jb-footer-col-brand {
+    align-items: flex-start;
+    text-align: start;
   }
 
   .jb-footer-bottom {
     flex-direction: row;
     justify-content: space-between;
-    text-align: right;
-  }
-
-  .jb-scroll-top {
-    margin-top: 0;
+    text-align: start;
   }
 }
 
 @media (min-width: 1024px) {
-  .jb-advantages-row {
-    flex-direction: row;
-    align-items: center;
-    gap: 40px;
-  }
-
-  .jb-footer-logo {
-    margin: 0;
-    flex-shrink: 0;
-  }
-
   .jb-advantages-grid {
-    flex: 1;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  /* خطوط مویی عمودی بین مزیت‌ها */
+  .jb-advantage-card {
+    padding-inline: 18px;
+  }
+
+  .jb-advantage-card + .jb-advantage-card {
+    border-inline-start: 1px solid var(--border-subtle);
   }
 
   .jb-footer-columns {
-    grid-template-columns: 1fr 1fr 1fr 1.4fr;
-    gap: 32px;
+    grid-template-columns: 1.4fr 1fr 1fr 1.15fr;
+    gap: 40px;
+  }
+
+  .jb-footer-col-brand {
+    padding-inline-end: 24px;
   }
 }
 
 @media (min-width: 1280px) {
-  .jb-advantages-grid {
-    gap: 18px;
+  .jb-advantage-card {
+    padding-inline: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-advantage-card,
+  .jb-advantage-icon,
+  .jb-footer-link,
+  .jb-footer-arrow,
+  .jb-social-card,
+  .jb-footer-copy-link,
+  .jb-footer-logo {
+    transition: none;
+  }
+
+  .jb-footer-link:hover {
+    transform: none;
   }
 }
 </style>

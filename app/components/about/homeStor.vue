@@ -1,22 +1,19 @@
 <!-- app/components/sections/home/AboutStoreSection.vue -->
 <template>
   <section class="jb-about-section">
-    <div class="container mx-auto px-4 md:px-8 lg:px-12 xl:px-28">
+    <div class="container mx-auto">
       <div class="jb-about-card">
-        <!-- آیکون تزئینی بالا -->
+        <!-- کیکر بالای کارت -->
         <div class="jb-about-badge">
-          <span>🍼</span>
+          <span class="jb-about-badge-tick" aria-hidden="true"></span>
+          <span class="jb-about-badge-text">درباره میراز هوم</span>
         </div>
 
         <!-- تایتل -->
         <h1 class="jb-about-title">
-          فروشگاه
-          <span class="jb-about-title-strong">سیسمونی جاوید</span>
-          ، انتخابی شایسته
+          <span class="jb-about-title-soft">میراز هوم،</span>
+          <span class="jb-about-title-strong">همراه آشپزخانه‌ی شما</span>
         </h1>
-
-        <!-- خط تزئینی -->
-        <div class="jb-about-line"></div>
 
         <!-- متن -->
         <p class="jb-about-desc">
@@ -24,10 +21,21 @@
         </p>
 
         <!-- دکمه -->
-        <NuxtLink :to="aboutData.ctaLink" class="jb-btn-linear jb-about-cta">
+        <NuxtLink :to="aboutData.ctaLink" class="jb-about-cta">
           <span>{{ aboutData.ctaText }}</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+          <svg
+            class="jb-about-cta-icon"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
         </NuxtLink>
       </div>
@@ -38,10 +46,10 @@
 <script setup lang="ts">
 // ⛳️ بعداً فقط این data میاد از API / store
 const aboutData = {
-  title: "فروشگاه سیسمونی جاوید انتخابی شایسته",
-  description: `در سیسمونی جاوید، هر وسیله‌ای که برای کوچولوی شما لازم است، با دقت و وسواس انتخاب شده؛
-  از لباس‌های نرم و راحت گرفته تا اسباب‌بازی‌های رنگارنگ و لوازم بهداشتی.
-  هدف ما این است که تجربه‌ی خرید سیسمونی را برای شما ساده، دلنشین و به‌یادماندنی کنیم.`,
+  title: "میراز هوم، همراه آشپزخانه‌ی شما",
+  description: `در میراز هوم، هر ابزاری که برای آشپزخانه‌ی شما لازم است، با دقت و وسواس انتخاب شده؛
+  از قابلمه‌ها و ماهیتابه‌های باکیفیت گرفته تا ظروف سرو، لوازم پخت‌وپز و اکسسوری‌های کاربردی.
+  هدف ما این است که تجربه‌ی خرید لوازم آشپزخانه را برای شما ساده، دلنشین و به‌یادماندنی کنیم.`,
   ctaText: "بیشتر بدانید",
   ctaLink: "/about-us",
 };
@@ -49,155 +57,147 @@ const aboutData = {
 
 <style scoped>
 /* =========================================================
-   سکشن درباره فروشگاه - تم پودری
+   سکشن درباره فروشگاه — مینیمال ادیتوریال (تک‌ستون)
    ========================================================= */
 
 .jb-about-section {
-  padding: 64px 0;
-  background: linear-gradient(
-    135deg,
-    #fff8fb 0%,
-    #ffeaf2 50%,
-    #ffe0eb 100%
-  );
-  position: relative;
-  overflow: hidden;
+  padding: 72px 0;
+  background-color: var(--jb-bg, #f4f6f0);
 }
 
-/* حباب‌های تزئینی پس‌زمینه */
-.jb-about-section::before,
-.jb-about-section::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.jb-about-section::before {
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(255, 122, 160, 0.18), transparent 70%);
-  top: -80px;
-  right: -60px;
-}
-
-.jb-about-section::after {
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(circle, rgba(214, 51, 132, 0.12), transparent 70%);
-  bottom: -60px;
-  left: -40px;
-}
-
-/* ===== کارت شیشه‌ای ===== */
+/* ===== کارت ===== */
 .jb-about-card {
   position: relative;
-  z-index: 1;
-  max-width: 900px;
+  /* max-width: 860px; */
   margin: 0 auto;
-  padding: 56px 40px 48px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 2px solid rgba(255, 184, 207, 0.7);
-  border-radius: 32px;
-  box-shadow:
-    0 25px 55px rgba(214, 51, 132, 0.15),
-    0 10px 25px rgba(255, 122, 160, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 40px 36px 24px;
+  background: #ffffff;
+  border: 1px solid var(--jb-border-subtle, #dcdcde);
+  border-radius: 14px;
+  box-shadow: none;
   text-align: center;
-  transition: all 0.35s ease;
+  /* ریزجزئیات: خط مویی بسیار محو در بالای کارت */
+  background-image: linear-gradient(
+    to bottom,
+    rgba(6, 1, 41, 0.035),
+    rgba(6, 1, 41, 0) 96px
+  );
 }
 
-.jb-about-card:hover {
-  box-shadow:
-    0 30px 65px rgba(214, 51, 132, 0.22),
-    0 12px 30px rgba(255, 122, 160, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transform: translateY(-3px);
-}
-
-/* ===== بج تزئینی ===== */
+/* ===== کیکر بالای کارت ===== */
 .jb-about-badge {
-  position: absolute;
-  top: -28px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 62px;
-  height: 62px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.45);
-  border: 3px solid #fff;
-  animation: floatBadge 3s ease-in-out infinite;
-  font-size: 1.5rem;
+  gap: 9px;
+  margin-bottom: 20px;
 }
 
-@keyframes floatBadge {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50%      { transform: translateX(-50%) translateY(-6px); }
+.jb-about-badge-tick {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--jb-text, #1c1c1a);
+  opacity: 0.22;
+  transform: translateY(0.5px);
+}
+
+.jb-about-badge-text {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--jb-text-muted, #696973);
 }
 
 /* ===== تایتل ===== */
 .jb-about-title {
-  font-size: 1.2rem;
-  font-weight: 900;
-  line-height: 1.7;
-  color: var(--jb-text);
-  margin-bottom: 16px;
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
   gap: 6px;
-  letter-spacing: -0.3px;
+  margin: 0 0 18px;
+  font-size: 1.32rem;
+  line-height: 1.85;
+  letter-spacing: 0;
+  color: var(--jb-text, #1c1c1a);
+  text-wrap: balance;
+}
+
+.jb-about-title-soft {
+  font-weight: 500;
 }
 
 .jb-about-title-strong {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-weight: 900;
-}
-
-/* ===== خط تزئینی ===== */
-.jb-about-line {
-  width: 90px;
-  height: 3px;
-  margin: 0 auto 24px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--jb-pink-400),
-    var(--jb-fuchsia),
-    var(--jb-pink-400),
-    transparent
-  );
-  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.25);
+  font-weight: 700;
+  color: var(--brand-navy, #060129);
 }
 
 /* ===== متن ===== */
 .jb-about-desc {
-  font-size: 0.95rem;
-  line-height: 2.1;
-  color: var(--jb-text-soft);
-  font-weight: 500;
-  max-width: 680px;
-  margin: 0 auto 32px;
+  max-width: 54ch;
+  margin: 0 auto 34px;
+  padding: 0;
+  font-size: 0.93rem;
+  font-weight: 400;
+  line-height: 2.2;
+  letter-spacing: 0;
+  color: var(--jb-text-soft, #474751);
   text-align: center;
-  padding: 0 8px;
+  text-wrap: pretty;
+  white-space: pre-line;
 }
 
-/* ===== دکمه ===== */
+/* ===== دکمه اقدام (CTA) — سرمه‌ای مثل دکمه‌های اصلی ===== */
 .jb-about-cta {
-  /* فقط وسط‌چین */
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 28px;
+  border: 1px solid var(--brand-navy, #060129);
+  border-radius: 8px;
+  background-color: var(--brand-navy, #060129);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(6, 1, 41, 0.14);
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.jb-about-cta:hover {
+  background-color: var(--bg-secondary-fade, #100b33);
+  border-color: var(--bg-secondary-fade, #100b33);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(6, 1, 41, 0.2);
+}
+
+.jb-about-cta:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(6, 1, 41, 0.16);
+}
+
+.jb-about-cta:focus-visible {
+  outline: 2px solid var(--brand-navy, #060129);
+  outline-offset: 3px;
+}
+
+.jb-about-cta-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.22s ease;
+}
+
+.jb-about-cta:hover .jb-about-cta-icon {
+  transform: translateX(-3px);
 }
 
 /* =========================================================
@@ -205,58 +205,76 @@ const aboutData = {
    ========================================================= */
 @media (max-width: 768px) {
   .jb-about-section {
-    padding: 48px 0;
+    padding: 56px 0;
   }
 
   .jb-about-card {
-    padding: 44px 22px 36px;
-    border-radius: 26px;
+    padding: 46px 26px 42px;
+    border-radius: 12px;
   }
 
   .jb-about-badge {
-    width: 54px;
-    height: 54px;
-    top: -24px;
-    font-size: 1.3rem;
-    border-radius: 16px;
+    margin-bottom: 16px;
   }
 
   .jb-about-title {
-    font-size: 1.05rem;
-    gap: 4px;
-  }
-
-  .jb-about-line {
-    width: 70px;
-    margin-bottom: 20px;
+    font-size: 1.1rem;
+    gap: 5px;
+    margin-bottom: 14px;
   }
 
   .jb-about-desc {
     font-size: 0.88rem;
-    line-height: 2;
-    margin-bottom: 26px;
+    line-height: 2.1;
+    margin-bottom: 28px;
+  }
+
+  .jb-about-cta {
+    font-size: 0.87rem;
+    padding: 10px 24px;
   }
 }
 
 @media (max-width: 480px) {
   .jb-about-card {
-    padding: 38px 18px 32px;
+    padding: 38px 20px 34px;
   }
+
+  .jb-about-badge-tick {
+    width: 16px;
+  }
+
   .jb-about-title {
-    font-size: 0.98rem;
+    font-size: 1.02rem;
+    line-height: 1.8;
   }
+
   .jb-about-desc {
     font-size: 0.84rem;
-    line-height: 1.95;
+    line-height: 2.05;
+    margin-bottom: 24px;
+  }
+
+  .jb-about-cta {
+    font-size: 0.85rem;
+    padding: 10px 22px;
   }
 }
 
 @media (min-width: 1024px) {
   .jb-about-title {
-    font-size: 1.45rem;
+    font-size: 1.55rem;
   }
+
   .jb-about-desc {
-    font-size: 1rem;
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-about-cta,
+  .jb-about-cta-icon {
+    transition: none;
   }
 }
 </style>

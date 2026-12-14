@@ -16,11 +16,7 @@
       <!-- اطلاعات کنار فرم -->
       <div class="jb-form-info">
         <div class="jb-form-logo-wrap">
-          <img
-            src="~/assets/images/logo.png"
-            alt="لوگو"
-            class="jb-form-logo"
-          />
+          <img src="~/assets/images/logo.png" alt="لوگو" class="jb-form-logo" />
         </div>
 
         <h3 class="jb-form-info-title">
@@ -51,9 +47,18 @@
         <div class="jb-form-header">
           <h3 class="jb-form-title">
             <span class="jb-form-title-icon">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
               </svg>
             </span>
             فرم ارتباطی
@@ -71,9 +76,18 @@
               </label>
               <div class="jb-input-wrap">
                 <span class="jb-input-icon">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.2"
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
                   </svg>
                 </span>
                 <input
@@ -93,9 +107,18 @@
               </label>
               <div class="jb-input-wrap">
                 <span class="jb-input-icon">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.2"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                    />
                   </svg>
                 </span>
                 <input
@@ -131,17 +154,37 @@
               class="jb-btn-linear jb-form-submit"
             >
               <span v-if="!loading" class="jb-form-submit-inner">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                  />
                 </svg>
                 ارسال پیام
               </span>
               <span v-else class="jb-form-submit-inner">
                 <svg class="jb-spinner" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
-                  <path class="opacity-75" fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    fill="none"
+                  />
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
                 </svg>
                 در حال ارسال...
               </span>
@@ -168,7 +211,7 @@ const onSubmit = () => {
 
 <style scoped>
 /* =========================================================
-   فرم تماس با ما - تم پودری
+   فرم تماس با ما - پالت میراز هوم (مینیمال)
    ========================================================= */
 
 .jb-contact-form-section {
@@ -176,10 +219,10 @@ const onSubmit = () => {
   flex-direction: column;
   gap: 32px;
   padding: 32px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 28px;
-  box-shadow: 0 12px 35px rgba(214, 51, 132, 0.12);
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 14px;
+  box-shadow: var(--jb-shadow-sm);
 }
 
 @media (min-width: 1024px) {
@@ -206,15 +249,20 @@ const onSubmit = () => {
 
 .jb-form-character-wrap {
   padding: 16px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-  border: 2px dashed var(--jb-pink-300);
+  border-radius: 12px;
+  background: var(--jb-bg);
+  border: 1.5px solid var(--jb-border);
   animation: jbCharFloat 4s ease-in-out infinite;
 }
 
 @keyframes jbCharFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .jb-form-character {
@@ -263,9 +311,9 @@ const onSubmit = () => {
   .jb-form-logo-wrap {
     display: block;
     padding: 12px;
-    background: linear-gradient(135deg, #fff8fb, #ffeaf2);
-    border: 2px solid var(--jb-pink-200);
-    border-radius: 18px;
+    background: var(--jb-bg);
+    border: 1.5px solid var(--jb-border);
+    border-radius: 10px;
     width: fit-content;
   }
 }
@@ -273,7 +321,7 @@ const onSubmit = () => {
 .jb-form-logo {
   width: 80px;
   height: auto;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .jb-form-info-title {
@@ -281,16 +329,16 @@ const onSubmit = () => {
   align-items: center;
   gap: 10px;
   font-size: 1rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-title-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.1);
   flex-shrink: 0;
 }
 
@@ -318,14 +366,14 @@ const onSubmit = () => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.18);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.1);
   margin-top: 0.7em;
 }
 
 .jb-info-highlight {
-  color: var(--jb-fuchsia);
-  font-weight: 800;
+  color: var(--brand-navy);
+  font-weight: 600;
 }
 
 /* ===== فرم ===== */
@@ -354,8 +402,8 @@ const onSubmit = () => {
   align-items: center;
   gap: 10px;
   font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-form-title-icon {
@@ -364,11 +412,11 @@ const onSubmit = () => {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
-  border: 2px solid #fff;
+  border-radius: 8px;
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  box-shadow: var(--jb-shadow-sm);
+  border: 2px solid var(--accent-fade, #ffffff);
 }
 
 .jb-form-subtitle {
@@ -407,16 +455,16 @@ const onSubmit = () => {
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--jb-text);
+  font-weight: 600;
+  color: var(--brand-navy);
 }
 
 .jb-form-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 2px rgba(214, 51, 132, 0.18);
+  background: var(--brand-navy);
+  box-shadow: 0 0 0 2px rgba(6, 1, 41, 0.1);
 }
 
 .jb-input-wrap {
@@ -435,9 +483,10 @@ const onSubmit = () => {
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
-  color: var(--jb-fuchsia);
+  border-radius: 6px;
+  background: var(--jb-bg);
+  color: var(--jb-text-soft);
+  border: 1px solid var(--jb-border-subtle);
   pointer-events: none;
   z-index: 1;
   transition: all 0.25s ease;
@@ -446,12 +495,12 @@ const onSubmit = () => {
 .jb-form-input {
   width: 100%;
   padding: 13px 54px 13px 16px;
-  background: #fff;
-  border: 2px solid var(--jb-pink-200);
-  border-radius: 14px;
+  background: var(--accent-fade, #ffffff);
+  border: 1.5px solid var(--jb-border);
+  border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--jb-text);
+  color: var(--brand-navy);
   outline: none;
   transition: all 0.25s ease;
   font-family: inherit;
@@ -463,14 +512,15 @@ const onSubmit = () => {
 }
 
 .jb-form-input:focus {
-  border-color: var(--jb-fuchsia);
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(6, 1, 41, 0.08);
 }
 
 .jb-input-wrap:focus-within .jb-input-icon {
-  background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.35);
+  background: var(--brand-navy);
+  color: var(--text-primery, #ffffff);
+  border-color: transparent;
+  box-shadow: var(--jb-shadow-sm);
 }
 
 .jb-form-textarea {
@@ -490,6 +540,18 @@ const onSubmit = () => {
 .jb-form-submit {
   padding: 13px 32px !important;
   font-size: 0.9rem !important;
+  border-radius: 8px !important;
+  background: var(--brand-navy) !important;
+  color: var(--text-primery, #ffffff) !important;
+  border: none !important;
+  box-shadow: var(--jb-shadow-sm) !important;
+  transition: all 0.25s ease !important;
+}
+
+.jb-form-submit:hover:not(:disabled) {
+  background: var(--jb-pink-500) !important;
+  box-shadow: var(--jb-shadow-md) !important;
+  transform: translateY(-2px);
 }
 
 .jb-form-submit:disabled {
@@ -511,14 +573,16 @@ const onSubmit = () => {
 }
 
 @keyframes jbSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ===== ریسپانسیو ===== */
 @media (max-width: 640px) {
   .jb-contact-form-section {
     padding: 20px;
-    border-radius: 22px;
+    border-radius: 12px;
   }
 
   .jb-form-title {

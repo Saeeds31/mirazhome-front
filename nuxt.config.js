@@ -34,9 +34,9 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBase: "https://api.sismonijavid.ir",
-      siteUrl: "https://sismonijavid.ir",
-      siteImageUrl: "https://api.sismonijavid.ir/storage_public",
+      apiBase: "https://api.mirazhome.ir",
+      siteUrl: "https://mirazhome.ir",
+      siteImageUrl: "https://api.mirazhome.ir/storage_public",
     },
   },
 
@@ -44,7 +44,7 @@ export default defineNuxtConfig({
   nitro: {
     devProxy: {
       "/api-proxy/": {
-        target: "https://api.sismonijavid.ir/",
+        target: "https://api.mirazhome.ir/",
         changeOrigin: true,
         prependPath: false,
       },
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
   // تنظیمات مسیرها (برای سازگاری با SSR و هیبرید)
   routeRules: {
     "/api-proxy/**": {
-      proxy: "https://api.sismonijavid.ir/**",
+      proxy: "https://api.mirazhome.ir/**",
     },
   },
 });

@@ -1,10 +1,9 @@
-<!-- app/components/home/Categories/Card.vue -->
 <template>
   <NuxtLink
-    :to="item.id == 0 ? '/products' : `/products/${item.slug??item.id}`"
+    :to="item.id == 0 ? '/products' : `/products/${item.slug ?? item.id}`"
     class="jb-cat-card group"
   >
-    <!-- تصویر یا گرادیان پس‌زمینه -->
+    <!-- مدیا -->
     <div class="jb-cat-media">
       <img
         v-if="imageSrc"
@@ -14,15 +13,25 @@
         loading="lazy"
       />
       <div v-else :class="['jb-cat-gradient', item.gradient]"></div>
+    </div>
 
-      <!-- لایه بلور مشکی ملایم -->
-      <div class="jb-cat-blur-overlay"></div>
-
-      <!-- عنوان وسط کارت -->
-      <div class="jb-cat-title-wrap">
-        <h3 class="jb-cat-title">{{ item.title }}</h3>
-        <span class="jb-cat-line"></span>
-      </div>
+    <!-- بدنه: عنوان + فلش -->
+    <div class="jb-cat-body">
+      <h3 class="jb-cat-title">{{ item.title }}</h3>
+      <span class="jb-cat-arrow" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </span>
     </div>
   </NuxtLink>
 </template>
@@ -46,35 +55,35 @@ const imageSrc = computed(() => {
 
 <style scoped>
 /* =========================================================
-   کارت دسته‌بندی - تم پودری با بلور تیره
+   کارت دسته‌بندی — مینیمال ادیتوریال
    ========================================================= */
-
 .jb-cat-card {
-  display: block;
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 24px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 2px solid var(--jb-pink-200);
-  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.12);
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  text-decoration: none;
+  border: 1px solid var(--jb-border-subtle, #dcdcde);
   background: #fff;
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
 .jb-cat-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--jb-pink-400);
-  box-shadow: 0 20px 45px rgba(214, 51, 132, 0.28);
+  border-color: var(--jb-text-soft, #c9c8c2);
+  box-shadow: 0 14px 34px -22px rgba(28, 28, 26, 0.45);
 }
 
-/* ===== مدیا (تصویر یا گرادیان) ===== */
+/* ===== مدیا ===== */
 .jb-cat-media {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: var(--jb-bg, #f4f6f0);
 }
 
 .jb-cat-img {
@@ -84,11 +93,11 @@ const imageSrc = computed(() => {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jb-cat-card:hover .jb-cat-img {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
 .jb-cat-gradient {
@@ -96,104 +105,104 @@ const imageSrc = computed(() => {
   inset: 0;
   width: 100%;
   height: 100%;
-  transition: transform 0.6s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jb-cat-card:hover .jb-cat-gradient {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
-/* ===== لایه بلور مشکی ملایم ===== */
-.jb-cat-blur-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.05) 0%,
-    rgba(0, 0, 0, 0.15) 40%,
-    rgba(0, 0, 0, 0.45) 100%
-  );
-  backdrop-filter: blur(0.5px);
-  -webkit-backdrop-filter: blur(2px);
-  z-index: 2;
-  transition: all 0.35s ease;
-}
-
-.jb-cat-card:hover .jb-cat-blur-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.1) 0%,
-    rgba(0, 0, 0, 0.25) 40%,
-    rgba(157, 24, 66, 0.247) 100%
-  );
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(1px);
-}
-
-/* ===== عنوان وسط کارت ===== */
-.jb-cat-title-wrap {
-  position: absolute;
-  inset: 0;
+/* ===== بدنه ===== */
+.jb-cat-body {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 10px;
-  z-index: 3;
-  padding: 16px;
-  text-align: center;
+  padding: 13px 14px;
+  border-top: 1px solid var(--jb-border-subtle, #dcdcde);
+  background: #fff;
 }
 
 .jb-cat-title {
+  margin: 0;
+  color: var(--jb-text, #1c1c1a);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+/* ===== فلش ===== */
+.jb-cat-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--jb-border-subtle, #dcdcde);
+  color: var(--jb-text-soft, #8f8e87);
+  background: transparent;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.jb-cat-arrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.jb-cat-card:hover .jb-cat-arrow {
+  background: var(--brand-navy, #060129);
+  border-color: var(--brand-navy, #060129);
   color: #fff;
-  font-size: 1.05rem;
-  font-weight: 900;
-  line-height: 1.4;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  transition: all 0.35s ease;
-  letter-spacing: 0.3px;
-}
-
-.jb-cat-card:hover .jb-cat-title {
-  transform: translateY(-4px);
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-}
-
-.jb-cat-line {
-  display: block;
-  width: 32px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--jb-pink-300), #fff, var(--jb-pink-300));
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  transition: all 0.35s ease;
-}
-
-.jb-cat-card:hover .jb-cat-line {
-  width: 52px;
-  background: linear-gradient(90deg, #fff, var(--jb-pink-300), #fff);
+  transform: translateX(-2px);
 }
 
 /* ===== ریسپانسیو ===== */
 @media (max-width: 768px) {
-  .jb-cat-title {
-    font-size: 0.95rem;
+  .jb-cat-card {
+    border-radius: 12px;
   }
-  .jb-cat-title-wrap {
+
+  .jb-cat-body {
+    padding: 11px 12px;
     gap: 8px;
   }
-  .jb-cat-line {
-    width: 26px;
-    height: 2.5px;
+
+  .jb-cat-title {
+    font-size: 0.82rem;
+  }
+
+  .jb-cat-arrow {
+    width: 24px;
+    height: 24px;
   }
 }
 
 @media (max-width: 480px) {
   .jb-cat-card {
-    border-radius: 18px;
+    border-radius: 10px;
   }
+
+  .jb-cat-body {
+    padding: 9px 10px;
+  }
+
   .jb-cat-title {
-    font-size: 0.85rem;
+    font-size: 0.76rem;
+  }
+
+  .jb-cat-arrow {
+    width: 22px;
+    height: 22px;
   }
 }
 </style>

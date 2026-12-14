@@ -6,7 +6,7 @@
     />
 
     <sharedHeader />
-    <div class="container mx-auto my-10 grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div class="container mx-auto !my-10 grid grid-cols-1 lg:grid-cols-4 gap-6">
       <aside class="lg:col-span-1">
         <panelUserSidebar />
       </aside>
