@@ -134,6 +134,7 @@ const comments = ref([]);
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 8px 22px color-mix(in srgb, var(--bg-secondary) 8%, transparent);
+  margin-bottom: 24px;
 }
 
 /* ===== تب‌ها ===== */

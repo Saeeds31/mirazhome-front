@@ -1,3 +1,4 @@
+<!-- app/layouts/panel.vue -->
 <template>
   <div>
     <SharedLoadingOverlay

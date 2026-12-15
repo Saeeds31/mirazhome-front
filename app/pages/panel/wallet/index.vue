@@ -364,7 +364,7 @@ function getStatusText(status) {
 }
 
 useSeoMeta({
-  title: () => "کیف پول پنل کاربری | سیسمونی جاوید",
+  title: () => "کیف پول پنل کاربری | میراز هوم",
   description: " کیف پول کاربر در پنل اختصاصی",
   robots: "noindex, nofollow",
 });

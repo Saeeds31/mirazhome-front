@@ -418,7 +418,7 @@ const allowHoverZoom = computed(() => isDesktop.value);
   --gallery-line: var(--jb-border-subtle, #dcdcde);
   --gallery-thumb-col: 76px;
   --gallery-gap: 12px;
-
+  padding-top: 18px;
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -514,6 +514,7 @@ const allowHoverZoom = computed(() => isDesktop.value);
   width: var(--gallery-thumb-col);
   min-height: 0;
   overflow: hidden;
+  padding-top: 18px;
 }
 
 .jb-thumbs-swiper {

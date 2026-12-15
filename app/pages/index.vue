@@ -19,8 +19,10 @@
       class="min-h-screen flex items-center justify-center text-center py-20"
     >
       <div>
-        <p class="text-red-500 text-xl mb-6">خطایی در بارگذاری صفحه رخ داد</p>
-        <button @click="refresh" class="btn">دوباره تلاش کن</button>
+        <p class="text-red-500 text-xl mb-6">
+          صفحهٔ اصلی بارگذاری نشد. لطفاً دوباره تلاش کنید.
+        </p>
+        <button @click="refresh" class="btn">بارگذاری دوباره</button>
       </div>
     </div>
 
@@ -230,15 +232,24 @@ onMounted(() => {
     }
   }, 500);
 });
+const siteUrl = "https://mirazhome.ir";
+const brandName = "میراز هوم";
+const instagramUrl = "https://www.instagram.com/miraz.home/";
+const phoneInternational = "+989210793211";
+const siteTitle = `${brandName} | فروشگاه ظروف آشپزخانه در گرگان`;
+const siteDescription =
+  "ظروف آشپزخانه برای استفادهٔ روزمره و پذیرایی را در فروشگاه اینترنتی میراز هوم ببینید و خرید کنید. نشانی فروشگاه: گرگان، پاساژ رسالت (دانژه).";
+
 useSeoMeta({
-  title: "سیسمونی جاوید | فروشگاه اینترنتی لوازم سیسمونی و نوزاد در گرگان",
-  description:
-    "خرید آنلاین سیسمونی، لباس نوزاد، لوازم ایمنی و اسباب‌بازی از فروشگاه سیسمونی جاوید. ارسال به سراسر کشور. مراجعه حضوری: گرگان، خیابان سرخواجه، مجتمع آفتاب.",
-  ogTitle: "سیسمونی جاوید | فروشگاه تخصصی لوازم نوزاد",
+  title: siteTitle,
+  description: siteDescription,
+  ogTitle: siteTitle,
   ogDescription:
-    "مجموعه‌ای کامل از بهترین برندهای سیسمونی و لوازم نوزاد با ضمانت اصالت کالا.",
-  ogImage: "https://mirazhome.ir/_nuxt/logo.BGpC-RES.png", // آدرس یک تصویر شاخص از لوگو یا فروشگاه
-  ogUrl: "https://mirazhome.ir",
+    "ظروف آشپزخانه برای آشپزی روزمره و پذیرایی را در میراز هوم ببینید و مدل‌ها را مقایسه کنید.",
+  ogSiteName: brandName,
+  ogImage: `${siteUrl}/_nuxt/logo.BGpC-RES.png`,
+  ogImageAlt: `لوگوی ${brandName}`,
+  ogUrl: siteUrl,
   ogType: "website",
   ogLocale: "fa_IR",
   twitterCard: "summary_large_image",
@@ -246,51 +257,41 @@ useSeoMeta({
 });
 
 useHead({
-  link: [{ rel: "canonical", href: "https://mirazhome.ir" }],
+  link: [{ rel: "canonical", href: siteUrl }],
   script: [
     {
-      type: "application/ld+json",
       key: "home-jsonld",
-      innerHTML: JSON.stringify([
-        {
-          "@context": "https://schema.org",
-          "@type": "OnlineStore",
-          name: "سیسمونی جاوید",
-          url: "https://mirazhome.ir",
-          logo: "https://mirazhome.ir/logo.png", // مسیر لوگوی سایت
-          description:
-            "فروشگاه اینترنتی سیسمونی جاوید، عرضه‌کننده لوازم نوزاد، سیسمونی و اسباب‌بازی در گرگان و سراسر ایران.",
-          telephone: "+989375015769", // فرمت بین‌المللی شماره تماس
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "خیابان سرخواجه، مجتمع آفتاب، طبقه همکف",
-            addressLocality: "گرگان",
-            addressRegion: "گلستان",
-            addressCountry: "IR",
-          },
-          contactPoint: {
-            "@type": "ContactPoint",
-            telephone: "+989375015769",
-            contactType: "customer service",
-            areaServed: "IR",
-            availableLanguage: "Persian",
-          },
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "سیسمونی جاوید",
-          url: "https://mirazhome.ir",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: {
-              "@type": "EntryPoint",
-              urlTemplate: "https://mirazhome.ir/search?q={search_term_string}",
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "OnlineStore",
+            "@id": `${siteUrl}/#store`,
+            name: brandName,
+            url: siteUrl,
+            description: siteDescription,
+            logo: `${siteUrl}/logo.png`,
+            telephone: phoneInternational,
+            sameAs: [instagramUrl],
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "پاساژ رسالت (دانژه)",
+              addressLocality: "گرگان",
+              addressRegion: "گلستان",
+              addressCountry: "IR",
             },
-            "query-input": "required name=search_term_string",
           },
-        },
-      ]),
+          {
+            "@type": "WebSite",
+            "@id": `${siteUrl}/#website`,
+            name: brandName,
+            url: siteUrl,
+            inLanguage: "fa-IR",
+            publisher: { "@id": `${siteUrl}/#store` },
+          },
+        ],
+      }),
     },
   ],
 });

@@ -1,12 +1,12 @@
 <template>
   <section class="jb-contact-form-section">
     <!-- ===== ستون چپ: کاراکتر سه‌بعدی ===== -->
-    <div class="jb-form-side jb-form-side-character">
+    <div class="jb-form-side mb-10 jb-form-side-character">
       <div class="jb-form-character-wrap">
         <img
-          src="/contact/3d-girl.svg"
+          src="/contact/Kmcub.webp"
           class="jb-form-character"
-          alt="پشتیبانی سیسمونی جاوید"
+          alt="پشتیبانی میراز هوم"
         />
       </div>
     </div>
@@ -15,10 +15,6 @@
     <div class="jb-form-main">
       <!-- اطلاعات کنار فرم -->
       <div class="jb-form-info">
-        <div class="jb-form-logo-wrap">
-          <img src="~/assets/images/logo.png" alt="لوگو" class="jb-form-logo" />
-        </div>
-
         <h3 class="jb-form-info-title">
           <span class="jb-title-dot"></span>
           صدای شما، ارزشمند است
@@ -27,8 +23,7 @@
         <ul class="jb-form-info-list">
           <li class="jb-form-info-item">
             <span class="jb-form-info-dot"></span>
-            تیم سیسمونی جاوید همیشه آماده شنیدن نظرات و پاسخگویی به سوالات
-            شماست.
+            تیم میراز هوم همیشه آماده شنیدن نظرات و پاسخگویی به سوالات شماست.
           </li>
           <li class="jb-form-info-item">
             <span class="jb-form-info-dot"></span>

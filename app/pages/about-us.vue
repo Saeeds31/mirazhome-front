@@ -31,7 +31,7 @@ const siteUrl = "https://mirazhome.ir";
 
 const defaultAbout = {
   hero: {
-    imageSrc: "/about/Group.jpg",
+    imageSrc: "/about/about.webp",
     alt: "لوازم آشپزخانه و ظروف میراز هوم",
     fallbackSrc: "/contact/Group.svg",
   },
@@ -45,7 +45,7 @@ const defaultAbout = {
     ],
     highlight:
       "آشپزخانه‌ی خوب با وسایل گران‌قیمت ساخته نمی‌شود؛ با وسایلی ساخته می‌شود که هر روز بی‌دغدغه در دست بگیرید. ما محصولات را با همین معیار انتخاب می‌کنیم: دوام، ایمنی و زیبایی در استفاده‌ی روزمره.",
-    imageSrc: "/about/model-pink.jpg",
+    imageSrc: "/about/about2.webp",
     imageAlt: "سرویس غذاخوری و ظروف آشپزخانه میراز هوم",
     fallbackSrc: "/contact/Group.svg",
   },

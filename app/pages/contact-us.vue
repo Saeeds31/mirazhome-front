@@ -27,25 +27,25 @@ const apiBase = (config.public.apiBase || config.public.baseURL || "").replace(
   "",
 );
 
-const defaultContactInfo = {
-  address: "گرگان - خیابان سرخواجه , مجتمع آفتاب سه طبقه همکف",
-  mobile: "09112808522",
-  phone: "01732330749",
-  supportHours: "۰۹:۰۰ تا ۱۷:۰۰",
-  storeHours: "۰۹:۰۰ تا ۲۱:۰۰",
-  telegram: "https://t.me/sismonijavid",
-  telegramId: "sismonijavid",
-  instagram: "https://instagram.com/sismonijavid",
-  instagramId: "sismonijavid",
+const siteUrl = "https://mirazhome.ir";
+const contactPageUrl = `${siteUrl}/contact-us`;
+const brandName = "میراز هوم";
+const city = "گرگان";
+const streetAddress = "پاساژ رسالت (دانژه)";
+
+const contactInfo = {
+  address: `${city}، ${streetAddress}`,
+  mobile: "09210793211",
+  phone: "",
+  supportHours: "",
+  storeHours: "",
+  telegram: "",
+  telegramId: "",
+  instagram: "https://www.instagram.com/miraz.home/",
+  instagramId: "miraz.home",
 };
 
-const { data } = await useAsyncData("contact-page", async () => {
-  return null;
-});
-
-const contactInfo = computed(
-  () => data.value?.contactInfo ?? defaultContactInfo,
-);
+const internationalPhone = `+98${contactInfo.mobile.slice(1)}`;
 
 const form = reactive({
   name: "",
@@ -99,7 +99,7 @@ const submitForm = async () => {
   try {
     const fd = new FormData();
     fd.append("full_name", name);
-    fd.append("subject", "پیام از فرم تماس وب‌سایت");
+    fd.append("subject", "پیام از فرم تماس میراز هوم");
     fd.append("mobile", normalizedPhone);
     fd.append("email", "");
     fd.append("body", message);
@@ -131,20 +131,24 @@ const submitForm = async () => {
     loading.value = false;
   }
 };
+const contactTitle = `تماس با ${brandName} | آدرس و شمارهٔ تماس فروشگاه در گرگان`;
+const contactDescription = `برای پرسش دربارهٔ ظروف آشپزخانه یا پیگیری سفارش، از فرم تماس با ${brandName} استفاده کنید یا با شمارهٔ ${contactInfo.mobile} تماس بگیرید. نشانی فروشگاه: ${contactInfo.address}.`;
+
 useSeoMeta({
-  title: "تماس با سیسمونی جاوید | آدرس و شماره تماس فروشگاه در گرگان",
-  description:
-    "راه‌های ارتباط با فروشگاه سیسمونی جاوید. آدرس: گرگان، خیابان سرخواجه، مجتمع آفتاب. شماره تماس: ۰۹۳۷۵۰۱۵۷۶۹. ساعات کاری فروشگاه و پشتیبانی.",
-  ogTitle: "تماس با سیسمونی جاوید",
+  title: contactTitle,
+  description: contactDescription,
+  ogTitle: `تماس با ${brandName}`,
   ogDescription:
-    "آدرس فروشگاه، شماره تماس و فرم ارتباط با سیسمونی جاوید در گرگان.",
-  ogUrl: "https://mirazhome.ir/contact-us",
+    "نشانی فروشگاه میراز هوم در گرگان، شمارهٔ تماس، صفحهٔ اینستاگرام و فرم ارسال پیام.",
+  ogSiteName: brandName,
+  ogUrl: contactPageUrl,
   ogType: "website",
+  ogLocale: "fa_IR",
   robots: "index, follow",
 });
 
 useHead({
-  link: [{ rel: "canonical", href: "https://mirazhome.ir/contact-us" }],
+  link: [{ rel: "canonical", href: contactPageUrl }],
   script: [
     {
       type: "application/ld+json",
@@ -152,37 +156,26 @@ useHead({
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "ContactPage",
+        "@id": `${contactPageUrl}#webpage`,
+        url: contactPageUrl,
+        name: contactTitle,
+        description: contactDescription,
+        inLanguage: "fa-IR",
+        isPartOf: { "@id": `${siteUrl}/#website` },
         mainEntity: {
-          "@type": "LocalBusiness",
-          name: "سیسمونی جاوید",
-          url: "https://mirazhome.ir",
-          telephone: "+989375015769",
+          "@type": "Store",
+          "@id": `${siteUrl}/#store`,
+          name: brandName,
+          url: siteUrl,
+          telephone: internationalPhone,
           address: {
             "@type": "PostalAddress",
-            streetAddress: "خیابان سرخواجه، مجتمع آفتاب، طبقه همکف",
-            addressLocality: "گرگان",
+            streetAddress,
+            addressLocality: city,
             addressRegion: "گلستان",
             addressCountry: "IR",
           },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Saturday",
-                "Sunday",
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-              ],
-              opens: "09:00",
-              closes: "21:00",
-            },
-          ],
-          sameAs: [
-            "https://t.me/sismonijavid",
-            "https://instagram.com/sismonijavid",
-          ],
+          sameAs: [contactInfo.instagram],
         },
       }),
     },

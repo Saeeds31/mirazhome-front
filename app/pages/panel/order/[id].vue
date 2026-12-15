@@ -876,10 +876,10 @@ const formatPrice = (price) => {
   if (!price && price !== 0) return "۰";
   return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
-const bankCardNumber = ref("6104-3310-4719-3157");
-const bankAccountNumber = ref("4006051640119");
-const bankShebaNumber = ref("IR190120010000002917515931");
-const bankAccountOwner = ref("جاوید رحیمی نژاد - بانک ملت");
+const bankCardNumber = ref("_");
+const bankAccountNumber = ref("_");
+const bankShebaNumber = ref("_");
+const bankAccountOwner = ref("_");
 const formatDate = (date) => {
   if (!date) return "---";
   try {
@@ -1058,7 +1058,7 @@ onMounted(() => {
   fetchOrder();
 });
 useSeoMeta({
-  title: () => "جزئیات سفارش پنل کاربری | سیسمونی جاوید",
+  title: () => "جزئیات سفارش پنل کاربری | میراز هوم",
   description: " جزئیات سفارش کاربر در پنل اختصاصی",
   robots: "noindex, nofollow",
 });

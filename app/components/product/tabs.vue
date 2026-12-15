@@ -1,4 +1,11 @@
 <template>
+  <section class="relative pt-10">
+    <h2 class="jb-related-title">
+      <span class="jb-related-title-dot"></span>
+      {{ title }}
+    </h2>
+    <HomeSlidersHomeOfferSlider :products="similarProducts" />
+  </section>
   <Section class="jb-tabs-section flex flex-col lg:flex-row gap-4 mt-8">
     <div class="w-full">
       <ProductTabsSectionTab
@@ -8,14 +15,6 @@
       />
     </div>
   </Section>
-
-  <section class="relative pt-10">
-    <h2 class="jb-related-title">
-      <span class="jb-related-title-dot"></span>
-      {{ title }}
-    </h2>
-    <HomeSlidersHomeOfferSlider :products="similarProducts" />
-  </section>
 </template>
 
 <script setup>
@@ -61,6 +60,6 @@ const similarProducts = computed(() => {
   height: 10px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
-  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.18);
+  box-shadow: 0 0 0 4px rgba(138, 140, 141, 0.18);
 }
 </style>

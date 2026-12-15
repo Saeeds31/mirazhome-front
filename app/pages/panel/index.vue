@@ -200,7 +200,7 @@ async function handleSave() {
   await refreshProfile();
 }
 useSeoMeta({
-  title: () => " پنل کاربری | سیسمونی جاوید",
+  title: () => " پنل کاربری | میراز هوم",
   description: "  کاربر در پنل اختصاصی",
   robots: "noindex, nofollow",
 });

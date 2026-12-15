@@ -241,7 +241,7 @@ const advantages = [
    دسترسی سریع - از منوها یا fallback
 ============================================================ */
 const fallbackQuickAccess = [
-  { label: "درباره میراز هوم", href: "/about-us" },
+  { label: "درباره ما", href: "/about-us" },
   { label: "تماس با ما", href: "/contact-us" },
   { label: "شرایط و قوانین", href: "/terms" },
   { label: "حریم خصوصی", href: "/privacy" },

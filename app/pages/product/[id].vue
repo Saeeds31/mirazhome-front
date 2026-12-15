@@ -233,7 +233,7 @@ const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl; // از nuxt.config تعریف کن
 const siteImageUrl = config.public.siteImageUrl; // از nuxt.config تعریف کن
 
-const siteName = "سیسمونی جاوید"; // بهتره از config بیاد
+const siteName = "میراز هوم"; // بهتره از config بیاد
 
 // آدرس امن برای تصاویر
 const absoluteUrl = (path) => {

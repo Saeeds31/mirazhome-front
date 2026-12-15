@@ -182,8 +182,8 @@ watch(
 }
 
 .jb-cat-item.is-checked .jb-cat-item-title {
-  color: var(--brand-navy);
-  font-weight: 600;
+  color: #ffffff;
+  font-weight: 500;
 }
 
 /* چک‌باکس سفارشی */

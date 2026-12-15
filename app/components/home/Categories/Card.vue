@@ -1,6 +1,11 @@
+<!-- app/components/home/Categories/Card.vue -->
 <template>
   <NuxtLink
-    :to="item.id == 0 ? '/products' : `/products/${item.slug ?? item.id}`"
+    :to="
+      Number(item.id) === 0
+        ? '/products'
+        : `/products/${encodeURIComponent(item.slug)}`
+    "
     class="jb-cat-card group"
   >
     <!-- مدیا -->

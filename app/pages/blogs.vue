@@ -82,11 +82,12 @@
             </span>
             <h1 class="jb-blogs-title">
               مقالات
-              <span class="jb-blogs-title-strong">سیسمونی جاوید</span>
+              <span class="jb-blogs-title-strong">میراز هوم</span>
             </h1>
           </div>
           <p class="jb-blogs-desc">
-            راهنماها، نکات و تجربه‌های ارزشمند برای والدین و کوچولوی عزیزتان
+            از انتخاب ظروف مناسب برای آشپزی روزمره و پذیرایی تا شناخت تفاوت
+            جنس‌ها و روش شست‌وشو و نگهداری هرکدام، در مجلهٔ میراز هوم بخوانید.
           </p>
         </div>
 
@@ -129,8 +130,10 @@
             />
           </svg>
         </div>
-        <h3 class="jb-empty-title">مقاله‌ای یافت نشد</h3>
-        <p class="jb-empty-desc">به‌زودی مقالات جدید در این بخش منتشر می‌شود</p>
+        <h3 class="jb-empty-title">مقاله‌ای برای نمایش وجود ندارد</h3>
+        <p class="jb-empty-desc">
+          مطالب تازه پس از انتشار در همین بخش نمایش داده می‌شوند.
+        </p>
       </div>
     </div>
   </main>
@@ -196,22 +199,27 @@ const currentPageUrl = computed(() => {
   return currentPage.value > 1 ? `${base}?page=${currentPage.value}` : base;
 });
 
+const magazineName = "مجلهٔ میراز هوم";
+const magazineTopic = "راهنمای خرید و نگهداری ظروف آشپزخانه";
+const magazineDescription =
+  "در مجلهٔ میراز هوم، راهنمای خرید ظروف آشپزخانه، تفاوت جنس ظروف و نکات شست‌وشو و نگهداری آن‌ها را برای استفادهٔ روزمره و پذیرایی بخوانید.";
+
+const paginatedMagazineName = computed(() =>
+  currentPage.value > 1
+    ? `${magazineName} – صفحهٔ ${currentPage.value}`
+    : magazineName,
+);
+
 useSeoMeta({
-  title: () =>
-    currentPage.value > 1
-      ? `مقالات سیسمونی جاوید - صفحه ${currentPage.value} | راهنمای خرید و نگهداری لوازم نوزاد`
-      : "مقالات سیسمونی جاوید | راهنمای خرید و نگهداری لوازم نوزاد",
-  description:
-    "مجموعه مقالات آموزشی و راهنمای خرید سیسمونی، لباس نوزاد و لوازم ایمنی. نکات و تجربه‌های ارزشمند برای والدین از فروشگاه سیسمونی جاوید.",
-  ogTitle: () =>
-    currentPage.value > 1
-      ? `مقالات سیسمونی جاوید - صفحه ${currentPage.value}`
-      : "مقالات سیسمونی جاوید",
-  ogDescription:
-    "راهنماها و نکات کاربردی برای والدین در زمینه سیسمونی و لوازم نوزاد.",
-  ogImage: "https://mirazhome.ir/_nuxt/logo.BGpC-RES.png",
+  title: () => `${paginatedMagazineName.value} | ${magazineTopic}`,
+  description: magazineDescription,
+  ogTitle: () => paginatedMagazineName.value,
+  ogDescription: magazineDescription,
+  ogSiteName: "میراز هوم",
+  ogImage: `${siteUrl}/_nuxt/logo.BGpC-RES.png`,
   ogUrl: () => currentPageUrl.value,
   ogType: "website",
+  ogLocale: "fa_IR",
   twitterCard: "summary_large_image",
   robots: "index, follow",
 });

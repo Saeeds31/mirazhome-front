@@ -132,7 +132,7 @@ const props = defineProps({
 }
 
 /* خط تزئینی زیر تیتر */
-.jb-description-content :deep(h1::after),
+/* .jb-description-content :deep(h1::after),
 .jb-description-content :deep(h2::after),
 .jb-description-content :deep(h3::after) {
   content: "";
@@ -143,7 +143,7 @@ const props = defineProps({
   height: 1.5px;
   background: linear-gradient(90deg, var(--jb-border), transparent);
   border-radius: 999px;
-}
+} */
 
 .jb-description-content :deep(h1) {
   font-size: 1.45rem;

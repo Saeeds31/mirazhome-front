@@ -220,7 +220,7 @@
                     height="48"
                     class="rounded-full"
                     src="/images/ziballogo.webp"
-                    alt="پرداخت  نقدی با  درگاه زیبال سیسمونی جاوید"
+                    alt="پرداخت  نقدی با  درگاه زیبال میراز هوم"
                   />
                 </span>
                 <span class="jb-gateway-name">درگاه زیبال</span>
@@ -255,7 +255,7 @@
                     height="48"
                     class="rounded-full"
                     src="/images/torobpaylogo.webp"
-                    alt="پرداخت چهار قسطه با ترب پی سیسمونی جاوید"
+                    alt="پرداخت چهار قسطه با ترب پی میراز هوم"
                   />
                 </span>
                 <span class="jb-gateway-name">ترب پی</span>
@@ -280,7 +280,7 @@
                 :class="{ 'is-selected': selected === 4 }" @click="selected = 4">
                 <span class="jb-gateway-logo">
                   <img width="48" height="48" class="rounded-full" src="/images/digipay.webp"
-                    alt="پرداخت چهار قسطه با دیجی پی سیسمونی جاوید" />
+                    alt="پرداخت چهار قسطه با دیجی پی میراز هوم" />
                 </span>
                 <span class="jb-gateway-name">دیجی پی</span>
                 <span class="jb-gateway-sub-name">پرداخت 4 قسطه </span>
@@ -792,10 +792,10 @@ const reservationStorageKey = "selected-reservation";
 const selectedReservation = ref(null);
 let user_note = ref("");
 
-const bankCardNumber = ref("6104-3310-4719-3157");
-const bankAccountNumber = ref("4006051640119");
-const bankShebaNumber = ref("IR190120010000002917515931");
-const bankAccountOwner = ref("جاوید رحیمی نژاد - بانک ملت");
+const bankCardNumber = ref("_");
+const bankAccountNumber = ref("_");
+const bankShebaNumber = ref("_");
+const bankAccountOwner = ref("_");
 const copyText = (text) => {
   if (navigator.clipboard) {
     navigator.clipboard
@@ -1120,8 +1120,8 @@ async function handlePayment() {
   }
 }
 useSeoMeta({
-  title: "نحوه پرداخت سفارش | سیسمونی جاوید",
-  description: "مشاهده و مدیریت نحوه پرداخت سفارش در فروشگاه سیسمونی جاوید.",
+  title: "نحوه پرداخت سفارش | میراز هوم",
+  description: "مشاهده و مدیریت نحوه پرداخت سفارش در فروشگاه میراز هوم.",
   robots: "noindex, nofollow", // 🔴 مهم‌ترین خط
 });
 

@@ -81,16 +81,17 @@ const breakpoints = {
 };
 
 /* فقط ۹ دسته اول رو نگه می‌داریم، بدون اضافه کردن «همه محصولات» */
-const mappedCategories = computed(() => {
-  return [...props.categories]
+const mappedCategories = computed(() =>
+  (props.categories ?? [])
+    .filter((item) => typeof item?.slug === "string" && item.slug.trim())
     .slice(0, 9)
-    .map((item, index) => mapCategory(item, index));
-});
+    .map(mapCategory),
+);
 
 const mapCategory = (item, index) => {
   return {
     id: item.id,
-    slug: item.slug,
+    slug: item.slug.trim(),
     title: item.title ?? "دسته‌بندی",
     description:
       item.meta_description || item.description || "محصولات این دسته را ببینید",
