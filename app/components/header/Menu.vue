@@ -173,8 +173,32 @@ const normalizeMenus = (rawMenus) => {
 
 const menuItems = computed(() => {
   const data = baseResponse.value?.data ?? baseResponse.value ?? {};
-  const rawMenus = data.menus ?? [];
-  return normalizeMenus(rawMenus);
+  const items = normalizeMenus(data.menus ?? []);
+
+  const fixedItems = [
+    {
+      id: "static-about-us",
+      title: "درباره ما",
+      link: "/about-us",
+      children: [],
+    },
+    {
+      id: "static-contact-us",
+      title: "تماس با ما",
+      link: "/contact-us",
+      children: [],
+    },
+  ];
+
+  const otherItems = items.filter(
+    (item) =>
+      !fixedItems.some(
+        (fixed) =>
+          item.link === fixed.link || item.title.trim() === fixed.title,
+      ),
+  );
+
+  return [...otherItems, ...fixedItems];
 });
 
 const isActive = (link) => {

@@ -1,3 +1,4 @@
+<!-- app/pages/products/[...slug].vue -->
 <template>
   <main class="container mx-auto md:p-6" dir="rtl">
     <sharedBreadCrumb :items="[{ label: 'محصولات', href: '/products' }]" />
@@ -33,14 +34,14 @@
         </div>
 
         <div v-else-if="error" class="text-center text-red-500 mt-6">
-          خطا در دریافت محصولات
+          فهرست محصولات بارگذاری نشد. لطفاً دوباره تلاش کنید.
         </div>
 
         <div
           v-else-if="!products?.length"
           class="text-center text-gray-500 mt-6"
         >
-          محصولی یافت نشد.
+          محصولی برای نمایش یافت نشد.
         </div>
 
         <div
@@ -158,24 +159,36 @@ const totalPages = computed(() => paginationData.value.last_page || 1);
 // ✅ بررسی وجود دسته بر اساس id (نه فقط truthy بودن شیء)
 const hasCategory = computed(() => !!category.value?.id);
 
-// ✅ حالا useSeoMeta را قبل از هر await (که دیگر وجود ندارد) صدا می‌زنیم
+const brandName = "میراز هوم";
+
 const pageTitle = computed(() =>
   hasCategory.value
-    ? category.value.meta_title || `${category.value.title} | سیمون جاوید`
-    : "همه محصولات | سیمون جاوید",
+    ? category.value.meta_title?.trim() ||
+      `خرید ${category.value.title} | ${brandName}`
+    : `خرید ظروف و لوازم آشپزخانه | ${brandName}`,
 );
 
-const pageDescription = computed(() =>
-  hasCategory.value
-    ? category.value.meta_description ||
-      (category.value.description
-        ? category.value.description
-            .replace(/<[^>]*>/g, "")
-            .slice(0, 160)
-            .trim()
-        : `خرید ${category.value.title} از سیمون جاوید با ارسال سریع.`)
-    : "مشاهده‌ی همه‌ی محصولات فروشگاه سیمون جاوید با امکان فیلتر بر اساس دسته‌بندی، قیمت و موجودی.",
-);
+const pageDescription = computed(() => {
+  if (!hasCategory.value) {
+    return `ظروف آشپزی، سرو و پذیرایی را در فروشگاه اینترنتی ${brandName} ببینید و محصولات را بر اساس دسته‌بندی، قیمت و موجودی بررسی کنید.`;
+  }
+
+  const { title, meta_description, description } = category.value;
+
+  const descriptionText =
+    description && description !== "null"
+      ? description
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+      : "";
+
+  return (
+    meta_description?.trim() ||
+    descriptionText.slice(0, 160).trim() ||
+    `مدل‌های مختلف ${title} را در فروشگاه اینترنتی ${brandName} ببینید و قیمت و موجودی آن‌ها را بررسی کنید.`
+  );
+});
 
 const canonicalUrl = computed(() => {
   const path = route.path.replace(/\/$/, "");
@@ -225,6 +238,8 @@ useSeoMeta({
       : `${siteImageUrl}/og-default.jpg`,
   twitterCard: "summary_large_image",
   robots: "index, follow",
+  ogSiteName: brandName,
+  ogLocale: "fa_IR",
 });
 
 useHead({

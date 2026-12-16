@@ -1,6 +1,6 @@
 <template>
   <div
-    class="w-full h-[420px] md:h-[450px] overflow-hidden rounded-3xl jb-shadow"
+    class="w-full h-[420px] md:h-[430px] overflow-hidden rounded-3xl jb-shadow"
   >
     <Swiper
       :modules="[Autoplay, Pagination, Navigation]"
@@ -27,7 +27,7 @@
           <div :class="slide.type" class="absolute inset-0 flex z-0">
             <img
               :src="$getImageUrl(slide.image)"
-              class="h-full w-full object-cover"
+              class="h-full w-full object-fill"
             />
           </div>
         </nuxt-link>

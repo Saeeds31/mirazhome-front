@@ -25,7 +25,7 @@ const props = defineProps({
   specifications: Array,
   description: { type: String, default: "" },
   products: { type: Array, default: () => [] },
-  title: { type: String, default: "محصولات مشابه " },
+  title: { type: String, default: "این کالاهارو باهم بخر" },
   productId: { type: [String, Number], required: true },
 });
 

@@ -521,7 +521,10 @@ async function handleSuccessfulLogin(data) {
     $api.defaults.headers.common.Authorization = `Bearer ${data.token}`;
   }
 
-  toast.success(`خوش آمدید ${data.user.full_name || data.user.mobile}`);
+  const name = data.user.full_name || data.user.mobile;
+
+  sessionStorage.setItem("login-welcome", `${name}، به میراز هوم خوش آمدید!`);
+
   closeModal();
   window.location.href = localStorage.getItem("lastPage") ?? "/";
 }
