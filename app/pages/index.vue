@@ -251,6 +251,7 @@ useSeoMeta({
   ogImageAlt: `لوگوی ${brandName}`,
   ogUrl: siteUrl,
   ogType: "website",
+  enamad: "45069317",
   ogLocale: "fa_IR",
   twitterCard: "summary_large_image",
   robots: "index, follow",
