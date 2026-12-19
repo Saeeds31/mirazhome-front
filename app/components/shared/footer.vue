@@ -244,8 +244,7 @@ const fallbackQuickAccess = [
   { label: "درباره ما", href: "/about-us" },
   { label: "تماس با ما", href: "/contact-us" },
   { label: "شرایط و قوانین", href: "/terms" },
-  { label: "حریم خصوصی", href: "/privacy" },
-  { label: "سوالات متداول", href: "/faq" },
+  { label: "مقالات", href: "/blogs" },
   { label: "پیگیری سفارش", href: "/panel/orders" },
 ];
 
@@ -263,12 +262,11 @@ const flatQuickAccess = computed(() => {
    دسته‌بندی‌های لوازم آشپزخانه
 ============================================================ */
 const fallbackCategories = [
-  { label: "ظروف پخت‌وپز و قابلمه", href: "/category/cookware" },
-  { label: "ظروف پذیرایی و سرو", href: "/category/serveware" },
-  { label: "ابزار و اکسسوری آشپزی", href: "/category/kitchen-tools" },
-  { label: "سرویس قاشق، چنگال و چاقو", href: "/category/cutlery" },
-  { label: "ماگ و سرو نوشیدنی", href: "/category/drinkware" },
-  { label: "بانکه و نظم‌دهنده آشپزخانه", href: "/category/storage" },
+  { label: "ظروف سرو و پذیرایی", href: "/products/ظروف-سرو-و-پذیرایی" },
+  { label: "سرویس غذاخوری", href: "/products/سرویس-غذاخوری" },
+  { label: "ظروف میز غذاخوری", href: "/products/ظروف-و-لوازم-سرو-میز" },
+  { label: "ظروف غذا", href: "/products/ظروف-نگهداری-مواد-غذایی" },
+  { label: "ظروف چای و قهوه", href: "/products/ظروف-چای-و-قهوه" },
 ];
 
 const flatCategories = computed(() => fallbackCategories);
@@ -315,8 +313,8 @@ const socialLinks = computed(() => {
 ============================================================ */
 const fallbackContacts = [
   {
-    label: "09210133186 - 09022072235",
-    href: "tel:09210133186",
+    label: "09112677062 - 09117530960",
+    href: "tel:09112677062",
     icon: "/icons/phone.svg",
     dir: "ltr",
   },

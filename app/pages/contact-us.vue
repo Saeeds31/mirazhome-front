@@ -35,7 +35,7 @@ const streetAddress = "پاساژ رسالت (دانژه)";
 
 const contactInfo = {
   address: `${city}، ${streetAddress}`,
-  mobile: "09210793211",
+  mobile: "09117530960",
   phone: "",
   supportHours: "",
   storeHours: "",
