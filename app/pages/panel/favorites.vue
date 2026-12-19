@@ -116,7 +116,7 @@ const toPersianNum = (num) => {
     .join("");
 };
 useSeoMeta({
-  title: () => "علاقه مندی پنل کاربری | سیسمونی جاوید",
+  title: () => "علاقه مندی پنل کاربری | میراز هوم",
   description: "لیست علاقه مندی کاربر در پنل اختصاصی",
   robots: "noindex, nofollow",
 });

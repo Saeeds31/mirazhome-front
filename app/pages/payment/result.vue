@@ -35,10 +35,8 @@ const primaryAction = computed(() => {
 });
 useSeoMeta({
   title: () =>
-    isSuccess.value
-      ? "پرداخت موفق | سیسمونی جاوید"
-      : "پرداخت ناموفق | سیسمونی جاوید",
-  description: "نتیجه تراکنش پرداخت در فروشگاه سیسمونی جاوید.",
+    isSuccess.value ? "پرداخت موفق | میراز هوم" : "پرداخت ناموفق | میراز هوم",
+  description: "نتیجه تراکنش پرداخت در فروشگاه میراز هوم.",
   robots: "noindex, nofollow", // 🔴 مهم‌ترین خط
 });
 

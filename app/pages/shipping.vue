@@ -230,8 +230,8 @@ async function handleNextStep() {
   }
 }
 useSeoMeta({
-  title: "روش ارسال | سیسمونی جاوید",
-  description: "مشاهده و مدیریت آدرس و روش ارسال در فروشگاه سیسمونی جاوید.",
+  title: "روش ارسال | میراز هوم",
+  description: "مشاهده و مدیریت آدرس و روش ارسال در فروشگاه میراز هوم.",
   robots: "noindex, nofollow", // 🔴 مهم‌ترین خط
 });
 

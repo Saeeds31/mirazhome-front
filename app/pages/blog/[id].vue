@@ -361,7 +361,7 @@ useHead({
         if (!article.value) return null;
 
         const a = article.value;
-        const authorName = a.author?.full_name || "سیسمونی جاوید";
+        const authorName = a.author?.full_name || "میراز هوم";
 
         const jsonLd = {
           "@context": "https://schema.org",
@@ -379,7 +379,7 @@ useHead({
           },
           publisher: {
             "@type": "Organization",
-            name: "سیسمونی جاوید",
+            name: "میراز هوم",
             logo: {
               "@type": "ImageObject",
               url: `${siteUrl}/logo.png`, // مسیر لوگوی سایت

@@ -10,7 +10,7 @@
           <h2
             class="jb-offers-title text-lg md:text-2xl font-bold jb-text-pink"
           >
-            جدیدترین‌های سیسمونی جاوید
+            جدیدترین‌های میراز هوم
           </h2>
 
           <span class="jb-head-rule" aria-hidden="true"></span>

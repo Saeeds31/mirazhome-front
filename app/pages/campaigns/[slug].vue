@@ -14,10 +14,7 @@
       </div>
 
       <!-- خطا / پیدا نشد -->
-      <div
-        v-else-if="!campaign"
-        class="text-center py-20 text-jb-text-soft"
-      >
+      <div v-else-if="!campaign" class="text-center py-20 text-jb-text-soft">
         <p class="text-xl font-bold mb-2">کمپین یافت نشد 😔</p>
         <p class="text-sm">ممکن است این کمپین به پایان رسیده باشد.</p>
       </div>
@@ -61,9 +58,9 @@
             :slides-per-view="1.2"
             :space-between="12"
             :breakpoints="{
-              480:  { slidesPerView: 1.2, spaceBetween: 16 },
-              640:  { slidesPerView: 2.2, spaceBetween: 20 },
-              768:  { slidesPerView: 2.4, spaceBetween: 24 },
+              480: { slidesPerView: 1.2, spaceBetween: 16 },
+              640: { slidesPerView: 2.2, spaceBetween: 20 },
+              768: { slidesPerView: 2.4, spaceBetween: 24 },
               1024: { slidesPerView: 3.2, spaceBetween: 28 },
             }"
             :navigation="{
@@ -107,18 +104,18 @@ const slug = route.params.slug;
 const { data, pending, error } = await useAsyncData(
   `campaign-${slug}`,
   () => getCampaignBySlug(slug),
-  { watch: [() => route.params.slug] }
+  { watch: [() => route.params.slug] },
 );
 
 const campaign = computed(() => data.value?.data ?? null);
 
 function formatDate(d) {
-  if (!d) return '';
+  if (!d) return "";
   try {
-    return new Intl.DateTimeFormat('fa-IR', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
+    return new Intl.DateTimeFormat("fa-IR", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     }).format(new Date(d));
   } catch {
     return d;
@@ -128,12 +125,12 @@ function formatDate(d) {
 useSeoMeta({
   title: () =>
     campaign.value
-      ? `${campaign.value.title} | سیسمونی جاوید`
-      : 'کمپین | سیسمونی جاوید',
+      ? `${campaign.value.title} | میراز هوم`
+      : "کمپین | میراز هوم",
   description: () =>
     campaign.value?.description
-      ? campaign.value.description.replace(/<[^>]+>/g, '').slice(0, 160)
-      : 'کمپین‌های تخفیف ویژه سیسمونی جاوید',
+      ? campaign.value.description.replace(/<[^>]+>/g, "").slice(0, 160)
+      : "کمپین‌های تخفیف ویژه میراز هوم",
 });
 </script>
 
@@ -231,7 +228,7 @@ useSeoMeta({
 }
 
 .jb-group-title::before {
-  content: '';
+  content: "";
   position: absolute;
   right: 0;
   top: 50%;
@@ -255,7 +252,7 @@ useSeoMeta({
 
 /* ===== اسلایدر گروه ===== */
 .jb-group-swiper {
-  overflow: hidden;      /* مهم: Swiper خودش مدیریت می‌کند */
+  overflow: hidden; /* مهم: Swiper خودش مدیریت می‌کند */
   padding: 4px 0;
   width: 100%;
 }

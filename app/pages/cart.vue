@@ -1,3 +1,4 @@
+<!-- app/pages/cart.vue -->
 <template>
   <div class="container jb-cart-page">
     <SharedBreadCrumb :items="[{ label: 'سبد خرید', href: '/cart' }]" />
@@ -902,8 +903,8 @@ const goToShipping = () => {
 };
 
 useSeoMeta({
-  title: "سبد خرید | سیسمونی جاوید",
-  description: "مشاهده و مدیریت سبد خرید در فروشگاه سیسمونی جاوید.",
+  title: "سبد خرید | میراز هوم",
+  description: "مشاهده و مدیریت سبد خرید در فروشگاه میراز هوم.",
   robots: "noindex, nofollow", // 🔴 مهم‌ترین خط
 });
 

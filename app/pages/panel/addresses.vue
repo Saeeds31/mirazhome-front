@@ -258,7 +258,7 @@ function openNewAddressModal() {
 }
 
 useSeoMeta({
-  title: () => "آدرس ها پنل کاربری | سیسمونی جاوید",
+  title: () => "آدرس ها پنل کاربری | میراز هوم",
   description: "لیست آدرس ها کاربر در پنل اختصاصی",
   robots: "noindex, nofollow",
 });
