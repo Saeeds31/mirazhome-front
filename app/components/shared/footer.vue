@@ -6,26 +6,14 @@
            نوار مزیت‌ها — یک ردیف افقی مینیمال با خطوط مویی
       ============================================================ -->
       <div class="jb-advantages-grid">
-        <div
-          v-for="item in advantages"
-          :key="item.title"
-          class="jb-advantage-card"
-        >
+        <div v-for="item in advantages" :key="item.title" class="jb-advantage-card">
           <div class="jb-advantage-icon">
             <img v-if="!item.enamad" :src="item.icon" :alt="item.title" />
-            <a
-              referrerpolicy="origin"
-              v-else
-              target="_blank"
-              href="https://trustseal.enamad.ir/?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X0X"
-            >
-              <img
-                referrerpolicy="origin"
-                src="https://trustseal.enamad.ir/logo.aspx?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X1X"
-                alt="اینماد"
-                style="cursor: pointer"
-                code="GAPGPTMASKTOKENmxjojfp5s4X2X"
-              />
+            <a referrerpolicy="origin" v-else target="_blank"
+              href="https://trustseal.enamad.ir/?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X0X">
+              <img referrerpolicy="origin"
+                src="https://trustseal.enamad.ir/logo.aspx?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X1X" alt="اینماد"
+                style="cursor: pointer" code="GAPGPTMASKTOKENmxjojfp5s4X2X" />
             </a>
           </div>
           <div class="jb-advantage-copy">
@@ -53,33 +41,16 @@
             ما را دنبال کنید
           </h5>
           <div class="jb-footer-socials">
-            <a
-              v-for="item in socialLinks"
-              :key="item.label"
-              :href="item.href"
-              target="_blank"
-              rel="noopener"
-              class="jb-social-card"
-              :title="item.label"
-            >
-              <img :src="item.icon" :alt="item.label" />
-              <span>{{ item.label }}</span>
+            <a href="https://instagram.com/miraz.home" target="_blank" rel="noopener" class="jb-social-card"
+              title="اینستاگرام میراز هوم">
+              <img src="/icons/instagram.svg" alt="instagram logo" />
+              <span>@miraz.home</span>
             </a>
-            <a
-              referrerpolicy="origin"
-              target="_blank"
-              href="https://trustseal.enamad.ir/?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X3X"
-              class="jb-social-enamad"
-            >
-              <img
-                referrerpolicy="origin"
-                class="jb-social-card"
-                src="https://trustseal.enamad.ir/logo.aspx?id=702342&Code=GAPGPTMASKTOKENmxjojfp5s4X4X"
-                alt="اینماد میراز هوم"
-                style="cursor: pointer"
-                code="GAPGPTMASKTOKENmxjojfp5s4X5X"
-              />
-            </a>
+            <a referrerpolicy='origin' target='_blank'
+              href='https://trustseal.enamad.ir/?id=9356543&Code=71hjpifiTNnrOI7VFsvph54W4jvpUiTj'><img
+                referrerpolicy='origin'
+                src='https://trustseal.enamad.ir/logo.aspx?id=9356543&Code=71hjpifiTNnrOI7VFsvph54W4jvpUiTj' alt=''
+                style='cursor:pointer' code='71hjpifiTNnrOI7VFsvph54W4jvpUiTj'></a>
           </div>
         </div>
 
@@ -122,20 +93,11 @@
             اطلاعات تماس
           </h5>
           <ul class="jb-footer-contacts">
-            <li
-              v-for="item in contactItems"
-              :key="item.label"
-              class="jb-contact-item"
-            >
+            <li v-for="item in contactItems" :key="item.label" class="jb-contact-item">
               <span v-if="item.icon" class="jb-contact-icon">
                 <img :src="item.icon" :alt="item.label" />
               </span>
-              <a
-                v-if="item.href"
-                :href="item.href"
-                class="jb-contact-text"
-                :dir="item.dir || 'rtl'"
-              >
+              <a v-if="item.href" :href="item.href" class="jb-contact-text" :dir="item.dir || 'rtl'">
                 {{ item.label }}
               </a>
               <span v-else class="jb-contact-text">{{ item.label }}</span>
@@ -153,33 +115,14 @@
       <div class="jb-footer-bottom">
         <p class="jb-footer-copy">{{ footerNote }}</p>
 
-        <a
-          href="https://padhosha.ir"
-          target="_blank"
-          class="jb-footer-copy jb-footer-copy-link"
-        >
+        <a href="https://padhosha.ir" target="_blank" class="jb-footer-copy jb-footer-copy-link">
           پیاده‌سازی توسط پدهوشا
         </a>
 
         <!-- دکمه برگشت به بالا -->
-        <button
-          type="button"
-          class="jb-scroll-top jb-btn-secondary"
-          @click="scrollTop"
-          aria-label="برگشت به بالا"
-        >
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2.5"
-              d="M5 15l7-7 7 7"
-            />
+        <button type="button" class="jb-scroll-top jb-btn-secondary" @click="scrollTop" aria-label="برگشت به بالا">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
           </svg>
           <span>برگشت به بالا</span>
         </button>
@@ -578,7 +521,8 @@ const scrollTop = () => {
 }
 
 .jb-social-card {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 8px;
   padding: 7px 12px;
@@ -596,8 +540,8 @@ const scrollTop = () => {
 }
 
 .jb-social-card img {
-  width: 16px;
-  height: 16px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
 }
 
@@ -776,7 +720,7 @@ const scrollTop = () => {
     padding-inline: 18px;
   }
 
-  .jb-advantage-card + .jb-advantage-card {
+  .jb-advantage-card+.jb-advantage-card {
     border-inline-start: 1px solid var(--border-subtle);
   }
 
@@ -797,6 +741,7 @@ const scrollTop = () => {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .jb-advantage-card,
   .jb-advantage-icon,
   .jb-footer-link,
