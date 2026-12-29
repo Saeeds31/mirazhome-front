@@ -276,7 +276,7 @@
                   </svg>
                 </span>
               </button>
-              <!-- <button type="button" aria-label="انتخاب درگاه دیجی پی" class="jb-gateway-card"
+              <button type="button" aria-label="انتخاب درگاه دیجی پی" class="jb-gateway-card"
                 :class="{ 'is-selected': selected === 4 }" @click="selected = 4">
                 <span class="jb-gateway-logo">
                   <img width="48" height="48" class="rounded-full" src="/images/digipay.webp"
@@ -289,7 +289,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                   </svg>
                 </span>
-              </button> -->
+              </button>
             </div>
 
             <!-- پیام توجه -->
@@ -646,7 +646,7 @@
               >
                 {{
                   shippingCost === 0
-                    ? "رایگان"
+                    ? "پس کرایه"
                     : `${shippingCost.toLocaleString("fa-IR")} تومان`
                 }}
               </span>
